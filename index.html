@@ -225,7 +225,7 @@ function card(t){
   c.appendChild(el("div",{class:"meta"},[dotEl(t.who),el("b",{text:t.who||"?"}),el("span",{class:"tag",text:t.cat||"其他"}),t.done?el("span",{class:"tag ok",text:"✓ 已聊過"}):null,el("span",{class:"date",text:fmt(t.createdAt)})]));
   c.appendChild(el("div",{class:"txt",text:t.text||""}));
   if(t.note)c.appendChild(el("div",{class:"note",text:t.note}));
-  var go=el("button",{class:t.done?"":"pri",text:t.done?"還原":"✓ 結案",onclick:function(){
+  var go=el("button",{class:t.done?"":"pri",text:t.done?"還原":"結案",onclick:function(){
     updateDoc(ref,{done:!t.done,doneAt:t.done?0:Date.now(),doneBy:t.done?"":me}).catch(function(){});}});
   var edit=el("button",{class:"ghost",text:"編輯",onclick:function(){editing=t.id;renderList();}});
   var del=el("button",{class:"ghost",text:"刪除"});
