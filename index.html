@@ -50,10 +50,14 @@ textarea{resize:vertical;min-height:56px}
 .chip.on{background:var(--tint);border-color:var(--tint-line);color:var(--accent-d);font-weight:600}
 .filt{margin-bottom:14px}
 .filt .chip{font-size:13px;padding:3px 11px}
-.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px;margin-bottom:14px}
-.seg button{flex:1;background:transparent;border:0;color:var(--muted);padding:7px 6px;border-radius:9px}
+.seg{position:relative;display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px;margin-bottom:14px}
+.seg-ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 12px)/3);background:var(--card);border-radius:9px;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.seg button{position:relative;z-index:1;flex:1;background:transparent;border:0;color:var(--muted);padding:7px 6px;border-radius:9px;font-weight:600;transition:color .25s}
 .seg button:hover{background:transparent;color:var(--text)}
-.seg button.on{background:var(--card);color:var(--text);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.seg button.on{color:var(--text)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#list.fade{animation:fadeUp .28s ease}
+@media (prefers-reduced-motion:reduce){.seg-ind{transition:none}#list.fade{animation:none}}
 input[type=search]{-webkit-appearance:none;appearance:none;border-radius:999px;padding:8px 16px;margin-bottom:10px}
 .count{font-size:13px;color:var(--muted);margin:0 2px 8px}
 .item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--line));border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
@@ -148,7 +152,7 @@ function build(){
   add.addEventListener("click",function(){addTopic(add);});
   composer=el("div",{class:"box composer"},[nt,nn,catBox,ccEl,el("div",{class:"cfoot"},[tog,add])]);
 
-  tabsBox=el("div",{class:"seg"});
+  tabsBox=el("div",{class:"seg"});initTabs();
   searchEl=el("input",{type:"search",id:"sq",placeholder:"🔍 搜尋話題"});
   searchEl.addEventListener("input",function(){q=searchEl.value;renderList();});
   filtBox=el("div",{class:"chips scroll filt"});
@@ -166,11 +170,21 @@ function renderCatChips(){
   });
   catBox.appendChild(el("button",{class:"chip"+(sel.custom?" on":""),text:"＋自訂",onclick:function(){sel.custom=true;ccEl.classList.remove("hidden");renderCatChips();ccEl.focus();}}));
 }
-function renderTabs(){
-  var todo=topics.filter(function(t){return !t.done;}).length,done=topics.length-todo;
-  tabsBox.replaceChildren.apply(tabsBox,[["todo","待聊",todo],["done","聊過",done],["all","全部",topics.length]].map(function(a){
-    return el("button",{class:tab===a[0]?"on":"",text:a[1]+" "+a[2],onclick:function(){tab=a[0];renderTabs();renderList();}});}));
+var TABS=[["todo","候審"],["done","結案"],["all","全部"]],tabBtns=[],tabInd;
+function initTabs(){
+  tabBtns=[];tabInd=el("span",{class:"seg-ind"});tabsBox.appendChild(tabInd);
+  TABS.forEach(function(a){
+    var b=el("button",{text:a[1]});
+    b.addEventListener("click",function(){if(tab===a[0])return;tab=a[0];renderTabs();renderList();fadeList();});
+    tabBtns.push(b);tabsBox.appendChild(b);
+  });
 }
+function renderTabs(){
+  var todo=topics.filter(function(t){return !t.done;}).length,n=[todo,topics.length-todo,topics.length],idx=0;
+  TABS.forEach(function(a,i){tabBtns[i].textContent=a[1]+" "+n[i];tabBtns[i].classList.toggle("on",tab===a[0]);if(tab===a[0])idx=i;});
+  tabInd.style.transform="translateX(calc("+idx+" * (100% + 3px)))";
+}
+function fadeList(){listBox.classList.remove("fade");void listBox.offsetWidth;listBox.classList.add("fade");}
 function renderFilter(){
   filtBox.replaceChildren();
   filtBox.appendChild(el("button",{class:"chip"+(catF===""?" on":""),text:"全部分類",onclick:function(){catF="";renderFilter();renderList();}}));
