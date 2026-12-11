@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>準備好上地獄列車了嗎？</title>
+<title>地獄列車行駛中</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#120d14;--card:#1e1721;--text:#f5ece6;--muted:#a8949f;--line:#38283a;--accent:#ff5a36;--accent-t:#1a0b08;--chip:#2c2030;--gao:#ff8a65;--yi:#5ab0ff;--pei:#6be39a;color-scheme:dark;
@@ -10,43 +10,66 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a1420 0%,var(--bg) 55%) fixed;color:var(--text);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:16px 16px 60px}
-h1{font-size:22px;margin:4px 0 10px;letter-spacing:.5px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px}
 .wrap.center{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-bottom:16px}
 .wrap.center h1{text-align:center;font-size:24px;margin-bottom:14px}
-.hell{border-color:#5a2a2a;box-shadow:0 0 32px rgba(255,90,54,.18);padding:28px 16px}
-.hell button{font-size:17px;padding:12px 26px;box-shadow:0 0 18px rgba(255,90,54,.45)}
-.who{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-bottom:14px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.who{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;background:var(--chip);color:var(--text);padding:8px 12px}
-button.pri{background:var(--accent);color:var(--accent-t);font-weight:600}
-button.link{background:none;padding:0;color:var(--accent);font-size:14px}
+button.pri{background:var(--accent);color:var(--accent-t);font-weight:700}
+button.link{background:none;padding:4px 0;color:var(--accent);font-size:14px}
+button.ghost{background:transparent;color:var(--muted);padding:6px 8px;font-size:13px}
+button.ghost.danger{color:#ff7a7a}
 button:disabled{opacity:.5}
+.hidden{display:none!important}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.hell{border-color:#5a2a2a;box-shadow:0 0 32px rgba(255,90,54,.18);padding:28px 16px}
+.hell button{font-size:17px;padding:12px 26px;box-shadow:0 0 18px rgba(255,90,54,.45)}
 textarea,input[type=text],input[type=search]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
 textarea{resize:vertical;min-height:56px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.chip{padding:5px 11px;font-size:14px;border-radius:999px}
-.chip.on{background:var(--accent);color:var(--accent-t)}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tabs button{flex:1}
-.tabs button.on{background:var(--text);color:var(--bg);font-weight:600}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.item.done{opacity:.6}
-.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px;flex-wrap:wrap}
-.tag{background:var(--chip);border-radius:6px;padding:1px 8px}
-.txt{white-space:pre-wrap;word-break:break-word}
-.note{white-space:pre-wrap;word-break:break-word;color:var(--muted);font-size:14px;margin-top:4px}
-.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.acts button{font-size:14px;padding:6px 11px}
-.empty,.msg{text-align:center;color:var(--muted);padding:24px 8px}
+.composer{padding:14px;margin-bottom:20px}
+.composer textarea{border:0;background:transparent;padding:2px 0;margin:0 0 10px;font-size:17px;min-height:54px;outline:none;resize:none}
+.composer textarea#nn{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.composer input[type=text]{margin:0 0 10px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.cfoot .pri{padding:9px 20px}
+.err{margin-top:10px;color:#ff7a7a;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 92%,transparent);mask-image:linear-gradient(to right,#000 92%,transparent)}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap;padding:5px 12px;font-size:14px;border-radius:999px}
+.chip.on{background:var(--accent);color:var(--accent-t);font-weight:600}
+.filt{margin-bottom:12px}
+.filt .chip{font-size:13px;padding:4px 11px}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{flex:1;background:transparent;color:var(--muted);padding:8px 6px;border-radius:9px}
+.seg button.on{background:var(--accent);color:var(--accent-t);font-weight:700}
+input[type=search]{-webkit-appearance:none;appearance:none;border-radius:999px;padding:9px 16px;background:var(--card);margin-bottom:10px}
 .count{font-size:13px;color:var(--muted);margin:0 2px 8px}
-.pick button{width:100%;margin-bottom:8px;padding:14px;font-size:17px;display:flex;align-items:center;gap:10px;justify-content:center}
+.item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--line));border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.item.done{opacity:.62}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.meta b{color:var(--text);font-weight:600}
+.meta .date{margin-left:auto}
+.tag{background:var(--chip);border-radius:6px;padding:1px 8px}
+.tag.ok{color:var(--pei)}
+.txt{white-space:pre-wrap;word-break:break-word}
+.note{white-space:pre-wrap;word-break:break-word;color:var(--muted);font-size:14px;margin-top:6px}
+.acts{display:flex;align-items:center;gap:8px;margin-top:12px}
+.acts .pri,.acts>button:not(.ghost){padding:7px 14px;font-size:14px}
+.acts .sp{margin-left:auto;display:flex;gap:2px}
+.empty,.msg{text-align:center;color:var(--muted);padding:28px 8px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1 id="ttl">🔥 準備好上地獄列車了嗎？</h1>
+  <header>
+    <h1 id="ttl">🔥 準備好上地獄列車了嗎？</h1>
+    <p class="sub" id="sub" hidden>本車廂禁止冷場，丟了就要聊</p>
+  </header>
   <div id="app"><div class="msg">載入中…</div></div>
 </div>
 <script type="module">
@@ -55,7 +78,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ====== 只要改這兩個地方 ====== */
-// 1) 貼上 Firebase 專案設定（Firebase 控制台 → 專案設定 → 你的應用程式 → firebaseConfig）
+// 1) Firebase 專案設定
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -72,108 +95,141 @@ const PEOPLE_EMAILS = {
 
 const PEOPLE={"Liz":"var(--gao)","Kagi":"var(--yi)","沛":"var(--pei)"};
 const CATS=["生活近況","工作","家人感情","旅行美食","影劇書單","好笑的事","想問大家","其他"];
-const app=document.getElementById("app");
+const LOGIN_TITLE="🔥 準備好上地獄列車了嗎？",MAIN_TITLE="🔥 靈魂閒聊車廂";
+const app=document.getElementById("app"),wrap=document.querySelector(".wrap"),ttl=document.getElementById("ttl"),sub=document.getElementById("sub");
 const fapp=initializeApp(firebaseConfig),auth=getAuth(fapp),db=getFirestore(fapp),col=collection(db,"topics");
-let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",q="",editing=null,draft={cat:"其他",custom:false},saved={};
+let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",q="",editing=null,sel={cat:"其他",custom:false};
+let composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 
 function el(tag,props,kids){var e=document.createElement(tag);if(props)for(var k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}
 (kids||[]).forEach(function(c){if(c)e.appendChild(c);});return e;}
 function dotEl(n){var d=el("span",{class:"dot"});d.style.background=PEOPLE[n]||"var(--muted)";return d;}
 function msg(t){app.replaceChildren(el("div",{class:"msg",text:t}));}
+function fmt(ts){if(!ts)return "";var d=new Date(ts);return (d.getMonth()+1)+"/"+d.getDate();}
+function allCats(){var c=CATS.slice();topics.forEach(function(t){if(t.cat&&c.indexOf(t.cat)<0)c.push(t.cat);});return c;}
 
 onAuthStateChanged(auth,function(user){
   if(unsub){unsub();unsub=null;}
-  me=null;loaded=false;topics=[];
-  var ttl=document.getElementById("ttl"),wrap=document.querySelector(".wrap");ttl.textContent="🔥 準備好上地獄列車了嗎？";wrap.classList.add("center");
+  me=null;loaded=false;topics=[];editing=null;
+  ttl.textContent=LOGIN_TITLE;sub.hidden=true;wrap.classList.add("center");
   if(!user){
     var b=el("button",{class:"pri",text:"Google 登入",onclick:function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e){msg("登入沒有成功："+(e.code||"")+"。請重試。");});}});
     app.replaceChildren(el("div",{class:"box msg hell"},[el("p",{style:"white-space:pre-line",text:"地獄列車即將發車，請出示通行證（Google 帳號）。\n名單外的靈魂，請在月台自行反省。"}),b]));return;
   }
   me=PEOPLE_EMAILS[(user.email||"").toLowerCase()];
   if(!me){app.replaceChildren(el("div",{class:"box msg"},[el("p",{text:"這個帳號（"+user.email+"）不在乘客名單內，請回月台反省。"}),el("button",{text:"換帳號",onclick:function(){signOut(auth);}})]));return;}
-  ttl.textContent="💬 與好友們的話題庫";wrap.classList.remove("center");
+  ttl.textContent=MAIN_TITLE;sub.hidden=false;wrap.classList.remove("center");
+  build();
   unsub=onSnapshot(col,function(snap){
     topics=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;});
-    loaded=true;if(editing){return;}render();
+    loaded=true;if(editing){return;}refresh();
   },function(){msg("讀取失敗：請確認 Firestore 規則已設定，且你的信箱在名單內。");});
-  render();
 });
 
-function render(){
-  if(!me)return;
-  var cats=CATS.slice();topics.forEach(function(t){if(t.cat&&cats.indexOf(t.cat)<0)cats.push(t.cat);});
-  var who=el("div",{class:"who"},[dotEl(me),el("span",{text:"我是"+me+"・自動記錄"}),el("button",{class:"link",text:"登出",onclick:function(){signOut(auth);}})]);
-  var ta=el("textarea",{id:"nt",placeholder:"想到什麼想聊的？"});
-  var nn=el("textarea",{id:"nn",placeholder:"補充（選填）",style:"min-height:40px"});
-  var catRow=el("div",{class:"chips"});
-  cats.concat(["＋自訂"]).forEach(function(c){
-    var isC=c==="＋自訂";var on=isC?draft.custom:(!draft.custom&&draft.cat===c);
-    catRow.appendChild(el("button",{class:"chip"+(on?" on":""),text:c,onclick:function(){keepDraft();if(isC){draft.custom=true;}else{draft.custom=false;draft.cat=c;}render();restoreDraft();}}));
-  });
-  var customIn=draft.custom?el("input",{type:"text",id:"cc",placeholder:"輸入自訂分類",maxlength:"12"}):null;
-  var add=el("button",{class:"pri",text:"丟進話題庫",onclick:function(){addTopic(add);}});
-  var form=el("div",{class:"box"},[ta,nn,catRow,customIn,add]);
-  var todo=topics.filter(function(t){return !t.done;}),done=topics.filter(function(t){return t.done;});
-  var tabs=el("div",{class:"tabs"},[["todo","待聊 "+todo.length],["done","聊過 "+done.length],["all","全部 "+topics.length]].map(function(a){
-    return el("button",{class:tab===a[0]?"on":"",text:a[1],onclick:function(){keepDraft();tab=a[0];render();restoreDraft();}});}));
-  var filt=el("div",{class:"chips"},[el("button",{class:"chip"+(catF===""?" on":""),text:"全部分類",onclick:function(){keepDraft();catF="";render();restoreDraft();}})]);
-  cats.forEach(function(c){filt.appendChild(el("button",{class:"chip"+(catF===c?" on":""),text:c,onclick:function(){keepDraft();catF=c;render();restoreDraft();}}));});
-  var search=el("input",{type:"search",id:"sq",placeholder:"搜尋話題",value:q});
-  search.addEventListener("input",function(){q=search.value;renderList();});
-  app.replaceChildren(who,form,tabs,filt,search,el("div",{id:"list"}));
-  renderList();
+function build(){
+  var who=el("div",{class:"who"},[
+    el("span",{class:"pill"},[dotEl(me),el("span",{text:"乘客："+me+"・自動記名"})]),
+    el("button",{class:"link",text:"下車",onclick:function(){signOut(auth);}})]);
+
+  var nt=el("textarea",{id:"nt",rows:"2",placeholder:"這站想聊什麼？"});
+  var nn=el("textarea",{id:"nn",rows:"2",placeholder:"補充說明（選填）",class:"hidden"});
+  catBox=el("div",{class:"chips scroll"});
+  ccEl=el("input",{type:"text",id:"cc",placeholder:"輸入自訂分類（12 字內）",maxlength:"12",class:"hidden"});
+  var tog=el("button",{class:"link",text:"＋補充說明"});
+  tog.addEventListener("click",function(){var h=nn.classList.toggle("hidden");tog.textContent=h?"＋補充說明":"－收起補充";if(!h)nn.focus();});
+  var add=el("button",{class:"pri",text:"投進車廂"});
+  add.addEventListener("click",function(){addTopic(add);});
+  composer=el("div",{class:"box composer"},[nt,nn,catBox,ccEl,el("div",{class:"cfoot"},[tog,add])]);
+
+  tabsBox=el("div",{class:"seg"});
+  searchEl=el("input",{type:"search",id:"sq",placeholder:"🔍 搜尋話題"});
+  searchEl.addEventListener("input",function(){q=searchEl.value;renderList();});
+  filtBox=el("div",{class:"chips scroll filt"});
+  listBox=el("div",{id:"list"});
+  app.replaceChildren(who,composer,tabsBox,searchEl,filtBox,listBox);
+  refresh();
 }
-function keepDraft(){var a=document.getElementById("nt"),b=document.getElementById("nn"),c=document.getElementById("cc");saved={t:a?a.value:"",n:b?b.value:"",c:c?c.value:""};}
-function restoreDraft(){var a=document.getElementById("nt"),b=document.getElementById("nn"),c=document.getElementById("cc");if(a)a.value=saved.t||"";if(b)b.value=saved.n||"";if(c)c.value=saved.c||"";}
+
+function refresh(){renderCatChips();renderTabs();renderFilter();renderList();}
+
+function renderCatChips(){
+  catBox.replaceChildren();
+  allCats().forEach(function(c){
+    catBox.appendChild(el("button",{class:"chip"+(!sel.custom&&sel.cat===c?" on":""),text:c,onclick:function(){sel.custom=false;sel.cat=c;ccEl.classList.add("hidden");renderCatChips();}}));
+  });
+  catBox.appendChild(el("button",{class:"chip"+(sel.custom?" on":""),text:"＋自訂",onclick:function(){sel.custom=true;ccEl.classList.remove("hidden");renderCatChips();ccEl.focus();}}));
+}
+function renderTabs(){
+  var todo=topics.filter(function(t){return !t.done;}).length,done=topics.length-todo;
+  tabsBox.replaceChildren.apply(tabsBox,[["todo","待聊",todo],["done","聊過",done],["all","全部",topics.length]].map(function(a){
+    return el("button",{class:tab===a[0]?"on":"",text:a[1]+" "+a[2],onclick:function(){tab=a[0];renderTabs();renderList();}});}));
+}
+function renderFilter(){
+  filtBox.replaceChildren();
+  filtBox.appendChild(el("button",{class:"chip"+(catF===""?" on":""),text:"全部分類",onclick:function(){catF="";renderFilter();renderList();}}));
+  allCats().forEach(function(c){filtBox.appendChild(el("button",{class:"chip"+(catF===c?" on":""),text:c,onclick:function(){catF=c;renderFilter();renderList();}}));});
+}
 
 function renderList(){
-  var list=document.getElementById("list");if(!list)return;
   var items=topics.filter(function(t){
     if(tab==="todo"&&t.done)return false;if(tab==="done"&&!t.done)return false;
     if(catF&&t.cat!==catF)return false;
     if(q){var s=((t.text||"")+(t.note||"")+(t.cat||"")+(t.who||"")).toLowerCase();if(s.indexOf(q.toLowerCase())<0)return false;}
     return true;
   }).sort(function(a,b){return tab==="done"?(b.doneAt||0)-(a.doneAt||0):(b.createdAt||0)-(a.createdAt||0);});
-  list.replaceChildren();
-  if(!loaded){list.appendChild(el("div",{class:"empty",text:"載入中…"}));return;}
-  if(!items.length){list.appendChild(el("div",{class:"empty",text:tab==="todo"?"沒有待聊的話題，先丟一個吧！":"這裡還沒有話題"}));return;}
-  list.appendChild(el("div",{class:"count",text:"共 "+items.length+" 條"}));
-  items.forEach(function(t){list.appendChild(card(t));});
+  listBox.replaceChildren();
+  if(!loaded){listBox.appendChild(el("div",{class:"empty",text:"載入中…"}));return;}
+  if(!items.length){
+    var fresh=tab==="todo"&&!catF&&!q;
+    listBox.appendChild(el("div",{class:"empty",style:"white-space:pre-line",text:fresh?"🚉 車廂空蕩蕩\n快丟個話題上車吧！":"這裡還沒有話題"}));return;
+  }
+  listBox.appendChild(el("div",{class:"count",text:"共 "+items.length+" 條"}));
+  items.forEach(function(t){listBox.appendChild(card(t));});
 }
+
 function card(t){
   var c=el("div",{class:"item"+(t.done?" done":"")});
+  c.style.setProperty("--c",PEOPLE[t.who]||"var(--line)");
   var ref=doc(db,"topics",t.id);
   if(editing===t.id){
     var et=el("textarea");et.value=t.text||"";
-    var en=el("textarea",{placeholder:"補充"});en.value=t.note||"";
+    var en=el("textarea",{placeholder:"補充說明"});en.value=t.note||"";
     var ec=el("input",{type:"text",placeholder:"分類",maxlength:"12"});ec.value=t.cat||"";
     c.append(et,en,ec,el("div",{class:"acts"},[
       el("button",{class:"pri",text:"儲存",onclick:function(){var v=et.value.trim();if(!v)return;
-        updateDoc(ref,{text:v,note:en.value.trim(),cat:ec.value.trim()||"其他"}).catch(function(){});editing=null;render();}}),
-      el("button",{text:"取消",onclick:function(){editing=null;render();}})]));
+        updateDoc(ref,{text:v,note:en.value.trim(),cat:ec.value.trim()||"其他"}).catch(function(){});editing=null;renderList();}}),
+      el("button",{text:"取消",onclick:function(){editing=null;refresh();}})]));
     return c;
   }
-  c.appendChild(el("div",{class:"meta"},[dotEl(t.who),el("span",{text:t.who||"?"}),el("span",{class:"tag",text:t.cat||"其他"})]));
+  c.appendChild(el("div",{class:"meta"},[dotEl(t.who),el("b",{text:t.who||"?"}),el("span",{class:"tag",text:t.cat||"其他"}),t.done?el("span",{class:"tag ok",text:"✓ 已聊過"}):null,el("span",{class:"date",text:fmt(t.createdAt)})]));
   c.appendChild(el("div",{class:"txt",text:t.text||""}));
   if(t.note)c.appendChild(el("div",{class:"note",text:t.note}));
-  var acts=el("div",{class:"acts"});
-  acts.appendChild(el("button",{class:t.done?"":"pri",text:t.done?"還原":"✓ 聊過了",onclick:function(){
-    updateDoc(ref,{done:!t.done,doneAt:t.done?0:Date.now(),doneBy:t.done?"":me}).catch(function(){});}}));
-  acts.appendChild(el("button",{text:"編輯",onclick:function(){keepDraft();editing=t.id;render();restoreDraft();}}));
-  var del=el("button",{text:"刪除"});
+  var go=el("button",{class:t.done?"":"pri",text:t.done?"還原":"✓ 聊過了",onclick:function(){
+    updateDoc(ref,{done:!t.done,doneAt:t.done?0:Date.now(),doneBy:t.done?"":me}).catch(function(){});}});
+  var edit=el("button",{class:"ghost",text:"編輯",onclick:function(){editing=t.id;renderList();}});
+  var del=el("button",{class:"ghost",text:"刪除"});
   del.addEventListener("click",function(){
     if(del.dataset.arm){deleteDoc(ref).catch(function(){});return;}
-    del.dataset.arm="1";del.textContent="確定刪除？";
-    setTimeout(function(){delete del.dataset.arm;del.textContent="刪除";},3000);});
-  acts.appendChild(del);c.appendChild(acts);return c;
+    del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");
+    setTimeout(function(){if(!del.isConnected)return;delete del.dataset.arm;del.textContent="刪除";del.classList.remove("danger");},3000);});
+  c.appendChild(el("div",{class:"acts"},[go,el("div",{class:"sp"},[edit,del])]));
+  return c;
 }
+
 async function addTopic(btn){
-  var a=document.getElementById("nt"),b=document.getElementById("nn"),cc=document.getElementById("cc");
+  var a=document.getElementById("nt"),b=document.getElementById("nn");
   var v=a.value.trim();if(!v){a.focus();return;}
-  var cat=draft.custom?((cc&&cc.value.trim())||"其他"):draft.cat;
+  var cat=sel.custom?((ccEl.value.trim())||"其他"):sel.cat;
   btn.disabled=true;
-  try{await addDoc(col,{text:v,note:b.value.trim(),cat:cat,who:me,createdAt:Date.now(),done:false,doneAt:0});a.value="";b.value="";if(cc)cc.value="";}
-  catch(e){var m=el("div",{class:"msg",text:"沒能存進去，請確認網路與 Firestore 規則。"});a.parentNode.appendChild(m);setTimeout(function(){m.remove();},5000);}
+  try{
+    await addDoc(col,{text:v,note:b.value.trim(),cat:cat,who:me,createdAt:Date.now(),done:false,doneAt:0});
+    a.value="";b.value="";ccEl.value="";
+    sel.custom=false;sel.cat=cat;ccEl.classList.add("hidden");
+    if(tab==="done")tab="todo";catF="";q="";searchEl.value="";
+    refresh();
+  }catch(e){
+    var m=el("div",{class:"err",text:"沒能存進去，請確認網路與 Firestore 規則。"});composer.appendChild(m);setTimeout(function(){m.remove();},5000);
+  }
   btn.disabled=false;
 }
 </script>
