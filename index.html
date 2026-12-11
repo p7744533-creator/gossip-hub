@@ -31,7 +31,7 @@ button:disabled{opacity:.5}
 .hidden{display:none!important}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.22)}
 .hell{padding:30px 18px}
-.hell p{color:var(--text)}
+.hell p{color:var(--text);text-wrap:balance}
 .hell button{font-size:16px;padding:10px 26px}
 textarea,input[type=text],input[type=search]{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
 textarea:focus,input:focus{outline:2px solid var(--tint-line);outline-offset:0;border-color:var(--tint-line)}
@@ -125,7 +125,7 @@ onAuthStateChanged(auth,function(user){
   ttl.textContent=LOGIN_TITLE;sub.hidden=true;wrap.classList.add("center");
   if(!user){
     var b=el("button",{class:"pri",text:"Google 登入",onclick:function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e){msg("登入沒有成功："+(e.code||"")+"。請重試。");});}});
-    app.replaceChildren(el("div",{class:"box msg hell"},[el("p",{style:"white-space:pre-line",text:"地獄列車即將發車，請出示通行證（Google 帳號）。\n名單外的靈魂，請在月台自行反省。"}),b]));return;
+    app.replaceChildren(el("div",{class:"box msg hell"},[el("p",{style:"white-space:pre-line",text:"地獄列車即將發車，\n請出示通行證（Google 帳號）。\n名單外的靈魂，請在月台自行反省。"}),b]));return;
   }
   me=PEOPLE_EMAILS[(user.email||"").toLowerCase()];
   if(!me){app.replaceChildren(el("div",{class:"box msg"},[el("p",{text:"這個帳號（"+user.email+"）不在乘客名單內，請回月台反省。"}),el("button",{text:"換帳號",onclick:function(){signOut(auth);}})]));return;}
