@@ -85,7 +85,7 @@ onAuthStateChanged(auth,function(user){
   var ttl=document.getElementById("ttl");ttl.textContent="🔥 準備好上地獄列車了嗎？";
   if(!user){
     var b=el("button",{class:"pri",text:"Google 登入",onclick:function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e){msg("登入沒有成功："+(e.code||"")+"。請重試。");});}});
-    app.replaceChildren(el("div",{class:"box msg hell"},[el("p",{text:"地獄列車即將發車，請出示通行證（Google 帳號）。名單外的靈魂，請在月台自行反省。"}),b]));return;
+    app.replaceChildren(el("div",{class:"box msg hell"},[el("p",{style:"white-space:pre-line",text:"地獄列車即將發車，請出示通行證（Google 帳號）。\n名單外的靈魂，請在月台自行反省。"}),b]));return;
   }
   me=PEOPLE_EMAILS[(user.email||"").toLowerCase()];
   if(!me){app.replaceChildren(el("div",{class:"box msg"},[el("p",{text:"這個帳號（"+user.email+"）不在乘客名單內，請回月台反省。"}),el("button",{text:"換帳號",onclick:function(){signOut(auth);}})]));return;}
