@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>地獄列車行駛中</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b3641">
+<meta name="apple-mobile-web-app-title" content="地獄列車">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#2b3641;--card:#364350;--text:#f1ede6;--muted:#a9b4bf;--line:#4a5968;--accent:#d4a27f;--accent-t:#2b2118;--accent-d:#e2b793;--tint:#52483f;--tint-line:#6d5c4c;--chip:#242e38;--gao:#e0a070;--yi:#7fc0a0;--pei:#6fb0e8;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+.wrap.center{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-bottom:16px}
+.wrap.center h1{text-align:center;font-size:24px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 4px;font-weight:700;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.who{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:13px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+button{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);padding:7px 12px;transition:background .15s,border-color .15s}
+button:hover{background:#3f4d5c}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-t);font-weight:600}
+button.pri:hover{background:#c4916d}
+button.link{background:none;border:0;padding:4px 0;color:var(--accent-d);font-size:14px;font-weight:600}
+button.link:hover{background:none;text-decoration:underline}
+button.ghost{background:transparent;border:0;color:var(--muted);padding:6px 8px;font-size:13px}
+button.ghost:hover{background:transparent;color:var(--text)}
+button.ghost.danger{color:#ff8a80;font-weight:600}
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.22)}
+.hell{padding:30px 18px}
+.hell p{color:var(--text);text-wrap:balance}
+.hell button{font-size:16px;padding:10px 26px}
+textarea,input[type=text],input[type=search],input[type=url]{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+textarea:focus,input:focus{outline:2px solid var(--tint-line);outline-offset:0;border-color:var(--tint-line)}
+textarea{resize:vertical;min-height:56px}
+.composer{margin-bottom:24px}
+.composer textarea{border:0;background:transparent;padding:2px 0;margin:0 0 10px;font-size:17px;min-height:54px;outline:none;resize:none}
+.composer textarea#nn{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;border-radius:0}
+.composer input[type=text]{margin:0 0 10px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.cfoot .pri{padding:8px 20px}
+.err{margin-top:10px;color:#ff8a80;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-mask-image:linear-gradient(to right,#000 92%,transparent);mask-image:linear-gradient(to right,#000 92%,transparent)}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap;padding:4px 12px;font-size:14px;border-radius:10px;background:var(--card);color:var(--muted)}
+.chip.on{background:var(--tint);border-color:var(--tint-line);color:var(--accent-d);font-weight:600}
+.filt{margin-bottom:14px}
+.filt .chip{font-size:13px;padding:3px 11px}
+.seg{position:relative;display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px;margin-bottom:14px}
+.seg-ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 12px)/3);background:var(--card);border-radius:9px;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.seg button{position:relative;z-index:1;flex:1;background:transparent;border:0;color:var(--muted);padding:7px 6px;border-radius:9px;font-weight:600;transition:color .25s}
+.seg button:hover{background:transparent;color:var(--text)}
+.seg button.on{color:var(--text)}
+.fbin{transform-origin:var(--ox,100%) var(--oy,0);animation:fbIn .6s cubic-bezier(.22,.8,.24,1) both}
+@keyframes fbIn{from{opacity:0;transform:scale(.82) translateY(-14px)}50%{opacity:1}to{opacity:1;transform:none}}
+.vin{animation:vIn .38s ease-out both}
+@keyframes vIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#list.fade{animation:fadeUp .28s ease}
+@media (prefers-reduced-motion:reduce){.fbin,.vin{animation:none}.seg-ind{transition:none}#list.fade{animation:none}}
+input[type=search]{-webkit-appearance:none;appearance:none;border-radius:12px;padding:8px 16px;margin-bottom:10px}
+.count{font-size:13px;color:var(--muted);margin:0 2px 8px}
+.item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--line));border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.item.done{opacity:.62}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.meta b{color:var(--text);font-weight:600}
+.meta .date{margin-left:auto}
+.tag{background:var(--tint);color:var(--accent-d);border-radius:6px;padding:0 8px;font-size:12px;font-weight:600}
+.tag.ok{background:#2f4a42;color:#8fd0b0}
+.txt{white-space:pre-wrap;word-break:break-word}
+.note{white-space:pre-wrap;word-break:break-word;color:var(--muted);font-size:14px;margin-top:6px}
+.acts{display:flex;align-items:center;gap:8px;margin-top:12px}
+.acts>button:not(.ghost){padding:6px 14px;font-size:14px}
+.acts .sp{margin-left:auto;display:flex;gap:2px}
+.empty,.msg{text-align:center;color:var(--muted);padding:28px 8px}
+input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;-webkit-appearance:none;appearance:none;min-height:42px}
+.seg.two .seg-ind{width:calc((100% - 9px)/2)}
+.nextcard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:16px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);border-left:3px solid var(--accent)}
+.nextcard:hover{background:#3b4958}
+.gnote{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(212,162,127,.12);border:1px solid rgba(212,162,127,.35);font-size:14px;white-space:pre-wrap;word-break:break-word}
+.gnote b{display:block;color:var(--accent);font-size:12px;margin-bottom:2px}
+.nc-note{margin-top:6px;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.nextcard.empty2{border-style:dashed;border-left-style:dashed}
+.nc-top{display:flex;justify-content:space-between;align-items:center}
+.nc-l{font-size:13px;color:var(--accent-d);font-weight:600}
+.nc-main{font-size:20px;font-weight:700;margin-top:4px}
+.nc-sub{color:var(--muted);font-size:14px;margin-top:2px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+.sec-h h2{font-size:17px;margin:0}
+.sec-h .small{padding:5px 12px;font-size:14px}
+.subh{color:var(--muted);font-size:13px;margin:14px 2px 8px}
+.flab{font-size:13px;color:var(--muted);margin:2px 2px 4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:15px}
+.chk input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.dtrow{display:grid;grid-template-columns:1.7fr 1fr;gap:8px}
+.dtrow .pk{padding:9px 10px;justify-content:center}
+.pk{position:relative;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;min-height:42px;font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.pk input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer;border:0}
+.pk-txt.ph{color:var(--muted)}
+.tpanel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:-2px 0 8px}
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thd{text-align:center;color:var(--muted);font-size:12px;margin-bottom:4px}
+.tcol{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;position:relative}
+.tb{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 0;cursor:pointer;flex:none}
+.tb.on{background:var(--accent);color:#2b1d12;border-color:var(--accent);font-weight:700}
+.tclr{display:block;margin:10px auto 0;font:inherit;font-size:13px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+.addmenu{display:block;width:100%;margin:2px 0 10px;padding:9px 12px;font:inherit;font-size:14px;color:var(--accent);background:transparent;border:1px dashed var(--line);border-radius:10px;cursor:pointer;text-align:left}
+.mblock{margin:2px 0 10px}
+.mblock .upimg{margin:2px 0 8px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--text);background:transparent;font:inherit;cursor:pointer}
+.thumbs{margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap}
+.th{position:relative;width:76px;height:76px}
+.th img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.th .tx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;border-radius:50%;border:0;background:#111;color:#fff;font-size:12px;line-height:22px;cursor:pointer}
+.g-menu{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.mleft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.menulink{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:10px;color:var(--accent);font-size:14px;text-decoration:none}
+.mimg{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.lb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.lb img{max-width:96vw;max-height:92vh;object-fit:contain}
+.lb button{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#333;color:#fff;font-size:18px}
+.g-no{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
+.trainno{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.dtrow.eq{grid-template-columns:1fr 1fr}
+.bkbox{margin:0 0 4px}
+.sel{width:100%;box-sizing:border-box;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;min-height:42px;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}
+.bkwho{font-weight:700}
+#pin{position:sticky;top:0;z-index:50;background:var(--bg);margin:-20px -16px 0;padding:20px 16px 4px}
+#pin::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(var(--bg),rgba(43,54,65,0));pointer-events:none}
+.wrap.center #pin{position:static;margin:0;padding:0;background:none}
+.wrap.center #pin::after{display:none}
+.wrap:not(.center) #pin{padding-top:16px;padding-bottom:6px}
+.wrap:not(.center) #pin h1{font-size:22px;margin:0 0 10px}
+.wrap:not(.center) #pin .sub{display:none}
+.wrap:not(.center) #pin .who{margin-bottom:10px}
+.wrap:not(.center) #pin .seg.two button{padding:7px 6px}
+.whor{display:flex;align-items:center;gap:16px}
+.fbn{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--accent);color:#2b3641;font-size:12px;font-weight:700;line-height:18px;text-align:center}
+.fbchips{margin-bottom:14px}
+.fbhead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 2px}
+.fbhead h2{margin:0;font-size:18px}
+.fbhint{color:var(--muted);font-size:13px;margin-bottom:12px}
+.fbh{font-size:14px;color:var(--muted);margin:18px 2px 8px;font-weight:600}
+.fbtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fbdate{margin-left:auto;color:var(--muted);font-size:13px}
+.fbtext{white-space:pre-wrap;word-break:break-word}
+.fbdone{opacity:.65}
+.umw{position:relative;display:inline-block}
+.pillbtn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted)}
+.pillbtn .caret{font-size:10px;opacity:.8;margin-left:-2px}
+.umenu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.umenu button{display:block;width:100%;text-align:center;white-space:nowrap;background:transparent;border:0;border-radius:8px;padding:8px 6px;font-size:13px;color:#ff8a80}
+.umenu button:hover{background:rgba(255,255,255,.06)}
+.upd{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:1000;padding:5px 12px;border:1px solid var(--accent);border-radius:10px;background:rgba(43,54,65,.94);color:var(--accent);font:inherit;font-size:13px;font-weight:500;letter-spacing:.06em;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+.gform .lbl{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}
+.g-place a.pname{font-weight:700;color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;font-size:inherit;border:0;padding:0;background:none}
+.gform h3{margin:0 0 12px;font-size:16px}
+.gcard{border-left-color:var(--line)}
+.gcard.next,.gform{border-left:3px solid var(--accent)}
+.g-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g-date{font-size:20px;font-weight:700}
+.gcard.past .g-date{font-size:17px}
+.tag.cd{background:none;color:var(--accent-d);font-weight:400;font-size:13px;border:0;padding:0;white-space:nowrap;flex:none}
+.tag.warn{background:#5a3a30;color:#ffb199}
+.g-place{margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ginfo{position:relative}
+.ginfo>:nth-last-child(2){padding-right:64px}
+.ginfo .gedit{position:absolute;right:0;bottom:0}
+.g-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g-head .g-no{margin:0}
+.gedit{background:rgba(212,162,127,.12);border:1px solid rgba(212,162,127,.35);color:var(--accent-d);border-radius:10px;padding:3px 12px;font-size:13px;font-weight:500;letter-spacing:.08em}
+.gedit:hover{background:rgba(212,162,127,.2)}
+.gcard .acts{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.gcard .acts>button.ghost{font-size:14px;padding:6px 0;letter-spacing:.08em}
+.g-place a{color:var(--accent-d);font-size:13px;text-decoration:none;border:1px solid var(--tint-line);border-radius:10px;padding:1px 10px}
+.g-addr{color:var(--muted);font-size:14px;margin-top:2px;word-break:break-word}
+.g-book{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.wish{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.wish h4{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.wrow{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
+.wrow .nm{flex:none;width:50px;font-weight:600}
+.wrow .tx{flex:1;word-break:break-word}
+.wrow .tx.none{color:var(--muted)}
+.wrow input{margin:0;flex:1;min-width:0;padding:6px 10px}
+.wrow button{padding:5px 12px;font-size:13px}
+
+/* ---- 按鈕改版：細一點、圓一點、字距拉開 ---- */
+button.pri,button.outl,button.soft,.acts>button:not(.ghost),.wrow button,.cfoot .pri{border-radius:10px;font-weight:500;letter-spacing:.08em}
+button.pri{background:var(--accent);border-color:var(--accent);color:#2b3641;padding:8px 22px;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 2px 8px rgba(0,0,0,.18)}
+button.pri:hover{background:#dcae8c;border-color:#dcae8c}
+button.outl{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:5px 16px;font-size:14px}
+button.outl:hover{background:rgba(212,162,127,.14)}
+button.soft{background:transparent;border:1px solid var(--line);color:var(--muted);padding:5px 16px;font-size:14px}
+button.soft:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.cfoot .pri{padding:9px 24px;font-size:15px;background:transparent;border:1px solid var(--accent);color:var(--accent);box-shadow:none;letter-spacing:.12em}
+.cfoot .pri:hover{background:rgba(212,162,127,.14);border-color:var(--accent)}
+.acts>button.pri{padding:7px 18px;font-size:14px}
+.wrow button.outl{padding:5px 14px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="pin">
+  <header>
+    <h1 id="ttl">🔥 準備好上地獄列車了嗎？</h1>
+    <p class="sub" id="sub" hidden>本車廂禁止冷場，丟了就要聊</p>
+  </header>
+  <div id="pinbar"></div>
+  </div>
+  <div id="app"><div class="msg">載入中…</div></div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ====== 只要改這兩個地方 ====== */
+// 1) Firebase 專案設定
+const APP_VERSION="a8f0e58e";
+const firebaseConfig = {
+  apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
+  authDomain: "gossip-collection.firebaseapp.com",
+  projectId: "gossip-collection",
+  appId: "1:148831577730:web:67314586e4be3cd56ab69b"
+};
+// 2) 三個人的 Google 信箱（小寫）對應名字，只有這三個人能進來
+const PEOPLE_EMAILS = {
+  "lizzz.1920@gmail.com": "Liz",
+  "kaze0927@gmail.com": "Kagi",
+  "p7744533@gmail.com": "沛"
+};
+/* ============================== */
+
+const PEOPLE={"Liz":"var(--gao)","Kagi":"var(--yi)","沛":"var(--pei)"};
+const CATS=["生活近況","工作","感情","旅行美食","好笑的事","想問大家","其他"];
+const LOGIN_TITLE="🔥 準備好上地獄列車了嗎？",MAIN_TITLE="🔥 地獄列車進站中";
+const pinbar=document.getElementById("pinbar"),app=document.getElementById("app"),wrap=document.querySelector(".wrap"),ttl=document.getElementById("ttl"),sub=document.getElementById("sub");
+function setApp(){pinbar.replaceChildren();app.replaceChildren.apply(app,arguments);}
+const fapp=initializeApp(firebaseConfig),auth=getAuth(fapp),db=getFirestore(fapp),col=collection(db,"topics");
+let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",q="",editing=null,sel={cat:"其他",custom:false};
+let composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
+const gcol=collection(db,"gatherings");
+var fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
+let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
+
+function el(tag,props,kids){var e=document.createElement(tag);if(props)for(var k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}
+(kids||[]).forEach(function(c){if(c)e.appendChild(c);});return e;}
+function dotEl(n){var d=el("span",{class:"dot"});d.style.background=PEOPLE[n]||"var(--muted)";return d;}
+function msg(t){setApp(el("div",{class:"msg",text:t}));}
+function fmt(ts){if(!ts)return "";var d=new Date(ts);return (d.getMonth()+1)+"/"+d.getDate();}
+function allCats(){var c=CATS.slice();topics.forEach(function(t){if(t.cat&&c.indexOf(t.cat)<0)c.push(t.cat);});return c;}
+
+const FALLBACK=["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"];
+const IGNORE=["auth/popup-closed-by-user","auth/cancelled-popup-request"];
+function loginErr(t){var box=document.getElementById("loginErr");if(!box){var h=document.querySelector(".hell");if(!h)return;box=el("div",{id:"loginErr",class:"err",style:"margin-top:14px;white-space:pre-line"});h.appendChild(box);}box.textContent=t;}
+function doLogin(btn){
+  var prov=new GoogleAuthProvider();btn.disabled=true;
+  signInWithPopup(auth,prov).catch(function(e){
+    if(FALLBACK.indexOf(e.code)>=0){return signInWithRedirect(auth,prov);}
+    if(IGNORE.indexOf(e.code)>=0)return;
+    loginErr("登入沒有成功（"+(e.code||"未知錯誤")+"），請再試一次。");
+  }).catch(function(e){loginErr("登入沒有成功（"+(e.code||"未知錯誤")+"）。\n請改用 Safari 開啟網址登入。");}).then(function(){btn.disabled=false;});
+}
+getRedirectResult(auth).catch(function(e){if(e&&e.code&&IGNORE.indexOf(e.code)<0)setTimeout(function(){loginErr("登入沒有成功（"+e.code+"）。");},300);});
+
+onAuthStateChanged(auth,function(user){
+  if(unsub){unsub();unsub=null;}
+  me=null;loaded=false;topics=[];editing=null;gatherings=[];gLoaded=false;gErr=false;gEditing=null;view="topics";pendingMeet=false;fbs=[];fbErr=false;lastView="topics";
+  ttl.textContent=LOGIN_TITLE;sub.hidden=true;wrap.classList.add("center");
+  if(!user){
+    var b=el("button",{class:"pri",text:"Google 登入",onclick:function(){doLogin(b);}});
+    setApp(el("div",{class:"box msg hell"},[el("p",{style:"white-space:pre-line",text:"地獄列車即將發車，\n請出示通行證（Google 帳號）。\n名單外的靈魂，請在月台自行反省。"}),b]));return;
+  }
+  me=PEOPLE_EMAILS[(user.email||"").toLowerCase()];
+  if(!me){setApp(el("div",{class:"box msg"},[el("p",{text:"這個帳號（"+user.email+"）不在乘客名單內，請回月台反省。"}),el("button",{text:"換帳號",onclick:function(){signOut(auth);}})]));return;}
+  ttl.textContent=MAIN_TITLE;sub.hidden=false;wrap.classList.remove("center");
+  build();
+  var u1=onSnapshot(col,function(snap){
+    topics=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;});
+    loaded=true;if(editing){return;}refresh();
+  },function(){msg("讀取失敗：請確認 Firestore 規則已設定，且你的信箱在名單內。");});
+  var u2=onSnapshot(gcol,function(snap){
+    gatherings=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;});
+    gLoaded=true;gErr=false;renderNext();if(!gEditing)renderMeetSafe();
+  },function(){gLoaded=true;gErr=true;renderNext();renderMeet();});
+  var u3=onSnapshot(fbcol,function(snap){
+    fbs=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;});fbErr=false;renderFb();
+  },function(){fbErr=true;renderFb();});
+  unsub=function(){u1();u2();u3();};
+});
+
+/* ===== 聚會功能 ===== */
+var WD=["日","一","二","三","四","五","六"];
+function pad2(n){return (n<10?"0":"")+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+function parseD(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function fmtDate(s){var d=parseD(s);if(!d)return s||"";return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）";}
+function trainNo(s){var m=/^\d{2}(\d{2})-(\d{2})-(\d{2})$/.exec(s||"");return m?m[1]+m[2]+m[3]:"";}
+function cd(s){var d=parseD(s);if(!d)return "";var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());var diff=Math.round((d-t0)/864e5);return diff===0?"就是今天！":diff===1?"明天":"還有 "+diff+" 天";}
+function ascD(a,b){var x=(a.date||"")+(a.time||""),y=(b.date||"")+(b.time||"");return x<y?-1:x>y?1:0;}
+function upcoming(){var t=todayStr();return gatherings.filter(function(g){return (g.date||"")>=t;}).sort(ascD);}
+function pastList(){var t=todayStr();return gatherings.filter(function(g){return (g.date||"")<t;}).sort(function(a,b){return -ascD(a,b);});}
+function typingInMeet(){var a=document.activeElement;return !!(a&&meetBox&&meetBox.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName));}
+function renderMeetSafe(){if(typingInMeet()){pendingMeet=true;return;}renderMeet();}
+
+function initMainNav(nav){
+  mainBtns=[];mainInd=el("span",{class:"seg-ind"});nav.appendChild(mainInd);
+  [["topics","🍸 地獄茶水間"],["meet","🚉 列車車次"]].forEach(function(a){
+    var b=el("button",{text:a[1]});b.addEventListener("click",function(){setView(a[0]);});
+    b.dataset.v=a[0];mainBtns.push(b);nav.appendChild(b);
+  });
+}
+function setView(v){
+  if(v!=="feedback")lastView=v;
+  var prev=view;
+  view=v;viewT.classList.toggle("hidden",v!=="topics");viewM.classList.toggle("hidden",v!=="meet");if(viewF)viewF.classList.toggle("hidden",v!=="feedback");
+  mainInd.style.opacity=v==="feedback"?"0":"1";
+  mainBtns.forEach(function(b){b.classList.toggle("on",b.dataset.v===v);});
+  if(v!=="feedback")mainInd.style.transform="translateX(calc("+(v==="meet"?1:0)+" * (100% + 3px)))";
+  if(prev!==v){
+    if(v==="feedback"&&viewF){
+      try{var bt=document.querySelector(".who > .link"),vr=viewF.getBoundingClientRect(),br=bt&&bt.getBoundingClientRect();
+        if(br){viewF.style.setProperty("--ox",Math.round(br.left+br.width/2-vr.left)+"px");viewF.style.setProperty("--oy",Math.round(br.top+br.height/2-vr.top)+"px");}}catch(e){}
+      viewF.classList.remove("fbin");void viewF.offsetWidth;viewF.classList.add("fbin");
+    }else if(prev==="feedback"){
+      var t=v==="meet"?viewM:viewT;if(t){t.classList.remove("vin");void t.offsetWidth;t.classList.add("vin");}
+    }
+  }
+}
+
+function renderNext(){
+  if(!nextBox)return;nextBox.replaceChildren();
+  if(!gLoaded||gErr)return;
+  var g=upcoming()[0],box;
+  if(g){
+    box=el("div",{class:"nextcard",role:"button",tabindex:"0"},[
+      el("div",{class:"nc-top"},[el("span",{class:"nc-l",text:"🚉 下一班車次"+(trainNo(g.date)?" · "+trainNo(g.date):"")}),el("span",{class:"tag cd",text:cd(g.date)})]),
+      el("div",{class:"nc-main",text:fmtDate(g.date)+(g.time?"　"+g.time:"")}),
+      el("div",{class:"nc-sub",text:"📍 "+(g.place||"地點還沒決定")+(g.booked?"　✅ 已訂位":"")}),
+      g.note?el("div",{class:"nc-note",text:"📝 "+g.note}):null]);
+  }else{
+    box=el("div",{class:"nextcard empty2",role:"button",tabindex:"0"},[
+      el("div",{class:"nc-l",text:"🚉 下一班車次"}),el("div",{class:"nc-sub",text:"還沒安排，點這裡新增"})]);
+  }
+  box.addEventListener("click",function(){if(!g)gEditing="new";setView("meet");renderMeet();});
+  nextBox.appendChild(box);
+}
+
+function renderMeet(){
+  if(!meetBox)return;meetBox.replaceChildren();pendingMeet=false;
+  if(gErr){meetBox.appendChild(el("div",{class:"box msg",style:"white-space:pre-line",text:"讀不到聚會資料。\n請先到 Firebase 更新 Firestore 規則（加入 gatherings），再重新整理。"}));return;}
+  if(!gLoaded){meetBox.appendChild(el("div",{class:"empty",text:"載入中…"}));return;}
+  var up=upcoming(),past=pastList();
+  meetBox.appendChild(el("div",{class:"sec-h"},[el("h2",{text:"下一班車次"}),
+    gEditing?null:el("button",{class:"pri small",text:"＋ 新增",onclick:function(){gEditing="new";renderMeet();}})]));
+  if(gEditing==="new")meetBox.appendChild(gForm(null));
+  if(!up.length&&gEditing!=="new")meetBox.appendChild(el("div",{class:"empty",style:"white-space:pre-line",text:"還沒安排下一班車次\n按右上角「＋ 新增」開始"}));
+  up.forEach(function(g,i){
+    if(i===1)meetBox.appendChild(el("div",{class:"subh",text:"之後的安排"}));
+    meetBox.appendChild(gEditing===g.id?gForm(g):gCard(g,i===0?"next":"later"));
+  });
+  meetBox.appendChild(el("div",{class:"sec-h",style:"margin-top:22px"},[el("h2",{text:"聚會紀錄"+(past.length?"（"+past.length+"）":"")})]));
+  if(!past.length)meetBox.appendChild(el("div",{class:"empty",text:"還沒有紀錄。聚會日期過了之後，會自動移到這裡。"}));
+  past.forEach(function(g){meetBox.appendChild(gEditing===g.id?gForm(g):gCard(g,"past"));});
+}
+
+function safeMapUrl(u){
+  u=(u||"").trim();if(!u)return "";
+  if(!/^https?:\/\//i.test(u)){if(/^(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(u))u="https://"+u;else return "";}
+  try{var x=new URL(u);var h=x.hostname.toLowerCase();
+    var okH=h==="maps.app.goo.gl"||h==="goo.gl"||h==="maps.google.com"||/^(www\.)?google\.[a-z.]+$/.test(h);
+    if(!okH)return "";
+    if((h==="goo.gl")&&x.pathname.indexOf("/maps")!==0)return "";
+    if(/^(www\.)?google\.[a-z.]+$/.test(h)&&x.pathname.indexOf("/maps")!==0)return "";
+    return x.href;}catch(e){return "";}
+}
+function nameFromMapUrl(u){
+  try{var x=new URL(u);
+    var m=x.pathname.match(/\/maps\/place\/([^/]+)/);
+    if(m)return decodeURIComponent(m[1].replace(/\+/g," ")).trim();
+    var q=x.searchParams.get("q")||x.searchParams.get("query");
+    if(q&&!/^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(q))return q.trim();
+  }catch(e){}
+  return "";
+}
+function safeUrl(u){u=(u||"").trim();if(!u)return "";if(!/^https?:\/\//i.test(u))u="https://"+u;try{var x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.indexOf(".")>0?x.href:"";}catch(e){return "";}}
+function compressImg(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=rej;fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+  var r=Math.min(1,1100/Math.max(im.width,im.height)),w=Math.round(im.width*r),h=Math.round(im.height*r),cv=document.createElement("canvas");
+  cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);var q=.7,u=cv.toDataURL("image/jpeg",q);
+  while(u.length>250000&&q>.35){q-=.1;u=cv.toDataURL("image/jpeg",q);}res(u);};im.src=fr.result;};fr.readAsDataURL(file);});}
+function lightbox(src){var ov=el("div",{class:"lb"},[el("img",{src:src,alt:"菜單圖片"}),el("button",{type:"button",text:"✕"})]);ov.addEventListener("click",function(){ov.remove();});document.body.appendChild(ov);}
+function gForm(g){
+  var d=g||{};
+  var dIn=el("input",{type:"date","aria-label":"日期"});dIn.value=d.date||"";
+  var dTxt=el("span",{class:"pk-txt"});
+  var trainTag=el("span",{class:"trainno"});
+  function showD(){dTxt.textContent=dIn.value?fmtDate(dIn.value):"選擇日期";dTxt.classList.toggle("ph",!dIn.value);trainTag.textContent=trainNo(dIn.value)?"　車次 "+trainNo(dIn.value):"";}
+  showD();dIn.addEventListener("change",showD);dIn.addEventListener("input",showD);
+  dIn.addEventListener("click",function(){try{if(dIn.showPicker)dIn.showPicker();}catch(e){}});
+  var date={get value(){return dIn.value;}};
+  var dateBtn=el("div",{class:"pk"},[dTxt,dIn]);
+  var tm=(g?(d.time||""):"19:30").split(":"),tH=tm[0]||"",tM=tm[1]||"";
+  var tTxt=el("span",{class:"pk-txt"}),hCol=el("div",{class:"tcol"}),mCol=el("div",{class:"tcol"});
+  var timeBtn=el("button",{type:"button",class:"pk pkb"},[tTxt]);
+  var tPanel=el("div",{class:"tpanel hidden"});
+  var hBtns=[],mBtns=[],mList=["00","15","30","45"];
+  if(tM&&mList.indexOf(tM)<0)mList.push(tM);
+  function tRefresh(){
+    tTxt.textContent=tH?tH+":"+(tM||"00"):"選擇時間";tTxt.classList.toggle("ph",!tH);
+    hBtns.forEach(function(b){b.classList.toggle("on",b.textContent===tH);});
+    mBtns.forEach(function(b){b.classList.toggle("on",!!tH&&b.textContent===(tM||"00"));});
+  }
+  for(var hh=0;hh<24;hh++)(function(h){var b=el("button",{type:"button",class:"tb",text:pad2(h)});
+    b.addEventListener("click",function(){tH=pad2(h);if(!tM)tM="00";tRefresh();});hBtns.push(b);hCol.appendChild(b);})(hh);
+  mList.forEach(function(m){var b=el("button",{type:"button",class:"tb",text:m});
+    b.addEventListener("click",function(){tM=m;if(!tH)tH="19";tRefresh();tPanel.classList.add("hidden");});mBtns.push(b);mCol.appendChild(b);});
+  var tClear=el("button",{type:"button",class:"tclr",text:"清除時間",onclick:function(){tH="";tM="";tRefresh();tPanel.classList.add("hidden");}});
+  tPanel.append(el("div",{class:"tcols"},[el("div",{},[el("div",{class:"thd",text:"時"}),hCol]),el("div",{},[el("div",{class:"thd",text:"分"}),mCol])]),tClear);
+  timeBtn.addEventListener("click",function(){
+    tPanel.classList.toggle("hidden");
+    if(!tPanel.classList.contains("hidden")){var on=hCol.querySelector(".on");hCol.scrollTop=(on?on.offsetTop:hBtns[19].offsetTop)-70;}
+  });
+  tRefresh();
+  var time={get value(){return tH?tH+":"+(tM||"00"):"";}};
+  var place=el("input",{type:"text",placeholder:"餐廳／地點",maxlength:"60"});place.value=d.place||"";
+  var mapUrl=el("input",{type:"url",placeholder:"貼上 Google 地圖連結（選填）",maxlength:"500",inputmode:"url"});mapUrl.value=d.mapUrl||"";
+  var mapHint=el("div",{class:"flab hidden",text:""});
+  var autoName=d.place||"";
+  function onMap(){
+    var raw=mapUrl.value,um=raw.match(/https?:\/\/\S+/),pre="";
+    if(um&&um[0]!==raw.trim()){pre=raw.replace(um[0],"").trim().split(/\n/)[0].trim();mapUrl.value=um[0];}
+    var u=safeMapUrl(mapUrl.value);
+    if(!mapUrl.value.trim()){mapHint.classList.add("hidden");return;}
+    mapHint.classList.remove("hidden");
+    if(!u){mapHint.textContent="⚠️ 這看起來不是 Google 地圖連結";return;}
+    var n=nameFromMapUrl(u)||pre;
+    if(n){
+      if(!place.value.trim()||place.value===autoName){place.value=n.slice(0,60);autoName=place.value;}
+      mapHint.textContent="✓ 已帶入店名，連結可以點";
+    }else{mapHint.textContent=place.value.trim()?"✓ 連結可以點":"✓ 連結可以點，記得在上面填店名";}
+  }
+  mapUrl.addEventListener("input",onMap);mapUrl.addEventListener("change",onMap);
+  var menuIn=el("input",{type:"url",placeholder:"貼上菜單連結（官網、IG、Google 地圖…）",maxlength:"500",inputmode:"url"});menuIn.value=d.menuUrl||"";
+  var imgs=(d.menuImgs||[]).slice(),thumbs=el("div",{class:"thumbs"}),imgMsg=el("div",{class:"flab"});
+  var fileIn=el("input",{type:"file",accept:"image/*",multiple:"multiple",class:"hidden"});
+  function renderThumbs(){thumbs.replaceChildren();imgs.forEach(function(u,i){
+    var x=el("button",{type:"button",class:"tx",text:"✕","aria-label":"移除圖片"});x.addEventListener("click",function(){imgs.splice(i,1);renderThumbs();});
+    var im=el("img",{src:u,alt:"菜單圖片"});im.addEventListener("click",function(){lightbox(u);});
+    thumbs.appendChild(el("div",{class:"th"},[im,x]));});}
+  renderThumbs();
+  fileIn.addEventListener("change",async function(){
+    var fs=Array.prototype.slice.call(fileIn.files||[]);imgMsg.textContent="";
+    for(var i=0;i<fs.length;i++){
+      if(imgs.length>=3){imgMsg.textContent="最多放 3 張圖片";break;}
+      try{var u=await compressImg(fs[i]);var tot=imgs.reduce(function(a,b){return a+b.length;},0);
+        if(tot+u.length>780000){imgMsg.textContent="圖片太大放不下，請少放一張或換小一點的圖";break;}
+        imgs.push(u);renderThumbs();}catch(e){imgMsg.textContent="這張圖片讀不到，換一張試試";}
+    }
+    fileIn.value="";
+  });
+  var upBtn=el("button",{type:"button",class:"ghost upimg",text:"🖼 上傳圖片",onclick:function(){fileIn.click();}});
+  var hasMenu=!!(d.menuUrl||imgs.length);
+  var mBlock=el("div",{class:"mblock"+(hasMenu?"":" hidden")},[el("div",{class:"flab",text:"菜單：貼連結，或上傳圖片（最多 3 張），兩種都放也可以"}),menuIn,el("div",{},[upBtn,fileIn]),thumbs,imgMsg]);
+  var addMenu=el("button",{type:"button",class:"addmenu"+(hasMenu?" hidden":""),text:"＋ 新增菜單"});
+  addMenu.addEventListener("click",function(){mBlock.classList.remove("hidden");addMenu.classList.add("hidden");});
+  var booked=el("input",{type:"checkbox"});booked.checked=!!d.booked;
+  var bookNote=el("input",{type:"text",placeholder:"例如：電話、包廂、窗邊位、慶生蛋糕…（選填）",maxlength:"80"});bookNote.value=d.bookNote||"";
+  var booker=el("select",{class:"sel","aria-label":"訂位人"});
+  [["","選擇"],["陳小姐","陳小姐"],["董小姐","董小姐"],["楊小姐","楊小姐"]].forEach(function(o){booker.appendChild(el("option",{value:o[0],text:o[1]}));});
+  booker.value=d.booker||"";
+  var party=el("input",{type:"number",class:"sel",min:"1",max:"99",inputmode:"numeric","aria-label":"人數",placeholder:"人數"});party.value=(g&&!d.partySize)?"":(d.partySize||3);
+  var bkBox=el("div",{class:"bkbox"+((d.booked||d.booker||d.bookNote)?"":" hidden")},[
+    el("div",{class:"dtrow eq"},[el("div",{},[el("div",{class:"flab",text:"訂位人"}),booker]),el("div",{},[el("div",{class:"flab",text:"人數"}),party])]),
+    el("div",{class:"flab",text:"訂位備註"}),bookNote]);
+  booked.addEventListener("change",function(){if(booked.checked)bkBox.classList.remove("hidden");});
+  var note=el("textarea",{rows:"2",placeholder:"例如：有人會晚到、有人不吃牛、要慶生、需要兒童椅…（選填）"});note.value=d.note||"";
+  var err=el("div",{class:"err hidden"});
+  var save=el("button",{class:"pri",text:"儲存",onclick:function(){
+    if(!date.value){err.textContent="請先選日期。";err.classList.remove("hidden");return;}
+    var data={date:date.value,time:time.value,place:place.value.trim(),mapUrl:safeMapUrl(mapUrl.value),menuUrl:safeUrl(menuIn.value),menuImgs:imgs,booked:booked.checked,booker:booker.value,partySize:parseInt(party.value,10)||0,bookNote:bookNote.value.trim(),note:note.value.trim()};
+    if(g){updateDoc(doc(db,"gatherings",g.id),data).catch(function(){});}
+    else{data.wishes={};data.createdBy=me;data.createdAt=Date.now();addDoc(gcol,data).catch(function(){});}
+    gEditing=null;renderMeet();renderNext();
+  }});
+  var cancel=el("button",{text:"取消",onclick:function(){gEditing=null;renderMeet();}});
+  return el("div",{class:"box gform"},[
+    el("h3",{},[el("span",{text:g?"編輯列車資訊":"列車資訊"}),trainTag]),
+    el("div",{class:"dtrow"},[el("div",{},[el("div",{class:"flab",text:"日期"}),dateBtn]),el("div",{},[el("div",{class:"flab",text:"時間"}),timeBtn])]),tPanel,
+    el("div",{class:"flab",text:"餐廳／地點"}),place,el("div",{class:"flab",text:"Google 地圖連結（導航、看店家資訊用）"}),mapUrl,mapHint,addMenu,mBlock,
+    el("label",{class:"chk"},[booked,el("span",{text:"已訂位"})]),bkBox,el("label",{class:"lbl",text:"📝 備註（特殊狀況／聚會心得）"}),note,err,
+    el("div",{class:"acts"},[save,cancel])]);
+}
+
+function infoText(g){
+  var L=["🚉 車次 "+(trainNo(g.date)||"－"),"📅 "+fmtDate(g.date)+(g.time?" "+g.time:""),"📍 "+(g.place||"地點還沒決定")];
+  if(g.addr)L.push("　"+g.addr);
+  if(g.mapUrl)L.push("🗺 "+g.mapUrl);
+  if(g.menuUrl)L.push("📖 菜單："+g.menuUrl);
+  if(g.menuImgs&&g.menuImgs.length)L.push("🖼 菜單圖片 "+g.menuImgs.length+" 張（到 App 的聚會頁看）");
+  var bi=[g.booker,g.partySize?g.partySize+" 位":"",g.bookNote].filter(Boolean).join("，");L.push(g.booked?"✅ 已訂位"+(bi?"（"+bi+"）":""):"⚠️ 還沒訂位");
+  var w=[];Object.keys(PEOPLE).forEach(function(n){var v=g.wishes&&g.wishes[n];if(v)w.push(n+"："+v);});
+  if(w.length)L.push("🍽 最後的晚餐："+w.join("、"));
+  if(g.note)L.push("📝 "+g.note);
+  return L.join("\n");
+}
+function copyText(t,btn){
+  var old=btn.textContent;
+  function ok(){btn.textContent="已複製 ✓";setTimeout(function(){btn.textContent=old;},1500);}
+  function fallback(){var ta=el("textarea",{style:"position:fixed;opacity:0;top:0"});ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}ta.remove();}
+  try{navigator.clipboard.writeText(t).then(ok,fallback);}catch(e){fallback();}
+}
+
+function gCard(g,mode){
+  var c=el("div",{class:"item gcard "+mode});
+  var ref=doc(db,"gatherings",g.id);
+  var info=el("div",{class:"ginfo"});
+  var edit=el("button",{class:"gedit",text:"編輯",onclick:function(){gEditing=g.id;renderMeet();}});
+  info.appendChild(el("div",{class:"g-head"},[el("div",{class:"g-no",text:trainNo(g.date)?"🚉 車次 "+trainNo(g.date):""}),mode==="past"?null:el("span",{class:"tag cd",text:cd(g.date)})]));
+  info.appendChild(el("div",{class:"g-top"},[el("div",{class:"g-date",text:fmtDate(g.date)+(g.time?"　"+g.time:"")})]));
+  var pl=el("div",{class:"g-place"});
+  var mu=safeMapUrl(g.mapUrl);
+  var pname="📍 "+(g.place||(mu?"Google 地圖地點":"地點還沒決定"));
+  var mhref=mu||((g.place||g.addr)?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((g.place||"")+" "+(g.addr||"")):"");
+  if(mhref)pl.appendChild(el("a",{class:"pname",href:mhref,target:"_blank",rel:"noopener noreferrer",text:pname}));
+  else pl.appendChild(el("b",{text:pname}));
+  info.appendChild(pl);
+  if(g.addr)info.appendChild(el("div",{class:"g-addr",text:g.addr}));
+  var mu2=safeUrl(g.menuUrl),mi=g.menuImgs||[];
+  var mr=el("div",{class:"g-menu"}),ml=el("div",{class:"mleft"});
+  if(mu2)ml.appendChild(el("a",{class:"menulink",href:mu2,target:"_blank",rel:"noopener noreferrer",text:"📖 看菜單"}));
+  mi.forEach(function(u){var im=el("img",{src:u,alt:"菜單圖片",class:"mimg"});im.addEventListener("click",function(){lightbox(u);});ml.appendChild(im);});
+  if(mu2||mi.length){mr.appendChild(ml);info.appendChild(mr);}
+  if(mode!=="past")info.appendChild(el("div",{class:"g-book"},[el("span",{class:"tag "+(g.booked?"ok":"warn"),text:g.booked?"✓ 已訂位":"還沒訂位"}),(g.booker||g.partySize)?el("span",{class:"bkwho",text:[g.booker,g.partySize?g.partySize+" 位":""].filter(Boolean).join(" ")}):null,g.bookNote?el("span",{text:g.bookNote}):null]));
+  info.appendChild(edit);c.appendChild(info);
+  if(mode!=="past"){
+    var wish=el("div",{class:"wish"},[el("h4",{text:"🍽 最後的晚餐"})]);
+    Object.keys(PEOPLE).forEach(function(n){
+      var row=el("div",{class:"wrow"},[dotEl(n),el("span",{class:"nm",text:n})]);
+      var v=(g.wishes&&g.wishes[n])||"";
+      if(n===me){
+        var inp=el("input",{type:"text",placeholder:"我最後想吃的是…",maxlength:"60"});inp.value=v;
+        var sv=el("button",{class:"outl",text:"儲存"});
+        var doSave=function(){var o={};o["wishes."+me]=inp.value.trim();updateDoc(ref,o).catch(function(){});sv.textContent="已存 ✓";setTimeout(function(){sv.textContent="儲存";},1500);};
+        sv.addEventListener("click",doSave);
+        inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();doSave();inp.blur();}});
+        row.append(inp,sv);
+      }else{row.appendChild(el("span",{class:"tx"+(v?"":" none"),text:v||"還沒填"}));}
+      wish.appendChild(row);
+    });
+    c.appendChild(wish);
+  }
+  if(g.note)c.appendChild(el("div",{class:"gnote"},[el("b",{text:"📝 備註"}),el("div",{text:g.note})]));
+  var acts=el("div",{class:"acts"});
+  if(mode!=="past"){var cp=el("button",{class:"ghost",text:"複製資訊"});cp.addEventListener("click",function(){copyText(infoText(g),cp);});acts.appendChild(cp);}
+  var del=el("button",{class:"ghost",text:"刪除"});
+  del.addEventListener("click",function(){
+    if(del.dataset.arm){deleteDoc(ref).catch(function(){});return;}
+    del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");
+    setTimeout(function(){if(!del.isConnected)return;delete del.dataset.arm;del.textContent="刪除";del.classList.remove("danger");},3000);});
+  acts.appendChild(el("div",{class:"sp"},[del]));
+  c.appendChild(acts);
+  return c;
+}
+
+/* ===== 許願池（App 意見回饋） ===== */
+var FBT={bug:"🐞 遇到問題",wish:"✨ 想要的功能"};
+function renderFb(){
+  if(fbBadge){var n=me==="沛"?fbs.filter(function(f){return !f.done;}).length:0;fbBadge.textContent=n;fbBadge.classList.toggle("hidden",!n);}
+  if(!fbListBox)return;fbListBox.replaceChildren();
+  if(fbErr){fbListBox.appendChild(el("div",{class:"empty",style:"white-space:pre-line",text:"讀不到許願池。\n請先到 Firebase 更新 Firestore 規則（加入 feedback）。"}));return;}
+  var list=fbs.slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+  var todo=list.filter(function(f){return !f.done;}),done=list.filter(function(f){return f.done;});
+  if(!list.length){fbListBox.appendChild(el("div",{class:"empty",text:"還沒有人許願，你來當第一個。"}));return;}
+  if(todo.length){fbListBox.appendChild(el("h3",{class:"fbh",text:"待處理（"+todo.length+"）"}));todo.forEach(function(f){fbListBox.appendChild(fbCard(f));});}
+  if(done.length){fbListBox.appendChild(el("h3",{class:"fbh",text:"已處理（"+done.length+"）"}));done.forEach(function(f){fbListBox.appendChild(fbCard(f));});}
+}
+function fbCard(f){
+  var c=el("div",{class:"item fbitem"+(f.done?" fbdone":"")}),ref=doc(db,"feedback",f.id);
+  c.appendChild(el("div",{class:"fbtop"},[dotEl(f.who),el("b",{text:f.who||"?"}),el("span",{class:"tag",text:FBT[f.type]||FBT.wish}),el("span",{class:"fbdate",text:fmt(f.createdAt)})]));
+  c.appendChild(el("div",{class:"fbtext",text:f.text||""}));
+  var acts=el("div",{class:"acts"});
+  if(me==="沛"){var go=el("button",{class:f.done?"soft":"outl",text:f.done?"還原":"已處理"});
+    go.addEventListener("click",function(){updateDoc(ref,{done:!f.done,doneAt:f.done?0:Date.now()}).catch(function(){});});acts.appendChild(go);}
+  if(me==="沛"||f.who===me){var del=el("button",{class:"ghost",text:"刪除"}),armed=false;
+    del.addEventListener("click",function(){
+      if(!armed){armed=true;del.textContent="再按一次確定刪除";del.classList.add("danger");setTimeout(function(){armed=false;del.textContent="刪除";del.classList.remove("danger");},3000);}
+      else deleteDoc(ref).catch(function(){});});
+    acts.appendChild(el("span",{class:"sp"},[del]));}
+  c.appendChild(acts);return c;
+}
+function buildFb(){
+  var chips=el("div",{class:"chips fbchips"}),txt=el("textarea",{rows:"4",maxlength:"500",placeholder:"寫下你遇到的狀況，或想要的功能…"});
+  function drawChips(){chips.replaceChildren();Object.keys(FBT).forEach(function(k){
+    chips.appendChild(el("button",{type:"button",class:"chip"+(fbType===k?" on":""),text:FBT[k],onclick:function(){fbType=k;drawChips();}}));});}
+  drawChips();
+  fbMsg=el("div",{class:"flab"});
+  var go=el("button",{class:"pri",text:"送出願望"});
+  go.addEventListener("click",function(){
+    var v=txt.value.trim();if(!v){fbMsg.textContent="還沒寫內容喔";return;}
+    go.disabled=true;
+    addDoc(fbcol,{text:v,type:fbType,who:me,createdAt:Date.now(),done:false,doneAt:0}).then(function(){txt.value="";fbMsg.textContent="已送出 ✓";setTimeout(function(){fbMsg.textContent="";},2500);}).catch(function(){fbMsg.textContent="送出失敗，請稍後再試";}).then(function(){go.disabled=false;});
+  });
+  fbListBox=el("div");
+  return el("div",{class:"hidden"},[
+    el("div",{class:"fbhead"},[el("h2",{text:"🪄 許願池"}),el("button",{class:"link",text:"← 返回",onclick:function(){setView(lastView);}})]),
+    el("div",{class:"fbhint",text:"遇到問題、想要新功能，寫在這裡送出，沛會看到。"}),
+    el("div",{class:"box"},[chips,txt,el("div",{class:"cfoot"},[fbMsg,go])]),
+    fbListBox]);
+}
+
+function build(){
+  fbBadge=el("span",{class:"fbn hidden"});
+  var fbBtn=el("button",{class:"link",onclick:function(){setView(view==="feedback"?lastView:"feedback");}},[el("span",{text:"🪄 許願池"}),fbBadge]);
+  var umenu=el("div",{class:"umenu hidden"},[el("button",{type:"button",text:"下車（登出）",onclick:function(){umenu.classList.add("hidden");signOut(auth);}})]);
+  var pillBtn=el("button",{type:"button",class:"pill pillbtn","aria-haspopup":"true"},[dotEl(me),el("span",{text:"乘客："+me}),el("span",{class:"caret",text:"▾"})]);
+  pillBtn.addEventListener("click",function(e){e.stopPropagation();umenu.classList.toggle("hidden");});
+  if(!window.__umClose){window.__umClose=true;document.addEventListener("click",function(){var m=document.querySelector(".umenu");if(m)m.classList.add("hidden");});}
+  var who=el("div",{class:"who"},[
+    el("span",{class:"umw"},[pillBtn,umenu]),
+    fbBtn]);
+
+  var nt=el("textarea",{id:"nt",rows:"2",placeholder:"這站想聊什麼？"});
+  var nn=el("textarea",{id:"nn",rows:"2",placeholder:"補充說明（選填）",class:"hidden"});
+  catBox=el("div",{class:"chips scroll"});
+  ccEl=el("input",{type:"text",id:"cc",placeholder:"輸入自訂分類（12 字內）",maxlength:"12",class:"hidden"});
+  var tog=el("button",{class:"link",text:"＋補充說明"});
+  tog.addEventListener("click",function(){var h=nn.classList.toggle("hidden");tog.textContent=h?"＋補充說明":"－收起補充";if(!h)nn.focus();});
+  var add=el("button",{class:"pri",text:"投進車廂"});
+  add.addEventListener("click",function(){addTopic(add);});
+  composer=el("div",{class:"box composer"},[nt,nn,catBox,ccEl,el("div",{class:"cfoot"},[tog,add])]);
+
+  tabsBox=el("div",{class:"seg"});initTabs();
+  searchEl=el("input",{type:"search",id:"sq",placeholder:"🔍 搜尋話題"});
+  searchEl.addEventListener("input",function(){q=searchEl.value;renderList();});
+  filtBox=el("div",{class:"chips scroll filt"});
+  listBox=el("div",{id:"list"});
+  nextBox=el("div");
+  viewT=el("div",{},[nextBox,composer,tabsBox,searchEl,filtBox,listBox]);
+  meetBox=el("div");
+  meetBox.addEventListener("focusout",function(){if(pendingMeet)setTimeout(function(){if(!gEditing&&!typingInMeet()){pendingMeet=false;renderMeet();}},300);});
+  viewM=el("div",{class:"hidden"},[meetBox]);
+  var nav=el("div",{class:"seg two"});initMainNav(nav);
+  viewF=buildFb();
+  pinbar.replaceChildren(who,nav);app.replaceChildren(viewT,viewM,viewF);
+  refresh();renderNext();renderMeet();renderFb();setView("topics");
+}
+
+function refresh(){renderCatChips();renderTabs();renderFilter();renderList();}
+
+function renderCatChips(){
+  catBox.replaceChildren();
+  allCats().forEach(function(c){
+    catBox.appendChild(el("button",{class:"chip"+(!sel.custom&&sel.cat===c?" on":""),text:c,onclick:function(){sel.custom=false;sel.cat=c;ccEl.classList.add("hidden");renderCatChips();}}));
+  });
+  catBox.appendChild(el("button",{class:"chip"+(sel.custom?" on":""),text:"＋自訂",onclick:function(){sel.custom=true;ccEl.classList.remove("hidden");renderCatChips();ccEl.focus();}}));
+}
+var TABS=[["todo","候審"],["done","結案"],["all","全部"]],tabBtns=[],tabInd;
+function initTabs(){
+  tabBtns=[];tabInd=el("span",{class:"seg-ind"});tabsBox.appendChild(tabInd);
+  TABS.forEach(function(a){
+    var b=el("button",{text:a[1]});
+    b.addEventListener("click",function(){if(tab===a[0])return;tab=a[0];renderTabs();renderList();fadeList();});
+    tabBtns.push(b);tabsBox.appendChild(b);
+  });
+}
+function renderTabs(){
+  var todo=topics.filter(function(t){return !t.done;}).length,n=[todo,topics.length-todo,topics.length],idx=0;
+  TABS.forEach(function(a,i){tabBtns[i].textContent=a[1]+" "+n[i];tabBtns[i].classList.toggle("on",tab===a[0]);if(tab===a[0])idx=i;});
+  tabInd.style.transform="translateX(calc("+idx+" * (100% + 3px)))";
+}
+function fadeList(){listBox.classList.remove("fade");void listBox.offsetWidth;listBox.classList.add("fade");}
+function renderFilter(){
+  filtBox.replaceChildren();
+  filtBox.appendChild(el("button",{class:"chip"+(catF===""?" on":""),text:"全部分類",onclick:function(){catF="";renderFilter();renderList();}}));
+  allCats().forEach(function(c){filtBox.appendChild(el("button",{class:"chip"+(catF===c?" on":""),text:c,onclick:function(){catF=c;renderFilter();renderList();}}));});
+}
+
+function renderList(){
+  var items=topics.filter(function(t){
+    if(tab==="todo"&&t.done)return false;if(tab==="done"&&!t.done)return false;
+    if(catF&&t.cat!==catF)return false;
+    if(q){var s=((t.text||"")+(t.note||"")+(t.cat||"")+(t.who||"")).toLowerCase();if(s.indexOf(q.toLowerCase())<0)return false;}
+    return true;
+  }).sort(function(a,b){return tab==="done"?(b.doneAt||0)-(a.doneAt||0):(b.createdAt||0)-(a.createdAt||0);});
+  listBox.replaceChildren();
+  if(!loaded){listBox.appendChild(el("div",{class:"empty",text:"載入中…"}));return;}
+  if(!items.length){
+    var fresh=tab==="todo"&&!catF&&!q;
+    listBox.appendChild(el("div",{class:"empty",style:"white-space:pre-line",text:fresh?"🚉 車廂空蕩蕩\n快丟個話題上車吧！":"這裡還沒有話題"}));return;
+  }
+  listBox.appendChild(el("div",{class:"count",text:"共 "+items.length+" 條"}));
+  items.forEach(function(t){listBox.appendChild(card(t));});
+}
+
+function card(t){
+  var c=el("div",{class:"item"+(t.done?" done":"")});
+  c.style.setProperty("--c",PEOPLE[t.who]||"var(--line)");
+  var ref=doc(db,"topics",t.id);
+  if(editing===t.id){
+    var et=el("textarea");et.value=t.text||"";
+    var en=el("textarea",{placeholder:"補充說明"});en.value=t.note||"";
+    var ec=el("input",{type:"text",placeholder:"分類",maxlength:"12"});ec.value=t.cat||"";
+    c.append(et,en,ec,el("div",{class:"acts"},[
+      el("button",{class:"pri",text:"儲存",onclick:function(){var v=et.value.trim();if(!v)return;
+        updateDoc(ref,{text:v,note:en.value.trim(),cat:ec.value.trim()||"其他"}).catch(function(){});editing=null;renderList();}}),
+      el("button",{text:"取消",onclick:function(){editing=null;refresh();}})]));
+    return c;
+  }
+  c.appendChild(el("div",{class:"meta"},[dotEl(t.who),el("b",{text:t.who||"?"}),el("span",{class:"tag",text:t.cat||"其他"}),t.done?el("span",{class:"tag ok",text:"✓ 已聊過"}):null,el("span",{class:"date",text:fmt(t.createdAt)})]));
+  c.appendChild(el("div",{class:"txt",text:t.text||""}));
+  if(t.note)c.appendChild(el("div",{class:"note",text:t.note}));
+  var go=el("button",{class:t.done?"soft":"outl",text:t.done?"還原":"結案",onclick:function(){
+    updateDoc(ref,{done:!t.done,doneAt:t.done?0:Date.now(),doneBy:t.done?"":me}).catch(function(){});}});
+  var edit=el("button",{class:"ghost",text:"編輯",onclick:function(){editing=t.id;renderList();}});
+  var del=el("button",{class:"ghost",text:"刪除"});
+  del.addEventListener("click",function(){
+    if(del.dataset.arm){deleteDoc(ref).catch(function(){});return;}
+    del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");
+    setTimeout(function(){if(!del.isConnected)return;delete del.dataset.arm;del.textContent="刪除";del.classList.remove("danger");},3000);});
+  c.appendChild(el("div",{class:"acts"},[go,el("div",{class:"sp"},[edit,del])]));
+  return c;
+}
+
+async function addTopic(btn){
+  var a=document.getElementById("nt"),b=document.getElementById("nn");
+  var v=a.value.trim();if(!v){a.focus();return;}
+  var cat=sel.custom?((ccEl.value.trim())||"其他"):sel.cat;
+  btn.disabled=true;
+  try{
+    await addDoc(col,{text:v,note:b.value.trim(),cat:cat,who:me,createdAt:Date.now(),done:false,doneAt:0});
+    a.value="";b.value="";ccEl.value="";
+    sel.custom=false;sel.cat=cat;ccEl.classList.add("hidden");
+    if(tab==="done")tab="todo";catF="";q="";searchEl.value="";
+    refresh();
+  }catch(e){
+    var m=el("div",{class:"err",text:"沒能存進去，請確認網路與 Firestore 規則。"});composer.appendChild(m);setTimeout(function(){m.remove();},5000);
+  }
+  btn.disabled=false;
+}
+
+/* ---- 新版本提醒 ---- */
+var updShown=false,updBusy=false;
+function showUpdate(v){
+  if(updShown)return;updShown=true;
+  var b=el("button",{type:"button",class:"upd",text:"↻ 有更新"});
+  b.addEventListener("click",function(){location.replace(location.pathname+"?v="+encodeURIComponent(v||Date.now()));});
+  document.body.appendChild(b);
+}
+function checkUpdate(){
+  if(updShown||updBusy)return;updBusy=true;
+  fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+    var m=/APP_VER[S]ION="([^"]+)"/.exec(t||"");
+    if(m&&m[1]!==APP_VERSION)showUpdate(m[1]);
+  }).catch(function(){}).then(function(){updBusy=false;});
+}
+setTimeout(checkUpdate,2500);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkUpdate();});
+window.addEventListener("pageshow",function(e){if(e.persisted)checkUpdate();});
+</script>
+</body>
+</html>
