@@ -218,6 +218,7 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .wedit .wei{margin:0;flex:1;min-width:0;padding:4px 10px;font-size:14px}
 .wedit button{padding:4px 12px;font-size:13px}
 .wchip .wx{padding:2px 2px 2px 6px;margin-left:2px}
+.wchip .wx.cn{opacity:.9;font-size:12px;color:var(--muted);border-left:1px solid rgba(255,138,128,.4);margin-left:8px;padding-left:8px}
 .wsaved{flex:none;align-self:center;font-size:12px;color:#8fd0b0;animation:wfade 2.6s forwards}
 @keyframes wfade{0%,70%{opacity:1}100%{opacity:0}}
 .whint{font-weight:400;font-size:12px;opacity:.8}
@@ -258,7 +259,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="8887b13e";
+const APP_VERSION="2de53efb";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -638,11 +639,15 @@ function gCard(g,mode){
           }
           var chip=el("span",{class:"wchip mine",role:"button",tabindex:"0"},[el("span",{class:"wt",text:t}),el("span",{class:"wx",text:"✕","aria-label":"刪除"})]);
           var tm=null;
+          function disarm(){clearTimeout(tm);document.removeEventListener("click",outside,true);if(!chip.isConnected||!chip.dataset.arm)return;delete chip.dataset.arm;chip.classList.remove("arm");chip.querySelector(".wt").textContent=t;chip.querySelector(".wx").textContent="✕";chip.querySelector(".wx").classList.remove("cn");}
+          function outside(e){if(!chip.contains(e.target))disarm();}
           function hit(ev){
-            if(chip.dataset.arm){clearTimeout(tm);put(its.filter(function(_,j){return j!==i;}));return;}
-            if(ev&&ev.target&&ev.target.classList&&ev.target.classList.contains("wx")){
-              chip.dataset.arm="1";chip.classList.add("arm");chip.querySelector(".wt").textContent="確定刪除？";chip.querySelector(".wx").textContent="";
-              tm=setTimeout(function(){if(!chip.isConnected)return;delete chip.dataset.arm;chip.classList.remove("arm");chip.querySelector(".wt").textContent=t;chip.querySelector(".wx").textContent="✕";},3000);
+            var onX=!!(ev&&ev.target&&ev.target.classList&&ev.target.classList.contains("wx"));
+            if(chip.dataset.arm){if(onX){disarm();return;}clearTimeout(tm);document.removeEventListener("click",outside,true);put(its.filter(function(_,j){return j!==i;}));return;}
+            if(onX){
+              chip.dataset.arm="1";chip.classList.add("arm");chip.querySelector(".wt").textContent="確定刪除？";chip.querySelector(".wx").textContent="取消";chip.querySelector(".wx").classList.add("cn");
+              tm=setTimeout(disarm,4000);
+              setTimeout(function(){document.addEventListener("click",outside,true);},0);
               return;
             }
             wishChip={g:g.id,i:i};wishEdit=null;renderMeet();
