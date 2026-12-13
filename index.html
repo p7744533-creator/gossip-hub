@@ -42,7 +42,7 @@ button:disabled{opacity:.5}
 .hell{padding:30px 18px}
 .hell p{color:var(--text);text-wrap:balance}
 .hell button{font-size:16px;padding:10px 26px}
-textarea,input[type=text],input[type=search],input[type=url]{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+textarea,input[type=text],input[type=search],input[type=url],input[type=number]{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
 textarea:focus,input:focus{outline:2px solid var(--tint-line);outline-offset:0;border-color:var(--tint-line)}
 textarea{resize:vertical;min-height:56px}
 .composer{margin-bottom:24px}
@@ -113,6 +113,43 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .box input[type=text],.box input[type=url]{margin-bottom:8px}
 
 .pr-note{margin-top:8px;padding:8px 10px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.bill{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.bh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bh b{font-size:15px}.bm{font-size:13px;color:var(--muted)}
+.bd{font-size:13px;color:var(--muted);margin:2px 0 10px 22px}
+.brow2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.bwho{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bamt{color:var(--accent);font-size:17px}
+.bdone .bwho{opacity:.45;text-decoration:line-through}
+.bfoot{margin-top:6px;display:flex;justify-content:flex-end;gap:14px}
+.bname{display:flex;align-items:center;gap:6px;width:64px;flex:none;font-size:14px}
+.brow .bp.wide{flex:1;width:auto}
+.bchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bchip{padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:14px}
+.bchip.on{border-color:var(--accent);color:var(--accent);background:rgba(212,162,127,.12)}
+.brow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.brow input{margin-bottom:0}
+.brow .bn{flex:1;min-width:0}
+.brow .bp{width:84px;flex:none}
+.brow .bp.wide,input.bp.wide{flex:1;width:auto;min-width:0}
+input.bp.wide{width:100%;margin-bottom:8px}
+.brow .bnm{width:22px;font-size:14px}
+.bchips .bp{width:76px;margin:0}
+.bfoot{display:flex;justify-content:flex-end;gap:6px}
+.bown{flex:none;width:44px;padding:8px 0;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:13px}
+.bown.mine{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.bx{flex:none;background:transparent;border:0;color:var(--muted);font-size:15px;padding:4px 2px}
+.bsumbox{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px}
+.bsumbox .bd{margin:2px 0}
+.annbox:empty{display:none}
+.annc{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:12px 14px;margin-bottom:12px;animation:fadeUp .28s ease both}
+.annt b{font-size:15px;word-break:break-word}
+.annm{font-size:13px;color:var(--muted);margin-top:3px}
+.annx{background:transparent;border:0;color:var(--muted);font-size:16px;padding:2px 4px;flex:none}
+.annin{width:100%;box-sizing:border-box;margin-bottom:8px}
+.annbtns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .pr-menu{margin-top:8px}
 .pr-lk{color:var(--accent);text-decoration:underline;word-break:break-all}
 .pr-bar{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
@@ -277,7 +314,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="b903666e";
+const APP_VERSION="f96bb339";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -301,7 +338,7 @@ const fapp=initializeApp(firebaseConfig),auth=getAuth(fapp),db=getFirestore(fapp
 let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",q="",editing=null,sel={cat:"其他",custom:false};
 let composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 const gcol=collection(db,"gatherings");
-var gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
+var bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
 var fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
 let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
 
@@ -327,7 +364,7 @@ getRedirectResult(auth).catch(function(e){if(e&&e.code&&IGNORE.indexOf(e.code)<0
 
 onAuthStateChanged(auth,function(user){
   if(unsub){unsub();unsub=null;}
-  me=null;loaded=false;topics=[];editing=null;gatherings=[];gLoaded=false;gErr=false;gEditing=null;view="topics";pendingMeet=false;fbs=[];fbErr=false;lastView="topics";places=[];pLoaded=false;pErr=false;pEdit=null;
+  me=null;loaded=false;topics=[];editing=null;gatherings=[];gLoaded=false;gErr=false;gEditing=null;view="topics";pendingMeet=false;fbs=[];fbErr=false;lastView="topics";places=[];pLoaded=false;pErr=false;pEdit=null;fbAnnId=null;annShown=[];billByG={};billEdit=null;billDraft=null;
   ttl.textContent=LOGIN_TITLE;sub.hidden=true;wrap.classList.add("center");
   if(!user){
     var b=el("button",{class:"pri",text:"Google 登入",onclick:function(){doLogin(b);}});
@@ -346,12 +383,15 @@ onAuthStateChanged(auth,function(user){
     gLoaded=true;gErr=false;renderNext();if(!gEditing)renderMeetSafe();
   },function(){gLoaded=true;gErr=true;renderNext();renderMeet();});
   var u3=onSnapshot(fbcol,function(snap){
-    fbs=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;});fbErr=false;renderFb();
-  },function(){fbErr=true;renderFb();});
+    fbs=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;});fbErr=false;if(fbAnnId===null)renderFb();renderAnn();
+  },function(){fbErr=true;renderFb();renderAnn();});
   var u4=onSnapshot(pcol,function(snap){
     places=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;});pLoaded=true;pErr=false;if(pEdit===null)renderPlaces();
   },function(){pLoaded=true;pErr=true;renderPlaces();});
-  unsub=function(){u1();u2();u3();u4();};
+  var u5=onSnapshot(bcol,function(snap){
+    billByG={};snap.docs.forEach(function(d){var x=d.data();x.id=d.id;billByG[x.gid]=x;});if(!gEditing&&billEdit===null)renderMeetSafe();
+  },function(){});
+  unsub=function(){u1();u2();u3();u4();u5();};
 });
 
 /* ===== 聚會功能 ===== */
@@ -706,11 +746,13 @@ function gCard(g,mode){
     c.appendChild(wish);
   }
   if(g.note)c.appendChild(el("div",{class:"gnote"},[el("b",{text:"📝 備註"}),el("div",{text:g.note})]));
+  var bb=billBlock(g);if(bb)c.appendChild(bb);
   var acts=el("div",{class:"acts"});
   if(mode!=="past"){var cp=el("button",{class:"ghost",text:"複製資訊"});cp.addEventListener("click",function(){copyText(infoText(g),cp);});acts.appendChild(cp);}
+  if(!billByG[g.id]&&billEdit!==g.id){var bt=el("button",{class:"ghost",text:"分帳"});bt.addEventListener("click",function(){startBill(g);});acts.appendChild(bt);}
   var del=el("button",{class:"ghost",text:"刪除"});
   del.addEventListener("click",function(){
-    if(del.dataset.arm){deleteDoc(ref).catch(function(){});return;}
+    if(del.dataset.arm){var bd=billByG[g.id];if(bd)deleteDoc(doc(db,"bills",bd.id)).catch(function(){});deleteDoc(ref).catch(function(){});return;}
     del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");
     setTimeout(function(){if(!del.isConnected)return;delete del.dataset.arm;del.textContent="刪除";del.classList.remove("danger");},3000);});
   acts.appendChild(el("div",{class:"sp"},[del]));
@@ -736,13 +778,176 @@ function fbCard(f){
   c.appendChild(el("div",{class:"fbtext",text:f.text||""}));
   var acts=el("div",{class:"acts"});
   if(me==="沛"){var go=el("button",{class:f.done?"soft":"outl",text:f.done?"還原":"已處理"});
-    go.addEventListener("click",function(){updateDoc(ref,{done:!f.done,doneAt:f.done?0:Date.now()}).catch(function(){});});acts.appendChild(go);}
+    go.addEventListener("click",function(){
+      if(f.done){updateDoc(ref,{done:false,doneAt:0,announce:""}).catch(function(){});return;}
+      fbAnnId=f.id;renderFb();
+    });
+    if(fbAnnId!==f.id)acts.appendChild(go);}
+  if(me==="沛"&&fbAnnId===f.id){
+    var short=(f.text||"").replace(/\s+/g," ").slice(0,12)+((f.text||"").length>12?"…":"");
+    var ai=el("input",{type:"text",maxlength:"60",class:"annin"});ai.value="「"+short+"」"+(f.type==="bug"?"問題已修復":"功能已上線");
+    var b1=el("button",{class:"outl",text:"結案並公告"}),b2=el("button",{class:"ghost",text:"只結案，不公告"}),b3=el("button",{class:"ghost",text:"取消"});
+    b1.addEventListener("click",function(){var t=ai.value.trim();fbAnnId=null;updateDoc(ref,{done:true,doneAt:Date.now(),announce:t}).catch(function(){});renderFb();});
+    b2.addEventListener("click",function(){fbAnnId=null;updateDoc(ref,{done:true,doneAt:Date.now(),announce:""}).catch(function(){});renderFb();});
+    b3.addEventListener("click",function(){fbAnnId=null;renderFb();});
+    c.appendChild(el("div",{class:"flab",text:"要通知大家的文字（可修改）"}));c.appendChild(ai);
+    c.appendChild(el("div",{class:"annbtns"},[b1,b2,b3]));
+    return c;
+  }
   if(me==="沛"||f.who===me){var del=el("button",{class:"ghost",text:"刪除"}),armed=false;
     del.addEventListener("click",function(){
       if(!armed){armed=true;del.textContent="再按一次確定刪除";del.classList.add("danger");setTimeout(function(){armed=false;del.textContent="刪除";del.classList.remove("danger");},3000);}
       else deleteDoc(ref).catch(function(){});});
     acts.appendChild(el("span",{class:"sp"},[del]));}
   c.appendChild(acts);return c;
+}
+
+/* ===== 分帳 ===== */
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function pexp(v){var t=String(v==null?"":v).replace(/\s/g,"");if(!/^[0-9.+\-]*$/.test(t))return 0;var m=t.match(/[+-]?[0-9.]+/g)||[];return m.reduce(function(a,x){return a+(parseFloat(x)||0);},0);}
+/* total=含服務費的結帳金額；own=各人自己的（不含服務費）；svc=服務費% */
+function calcBill(b){
+  var parts=(b.parts&&b.parts.length)?b.parts:Object.keys(PEOPLE),k=1+(parseFloat(b.svc)||0)/100,T=pexp(b.total),own={},ownSum=0;
+  parts.forEach(function(n){own[n]=pexp((b.own||{})[n]);ownSum+=own[n]*k;});
+  var shared=T-ownSum,per={},owe={},sh=shared/(parts.length||1);
+  parts.forEach(function(n){per[n]={own:own[n],ownK:own[n]*k,sh:sh,pay:own[n]*k+sh};});
+  parts.forEach(function(n){if(n!==b.payer){var a=Math.round(per[n].pay);if(a>0)owe[n]=a;}});
+  return {total:T,per:per,owe:owe,parts:parts,k:k,shared:shared,bad:shared<-0.5};
+}
+function compressBillImg(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=rej;fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+  var dim=1500,u;
+  for(var t=0;t<4;t++){
+    var r=Math.min(1,dim/Math.max(im.width,im.height)),w=Math.round(im.width*r),h=Math.round(im.height*r),cv=document.createElement("canvas");
+    cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);var q=.75;u=cv.toDataURL("image/jpeg",q);
+    while(u.length>200000&&q>.4){q-=.1;u=cv.toDataURL("image/jpeg",q);}
+    if(u.length<=200000)break;dim=Math.round(dim*.8);
+  }
+  res(u);};im.src=fr.result;};fr.readAsDataURL(file);});}
+function copyBillText(t,btn,label){
+  function ok(){btn.textContent="已複製";setTimeout(function(){btn.textContent=label;},1500);}
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}ta.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+}
+function startBill(g){
+  var b=billByG[g.id];
+  billDraft=b?{payer:b.payer||me,parts:(b.parts||Object.keys(PEOPLE)).slice(),svc:b.svc==null?10:b.svc,total:b.total||"",own:Object.assign({},b.own||{}),imgs:(b.imgs||[]).slice(),settled:Object.assign({},b.settled||{})}:{payer:me,parts:Object.keys(PEOPLE),svc:10,total:"",own:{},imgs:[],settled:{}};
+  billEdit=g.id;renderMeet();
+}
+function billBlock(g){
+  if(billEdit===g.id)return billForm(g);
+  var b=billByG[g.id];return b?billSummary(g,b):null;
+}
+function billSummary(g,b){
+  var r=calcBill(b),box=el("div",{class:"bill"}),names=Object.keys(r.owe),allDone=names.length>0&&names.every(function(n){return b.settled&&b.settled[n];});
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"分帳"}),el("span",{class:"bm",text:b.payer+" 先付　結帳 "+money(r.total)+((b.svc>0)?"（含服務費 "+b.svc+"%）":"")}),allDone?el("span",{class:"tag ok",text:"已結清"}):null]));
+  if(!names.length)box.appendChild(el("div",{class:"bd",text:"沒有需要還的款項"}));
+  names.forEach(function(n){
+    var done=!!(b.settled&&b.settled[n]);
+    var bt=el("button",{type:"button",class:done?"soft small":"outl small",text:done?"已還・還原":"標記已還"});
+    bt.addEventListener("click",function(){var o={};o["settled."+n]=!done;updateDoc(doc(db,"bills",b.id),o).catch(function(){});});
+    var p=r.per[n],det=[];det.push("均分 "+money(p.sh));if(p.own>0)det.push("自己的 "+money(p.ownK));
+    box.appendChild(el("div",{class:"brow2"+(done?" bdone":"")},[
+      el("div",{class:"bwho"},[dotEl(n),el("b",{text:n}),el("span",{text:" 要給 "+b.payer+" "}),el("b",{class:"bamt",text:money(r.owe[n])})]),bt]));
+    box.appendChild(el("div",{class:"bd",text:det.join(" + ")}));
+  });
+  if(b.imgs&&b.imgs.length){var th=el("div",{class:"thumbs"});b.imgs.forEach(function(u){var im=el("img",{src:u,alt:"明細",class:"mimg"});im.addEventListener("click",function(){lightbox(u);});th.appendChild(im);});box.appendChild(th);}
+  var ed=el("button",{type:"button",class:"ghost",text:"編輯分帳"});ed.addEventListener("click",function(){startBill(g);});
+  var lines=["【"+(g.place||"聚餐")+" 分帳】"+b.payer+" 先付 "+money(r.total)];
+  names.forEach(function(n){lines.push(n+" 請給 "+b.payer+" "+money(r.owe[n]));});
+  var cp=el("button",{type:"button",class:"ghost",text:"複製請款文字"});cp.addEventListener("click",function(){copyBillText(lines.join("\n"),cp,"複製請款文字");});
+  box.appendChild(el("div",{class:"bfoot"},[cp,ed]));
+  return box;
+}
+function billForm(g){
+  var d=billDraft,box=el("div",{class:"bill billform"}),exist=billByG[g.id];
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"分帳"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"})]));
+  var all=Object.keys(PEOPLE),payRow=el("div",{class:"bchips"}),partRow=el("div",{class:"bchips"}),ownBox=el("div",{});
+  function rp(){payRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.payer===n?" on":""),text:n});c.addEventListener("click",function(){d.payer=n;rp();upd();});payRow.appendChild(c);});}
+  function rq(){partRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.parts.indexOf(n)>=0?" on":""),text:n});c.addEventListener("click",function(){var i=d.parts.indexOf(n);if(i>=0)d.parts.splice(i,1);else d.parts.push(n);rq();ro();upd();});partRow.appendChild(c);});}
+  function ro(){ownBox.replaceChildren();all.forEach(function(n){
+    if(d.parts.indexOf(n)<0)return;
+    var inp=el("input",{type:"text",class:"bp wide",placeholder:"沒有就留空",inputmode:"decimal"});inp.value=d.own[n]||"";
+    inp.addEventListener("input",function(){d.own[n]=inp.value;upd();});
+    ownBox.appendChild(el("div",{class:"brow"},[el("span",{class:"bname"},[dotEl(n),el("span",{text:n})]),inp]));
+  });}
+  box.appendChild(el("div",{class:"flab",text:"先付的人"}));box.appendChild(payRow);
+  box.appendChild(el("div",{class:"flab",text:"有參加的人（沒到的人點掉）"}));box.appendChild(partRow);
+  // photos
+  var thumbs=el("div",{class:"thumbs"}),imgMsg=el("div",{class:"flab"}),fileIn=el("input",{type:"file",accept:"image/*",multiple:"multiple",class:"hidden"});
+  function rt(){thumbs.replaceChildren();d.imgs.forEach(function(u,i){var x=el("button",{type:"button",class:"tx",text:"✕","aria-label":"移除"});x.addEventListener("click",function(){d.imgs.splice(i,1);rt();});var im=el("img",{src:u,alt:"明細"});im.addEventListener("click",function(){lightbox(u);});thumbs.appendChild(el("div",{class:"th"},[im,x]));});}
+  fileIn.addEventListener("change",async function(){
+    var fs=Array.prototype.slice.call(fileIn.files||[]);imgMsg.textContent="";
+    for(var i=0;i<fs.length;i++){
+      if(d.imgs.length>=2){imgMsg.textContent="最多放 2 張";break;}
+      try{d.imgs.push(await compressBillImg(fs[i]));rt();}catch(e){imgMsg.textContent="這張圖片讀不到，換一張試試";}
+    }
+    fileIn.value="";
+  });
+  box.appendChild(el("div",{class:"flab",text:"明細照片（對照用，最多 2 張）"}));
+  box.appendChild(el("div",{},[el("button",{type:"button",class:"ghost upimg",text:"上傳明細照片",onclick:function(){fileIn.click();}}),fileIn]));
+  box.appendChild(thumbs);box.appendChild(imgMsg);
+  // total
+  var ti=el("input",{type:"text",class:"bp wide",placeholder:"例如 1386",inputmode:"decimal"});ti.value=d.total||"";
+  ti.addEventListener("input",function(){d.total=ti.value;upd();});
+  box.appendChild(el("div",{class:"flab",text:"結帳總額（含服務費的最後金額）"}));box.appendChild(el("div",{class:"brow"},[ti]));
+  // svc
+  var svRow=el("div",{class:"bchips"}),si=el("input",{type:"text",class:"bp",placeholder:"%",inputmode:"decimal"});
+  var mode=(d.svc==0)?"none":(d.svc==10?"ten":"custom");
+  function rs(){svRow.replaceChildren();[["none","無"],["ten","10%"],["custom","自訂"]].forEach(function(o){var c=el("button",{type:"button",class:"bchip"+(mode===o[0]?" on":""),text:o[1]});c.addEventListener("click",function(){mode=o[0];if(mode==="none")d.svc=0;else if(mode==="ten")d.svc=10;else{d.svc=pexp(si.value);}si.style.display=mode==="custom"?"":"none";if(mode==="custom")si.focus();rs();upd();});svRow.appendChild(c);});svRow.appendChild(si);}
+  si.value=mode==="custom"?d.svc:"";si.style.display=mode==="custom"?"":"none";si.style.width="70px";
+  si.addEventListener("input",function(){d.svc=pexp(si.value);upd();});
+  box.appendChild(el("div",{class:"flab",text:"服務費"}));box.appendChild(svRow);
+  box.appendChild(el("div",{class:"flab",text:"各人自己的（飲料等，填菜單上的金額，不含服務費，可打 120+140）"}));box.appendChild(ownBox);
+  var sum=el("div",{class:"bsumbox"}),err=el("div",{class:"flab"});box.appendChild(sum);box.appendChild(err);
+  function upd(){
+    var r=calcBill(d),lines=[];
+    lines.push(el("div",{class:"bm",text:"結帳 "+money(r.total)+(d.payer?"，"+d.payer+" 先付":"")}));
+    if(r.bad)lines.push(el("div",{class:"bd",style:"color:#e08a7a",text:"各人自己的加起來比總額還多，請檢查"}));
+    else lines.push(el("div",{class:"bd",text:"大家均分的部分：每人 "+money(r.shared/(r.parts.length||1))}));
+    r.parts.forEach(function(n){if(n===d.payer)lines.push(el("div",{class:"bd",text:n+" 自己："+money(r.per[n].pay)}));else lines.push(el("div",{class:"bd",text:n+" 要給 "+(d.payer||"先付的人")+" "+money(Math.round(r.per[n].pay))}));});
+    sum.replaceChildren.apply(sum,lines);
+  }
+  rp();rq();ro();rs();rt();upd();
+  var save=el("button",{type:"button",class:"pri",text:"儲存分帳"}),cancel=el("button",{type:"button",class:"ghost",text:"取消"});
+  cancel.addEventListener("click",function(){billEdit=null;billDraft=null;renderMeet();});
+  save.addEventListener("click",function(){
+    var r=calcBill(d);
+    if(!d.payer){err.textContent="請選先付的人";return;}
+    if(!(r.total>0)){err.textContent="請填結帳總額";return;}
+    if(!d.parts.length){err.textContent="至少要有一位參加的人";return;}
+    if(r.bad){err.textContent="各人自己的加起來比總額還多，請檢查";return;}
+    var own={};d.parts.forEach(function(n){if(pexp(d.own[n])>0)own[n]=String(d.own[n]);});
+    var data={gid:g.id,payer:d.payer,parts:d.parts,svc:parseFloat(d.svc)||0,total:String(d.total),own:own,imgs:d.imgs,settled:d.settled||{},updatedBy:me,updatedAt:Date.now()};
+    billEdit=null;billDraft=null;
+    if(exist)updateDoc(doc(db,"bills",exist.id),data).catch(function(){});else addDoc(bcol,data).catch(function(){});
+    renderMeet();
+  });
+  var foot=[save,cancel];
+  if(exist){var del=el("button",{type:"button",class:"ghost",text:"刪除分帳"});del.addEventListener("click",function(){
+    if(!del.dataset.arm){del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");setTimeout(function(){if(del.isConnected){delete del.dataset.arm;del.textContent="刪除分帳";del.classList.remove("danger");}},3000);return;}
+    billEdit=null;billDraft=null;deleteDoc(doc(db,"bills",exist.id)).catch(function(){});renderMeet();});foot.push(el("span",{class:"sp"},[del]));}
+  box.appendChild(el("div",{class:"cfoot"},foot));
+  return box;
+}
+
+/* ===== 許願完成公告 ===== */
+function annSeen(){try{return JSON.parse(localStorage.getItem("annSeen")||"[]");}catch(e){return [];}}
+function annMark(id){try{var a=annSeen();if(a.indexOf(id)<0){a.push(id);localStorage.setItem("annSeen",JSON.stringify(a.slice(-100)));}}catch(e){}}
+function renderAnn(){
+  if(!annBox)return;
+  if(me&&me!=="沛"){
+    var seen=annSeen();
+    fbs.forEach(function(f){
+      if(f.done&&f.announce&&(Date.now()-(f.doneAt||0))<7*864e5&&seen.indexOf(f.id)<0&&annShown.indexOf(f.id)<0){annShown.push(f.id);annMark(f.id);}
+    });
+  }
+  annBox.replaceChildren();
+  annShown.forEach(function(id){
+    var f=fbs.filter(function(x){return x.id===id;})[0];if(!f||!f.announce)return;
+    var x=el("button",{class:"annx",text:"✕","aria-label":"關閉"});
+    x.addEventListener("click",function(){annShown=annShown.filter(function(i){return i!==id;});renderAnn();});
+    annBox.appendChild(el("div",{class:"annc"},[el("div",{class:"annt"},[el("b",{text:f.announce}),el("div",{class:"annm",text:(f.who||"")+" 許的願"})]),x]));
+  });
 }
 
 /* ===== 餐廳口袋名單 ===== */
@@ -896,7 +1101,7 @@ function build(){
   viewM=el("div",{class:"hidden"},[meetBox]);
   var nav=el("div",{class:"seg"});initMainNav(nav);
   viewF=buildFb();
-  pinbar.replaceChildren(who,nav);viewP=buildPlaces();app.replaceChildren(viewT,viewM,viewP,viewF);
+  pinbar.replaceChildren(who,nav);viewP=buildPlaces();annBox=el("div",{class:"annbox"});app.replaceChildren(annBox,viewT,viewM,viewP,viewF);renderAnn();
   refresh();renderNext();renderMeet();renderPlaces();renderFb();setView("topics");
 }
 
