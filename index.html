@@ -314,7 +314,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="f96bb339";
+const APP_VERSION="16c8fcce";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -830,7 +830,7 @@ function copyBillText(t,btn,label){
 }
 function startBill(g){
   var b=billByG[g.id];
-  billDraft=b?{payer:b.payer||me,parts:(b.parts||Object.keys(PEOPLE)).slice(),svc:b.svc==null?10:b.svc,total:b.total||"",own:Object.assign({},b.own||{}),imgs:(b.imgs||[]).slice(),settled:Object.assign({},b.settled||{})}:{payer:me,parts:Object.keys(PEOPLE),svc:10,total:"",own:{},imgs:[],settled:{}};
+  billDraft=b?{payer:b.payer||me,parts:(b.parts||Object.keys(PEOPLE)).slice(),svc:b.svc==null?10:b.svc,total:b.total||"",own:Object.assign({},b.own||{}),imgs:(b.imgs||[]).slice(),settled:Object.assign({},b.settled||{})}:{payer:(PEOPLE["Liz"]?"Liz":me),parts:Object.keys(PEOPLE),svc:10,total:"",own:{},imgs:[],settled:{}};
   billEdit=g.id;renderMeet();
 }
 function billBlock(g){
@@ -843,7 +843,7 @@ function billSummary(g,b){
   if(!names.length)box.appendChild(el("div",{class:"bd",text:"沒有需要還的款項"}));
   names.forEach(function(n){
     var done=!!(b.settled&&b.settled[n]);
-    var bt=el("button",{type:"button",class:done?"soft small":"outl small",text:done?"已還・還原":"標記已還"});
+    var bt=el("button",{type:"button",class:done?"soft small":"outl small",text:done?"已結清":"已轉"});
     bt.addEventListener("click",function(){var o={};o["settled."+n]=!done;updateDoc(doc(db,"bills",b.id),o).catch(function(){});});
     var p=r.per[n],det=[];det.push("均分 "+money(p.sh));if(p.own>0)det.push("自己的 "+money(p.ownK));
     box.appendChild(el("div",{class:"brow2"+(done?" bdone":"")},[
@@ -861,9 +861,16 @@ function billSummary(g,b){
 function billForm(g){
   var d=billDraft,box=el("div",{class:"bill billform"}),exist=billByG[g.id];
   box.appendChild(el("div",{class:"bh"},[el("b",{text:"分帳"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"})]));
-  var all=Object.keys(PEOPLE),payRow=el("div",{class:"bchips"}),partRow=el("div",{class:"bchips"}),ownBox=el("div",{});
+  var all=Object.keys(PEOPLE).concat(d.parts.filter(function(n){return !PEOPLE[n];})),payRow=el("div",{class:"bchips"}),partRow=el("div",{class:"bchips"}),ownBox=el("div",{});
   function rp(){payRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.payer===n?" on":""),text:n});c.addEventListener("click",function(){d.payer=n;rp();upd();});payRow.appendChild(c);});}
-  function rq(){partRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.parts.indexOf(n)>=0?" on":""),text:n});c.addEventListener("click",function(){var i=d.parts.indexOf(n);if(i>=0)d.parts.splice(i,1);else d.parts.push(n);rq();ro();upd();});partRow.appendChild(c);});}
+  function rq(){partRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.parts.indexOf(n)>=0?" on":""),text:n});c.addEventListener("click",function(){var i=d.parts.indexOf(n);if(i>=0)d.parts.splice(i,1);else d.parts.push(n);rq();ro();upd();});partRow.appendChild(c);});
+    var pl=el("button",{type:"button",class:"bchip",text:"＋","aria-label":"加入其他人"});pl.addEventListener("click",function(){
+      partRow.replaceChildren();var gi=el("input",{type:"text",class:"bp",placeholder:"名字",maxlength:"8"});gi.style.cssText="width:90px;margin:0";
+      var ok=el("button",{type:"button",class:"bchip on",text:"加入"}),no=el("button",{type:"button",class:"bchip",text:"取消"});
+      function go(){var nm=gi.value.replace(/[.\s\/~*\[\]]/g,"").trim();if(nm&&all.indexOf(nm)<0){all.push(nm);d.parts.push(nm);}rq();ro();upd();}
+      ok.addEventListener("click",go);no.addEventListener("click",rq);gi.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});
+      partRow.appendChild(gi);partRow.appendChild(ok);partRow.appendChild(no);gi.focus();});
+    partRow.appendChild(pl);}
   function ro(){ownBox.replaceChildren();all.forEach(function(n){
     if(d.parts.indexOf(n)<0)return;
     var inp=el("input",{type:"text",class:"bp wide",placeholder:"沒有就留空",inputmode:"decimal"});inp.value=d.own[n]||"";
@@ -871,7 +878,7 @@ function billForm(g){
     ownBox.appendChild(el("div",{class:"brow"},[el("span",{class:"bname"},[dotEl(n),el("span",{text:n})]),inp]));
   });}
   box.appendChild(el("div",{class:"flab",text:"先付的人"}));box.appendChild(payRow);
-  box.appendChild(el("div",{class:"flab",text:"有參加的人（沒到的人點掉）"}));box.appendChild(partRow);
+  box.appendChild(el("div",{class:"flab",text:"有參加的人（沒到的人點掉，有人加入按＋）"}));box.appendChild(partRow);
   // photos
   var thumbs=el("div",{class:"thumbs"}),imgMsg=el("div",{class:"flab"}),fileIn=el("input",{type:"file",accept:"image/*",multiple:"multiple",class:"hidden"});
   function rt(){thumbs.replaceChildren();d.imgs.forEach(function(u,i){var x=el("button",{type:"button",class:"tx",text:"✕","aria-label":"移除"});x.addEventListener("click",function(){d.imgs.splice(i,1);rt();});var im=el("img",{src:u,alt:"明細"});im.addEventListener("click",function(){lightbox(u);});thumbs.appendChild(el("div",{class:"th"},[im,x]));});}
@@ -884,7 +891,7 @@ function billForm(g){
     fileIn.value="";
   });
   box.appendChild(el("div",{class:"flab",text:"明細照片（對照用，最多 2 張）"}));
-  box.appendChild(el("div",{},[el("button",{type:"button",class:"ghost upimg",text:"上傳明細照片",onclick:function(){fileIn.click();}}),fileIn]));
+  box.appendChild(el("div",{},[el("button",{type:"button",class:"addmenu",text:"📷 上傳明細照片",onclick:function(){fileIn.click();}}),fileIn]));
   box.appendChild(thumbs);box.appendChild(imgMsg);
   // total
   var ti=el("input",{type:"text",class:"bp wide",placeholder:"例如 1386",inputmode:"decimal"});ti.value=d.total||"";
