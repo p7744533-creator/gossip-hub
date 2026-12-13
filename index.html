@@ -121,6 +121,11 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .bwho{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bamt{color:var(--accent);font-size:17px}
 .bdone .bwho{opacity:.45;text-decoration:line-through}
+.bhbtn{background:transparent;border:0;color:var(--accent);font:inherit;font-size:13px;padding:2px 0;cursor:pointer}
+.bhelp{font-size:13px;color:var(--muted);line-height:1.7;margin:-2px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)}
+.bhelp div{padding-left:1em;text-indent:-1em}
+.bhelp div::before{content:"・"}
+.bh .sp{margin-left:auto}
 .bfoot{margin-top:6px;display:flex;justify-content:flex-end;gap:14px}
 .bname{display:flex;align-items:center;gap:6px;width:64px;flex:none;font-size:14px}
 .brow .bp.wide{flex:1;width:auto}
@@ -314,7 +319,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="16c8fcce";
+const APP_VERSION="547c0780";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -860,7 +865,14 @@ function billSummary(g,b){
 }
 function billForm(g){
   var d=billDraft,box=el("div",{class:"bill billform"}),exist=billByG[g.id];
-  box.appendChild(el("div",{class:"bh"},[el("b",{text:"分帳"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"})]));
+  var help=el("div",{class:"bhelp hidden"},[
+    el("div",{text:"結帳總額：填含服務費的最後金額"}),
+    el("div",{text:"各人自己的：填菜單金額，不含服務費，可打 120+140"}),
+    el("div",{text:"先付的人收款，轉帳後按「已轉」"})]);
+  var hb=el("button",{type:"button",class:"bhbtn",text:"說明"});
+  hb.addEventListener("click",function(){var h=help.classList.toggle("hidden");hb.textContent=h?"說明":"收起說明";});
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"分帳"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"}),el("span",{class:"sp"},[hb])]));
+  box.appendChild(help);
   var all=Object.keys(PEOPLE).concat(d.parts.filter(function(n){return !PEOPLE[n];})),payRow=el("div",{class:"bchips"}),partRow=el("div",{class:"bchips"}),ownBox=el("div",{});
   function rp(){payRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.payer===n?" on":""),text:n});c.addEventListener("click",function(){d.payer=n;rp();upd();});payRow.appendChild(c);});}
   function rq(){partRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.parts.indexOf(n)>=0?" on":""),text:n});c.addEventListener("click",function(){var i=d.parts.indexOf(n);if(i>=0)d.parts.splice(i,1);else d.parts.push(n);rq();ro();upd();});partRow.appendChild(c);});
