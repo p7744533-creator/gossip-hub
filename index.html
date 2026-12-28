@@ -206,6 +206,8 @@ input.bp.wide{width:100%;margin-bottom:8px}
 .nbr.open{align-items:flex-start}
 .nxp,.nxp:hover,.nxp:active,.nxp:focus{flex:none;width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none;outline:0;color:var(--muted);font-size:9px;font-weight:400}
 .nfoot{text-align:right;margin-top:4px}
+.nfoot .cmdel{margin-left:12px}
+.nitem.nedit{opacity:1}
 .annc{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:12px 14px;margin-bottom:12px;animation:fadeUp .28s ease both}
 .annt b{font-size:15px;word-break:break-word}
 .anntag{margin-bottom:6px}
@@ -378,7 +380,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="00027408";
+const APP_VERSION="8b5ff0e1";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -403,7 +405,7 @@ let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",q="",editing=nu
 let composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 const gcol=collection(db,"gatherings");
 var bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
-var ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
+var ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
 let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
 
 function el(tag,props,kids){var e=document.createElement(tag);if(props)for(var k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}
@@ -457,7 +459,7 @@ onAuthStateChanged(auth,function(user){
   },function(){});
   var u6=onSnapshot(ncol,function(snap){
     notices=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;}).sort(function(a,b){return (b.at||0)-(a.at||0);});nErr=false;
-    renderBell();renderAnn();if(!(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("nin")))renderNotices();
+    renderBell();renderAnn();if(!(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("nin"))&&!nEditId)renderNotices();
   },function(){nErr=true;renderBell();renderNotices();});
   unsub=function(){u1();u2();u3();u4();u5();u6();};
 });
@@ -1047,8 +1049,20 @@ function bellSvg(){var s=document.createElementNS("http://www.w3.org/2000/svg","
   s.innerHTML='<g class="bb"><circle cx="16" cy="5.6" r="1.9"/><path d="M16 7.6c-4.6 0-7.4 3.2-7.4 7.9v4c0 1.7-.9 3-2.2 4h19.2c-1.3-1-2.2-2.3-2.2-4v-4c0-4.7-2.8-7.9-7.4-7.9z"/><path d="M12.9 25.8a3.1 3.1 0 0 0 6.2 0"/></g><g class="br"><path d="M4.4 6.4l-2.4-1.3M2.6 11.2l-2.7.2"/></g>';
   return s;}
 function renderBell(){if(!bellBtn)return;bellBtn.classList.toggle("on",notices.some(unseenN));}
+function noticeEdit(n,c,ref){
+  var k=n.kind||"other",chips=el("div",{class:"chips fbchips"}),ti=el("input",{type:"text",class:"nin",maxlength:"40"}),ta=el("textarea",{class:"nin",rows:"4",maxlength:"300",placeholder:"內容（選填）"}),msg=el("div",{class:"flab"});
+  ti.value=nTitle(n);ta.value=nBody(n);
+  function rc(){chips.replaceChildren();[["feature","新功能"],["fix","問題修復"],["other","公告"]].forEach(function(x){var b=el("button",{type:"button",class:"chip"+(k===x[0]?" on":""),text:x[1]});b.addEventListener("click",function(){k=x[0];rc();});chips.appendChild(b);});}
+  rc();
+  var cancel=el("button",{type:"button",text:"取消"}),save=el("button",{type:"button",class:"pri",text:"儲存"});
+  cancel.addEventListener("click",function(){nEditId=null;renderNotices();});
+  save.addEventListener("click",function(){var tt=ti.value.trim();if(!tt){msg.textContent="還沒寫標題喔";return;}save.disabled=true;
+    updateDoc(ref,{title:tt,text:ta.value.trim(),kind:k}).then(function(){nEditId=null;renderNotices();}).catch(function(){msg.textContent="儲存失敗，請稍後再試";save.disabled=false;});});
+  c.appendChild(chips);c.appendChild(ti);c.appendChild(ta);c.appendChild(el("div",{class:"cfoot"},[msg,cancel,save]));
+}
 function noticeCard(n){
   var nw=!!nLit[n.id],c=el("div",{class:"nitem"+(nw?" nnew":"")}),ref=doc(db,"notices",n.id);
+  if(me==="沛"&&nEditId===n.id){c.classList.add("nedit");noticeEdit(n,c,ref);return c;}
   c.appendChild(el("div",{class:"nhd"},[el("span",{class:"tag",text:NK[n.kind]||NK.other}),el("span",{class:"date",text:fmt(n.at)}),n.from?el("span",{class:"date",text:n.from+" 許的願"}):null]));
   c.appendChild(el("div",{class:"ntt",text:nTitle(n)}));
   var bd=nBody(n);
@@ -1062,7 +1076,9 @@ function noticeCard(n){
   }
   if(me==="沛"){var del=el("button",{type:"button",class:"cmdel",text:"刪除"});
     del.addEventListener("click",function(e){e.stopPropagation();if(!del.dataset.arm){del.dataset.arm="1";del.textContent="確定刪除？";setTimeout(function(){if(del.isConnected){delete del.dataset.arm;del.textContent="刪除";}},3000);return;}deleteDoc(ref).catch(function(){});});
-    c.appendChild(el("div",{class:"nfoot"},[del]));}
+    var edb=el("button",{type:"button",class:"cmdel",text:"編輯"});
+    edb.addEventListener("click",function(e){e.stopPropagation();nEditId=n.id;renderNotices();});
+    c.appendChild(el("div",{class:"nfoot"},[edb,del]));}
   return c;
 }
 function renderNotices(){
