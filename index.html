@@ -221,6 +221,8 @@ input.bp.wide{width:100%;margin-bottom:8px}
 .rte ul,.rte ol,.ntb ul,.ntb ol{margin:2px 0;padding-left:22px}
 .ntb.open.rich{white-space:normal}
 .nlk{margin-top:8px}
+.nadd,.nadd:hover{background:transparent;border:1px solid var(--accent);color:var(--accent);box-shadow:none;border-radius:10px;padding:6px 16px;font-size:14px;letter-spacing:.06em}
+.nadd:active{background:rgba(212,162,127,.14)}
 .nlink,.nlink:visited{display:inline-block;font-size:14px;font-weight:600;color:var(--accent-d);border:1px solid var(--tint-line);border-radius:10px;padding:5px 12px;text-decoration:none}
 .annc .nlink{margin-top:8px;font-size:13px;padding:4px 10px}
 .nfoot .cmdel{margin-left:12px}
@@ -397,7 +399,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="8e788ff6";
+const APP_VERSION="46560e8a";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -422,7 +424,7 @@ let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",q="",editing=nu
 let composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 const gcol=collection(db,"gatherings");
 var bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
-var ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
+var ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,nCloseComp=function(){},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
 let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
 
 function el(tag,props,kids){var e=document.createElement(tag);if(props)for(var k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}
@@ -1164,9 +1166,14 @@ function buildNotices(){
     var go=el("button",{type:"button",class:"pri",text:"發布"});
     go.addEventListener("click",function(){var tt=ti.value.trim(),v=rt.plain();if(!tt){msg.textContent="還沒寫標題喔";return;}if(v.length>300){msg.textContent="內容太長了（上限 300 字）";return;}var u=cleanUrl(lk.value);if(lk.value.trim()&&!u){msg.textContent="連結格式不對";return;}
       go.disabled=true;
-      addDoc(ncol,{title:tt,text:v,html:rt.html(),url:u,kind:nKind,at:Date.now(),by:me,fid:"",seen:[me]}).then(function(){ti.value="";rt.clear();lk.value="";msg.textContent="已發布 ✓";setTimeout(function(){msg.textContent="";},2500);}).catch(function(){msg.textContent="發布失敗，請稍後再試";}).then(function(){go.disabled=false;});});
-    parts.push(el("div",{class:"fbhint",text:"發布後，其他人會看到上方公告，鈴噹也會亮。"}));
-    parts.push(el("div",{class:"box"},[chips,ti,rt.wrap,lk,el("div",{class:"cfoot"},[msg,go])]));
+      addDoc(ncol,{title:tt,text:v,html:rt.html(),url:u,kind:nKind,at:Date.now(),by:me,fid:"",seen:[me]}).then(function(){ti.value="";rt.clear();lk.value="";msg.textContent="";nCloseComp();}).catch(function(){msg.textContent="發布失敗，請稍後再試";}).then(function(){go.disabled=false;});});
+    var cbox=el("div",{class:"box hidden"},[el("div",{class:"fbhint",text:"發布後，其他人會看到上方公告，鈴噹也會亮。"}),chips,ti,rt.wrap,lk,el("div",{class:"cfoot"},[msg,go])]);
+    var addb=el("button",{type:"button",class:"nadd",text:"＋ 新增"}),addw=el("div",{style:"text-align:right;margin:0 0 10px"},[addb]);
+    function setComp(o){cbox.classList.toggle("hidden",!o);addw.classList.toggle("hidden",o);}
+    addb.addEventListener("click",function(){setComp(true);});
+    cbox.insertBefore(el("div",{class:"cfoot",style:"margin:0 0 6px;justify-content:flex-end"},[el("button",{type:"button",class:"link",text:"取消",onclick:function(){setComp(false);}})]),cbox.firstChild);
+    parts.push(addw);parts.push(cbox);
+    nCloseComp=function(){setComp(false);};
   }
   parts.push(nListBox);
   return el("div",{class:"hidden"},parts);
