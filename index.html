@@ -397,7 +397,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="b72a3455";
+const APP_VERSION="8e788ff6";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1073,6 +1073,10 @@ function sanHtml(h){
   });}
   var out=document.createElement("div");walk(d.body,out);return out;}
 function richNode(h){return sanHtml(h);}
+function richPlain(h){var c=sanHtml(h);
+  c.querySelectorAll("li").forEach(function(li){var p=li.parentNode,m=p&&p.tagName==="OL"?(Array.prototype.indexOf.call(p.children,li)+1)+". ":"• ";li.insertAdjacentText("afterbegin",m);});
+  c.querySelectorAll("li,div,br").forEach(function(n){n.insertAdjacentText("beforebegin","\n");});
+  return c.textContent.replace(/\n{2,}/g,"\n").trim();}
 function cleanUrl(u){u=String(u||"").trim();if(!u)return"";if(!/^https?:\/\//i.test(u))u="https://"+u;try{var x=new URL(u);return(x.protocol==="http:"||x.protocol==="https:")?x.href:"";}catch(e){return"";}}
 function linkBtn(u){u=cleanUrl(u);if(!u)return null;var a=el("a",{class:"nlink",text:"打開連結 ↗",href:u,target:"_blank",rel:"noopener noreferrer"});a.addEventListener("click",function(e){e.stopPropagation();});return a;}
 function buildRte(initHtml){
@@ -1096,7 +1100,7 @@ function buildRte(initHtml){
   ed.addEventListener("paste",function(e){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,t);});
   if(initHtml)ed.appendChild(sanHtml(initHtml));
   wrap.appendChild(bar);wrap.appendChild(pal);wrap.appendChild(ed);
-  function plain(){var c=sanHtml(ed.innerHTML);c.querySelectorAll("li,div,br").forEach(function(n){n.insertAdjacentText("beforebegin","\n");});return c.textContent.replace(/\n{2,}/g,"\n").trim();}
+  function plain(){return richPlain(ed.innerHTML);}
   function html(){var h=sanHtml(ed.innerHTML).innerHTML;return plain()?h:"";}
   return{wrap:wrap,plain:plain,html:html,clear:function(){ed.innerHTML="";}};}
 function unseenN(n){return (n.seen||[]).indexOf(me)<0;}
@@ -1121,7 +1125,7 @@ function noticeCard(n){
   if(me==="沛"&&nEditId===n.id){c.classList.add("nedit");noticeEdit(n,c,ref);return c;}
   c.appendChild(el("div",{class:"nhd"},[el("span",{class:"tag",text:NK[n.kind]||NK.other}),el("span",{class:"date",text:fmt(n.at)}),n.from?el("span",{class:"date",text:n.from+" 許的願"}):null]));
   c.appendChild(el("div",{class:"ntt",text:nTitle(n)}));
-  var bd=nBody(n);
+  var bd=n.html?richPlain(n.html):nBody(n);
   if(bd){
     var lines=bd.split("\n"),multi=lines.length>1,row=el("div",{class:"nbr"+(nOpen[n.id]?" open":"")}),tb=el("div",{class:"ntb"+(nOpen[n.id]?" open":"")+(n.html?" rich":"")});
     function fillB(o){if(!o)tb.textContent=lines[0]+(multi?"…":"");else if(n.html)tb.replaceChildren(richNode(n.html));else tb.textContent=bd;}
