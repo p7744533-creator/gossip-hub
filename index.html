@@ -116,6 +116,9 @@ input[type=search]{-webkit-appearance:none;appearance:none;border-radius:12px;pa
 .cmdel{background:transparent;border:0;color:var(--muted);font-size:12px;padding:2px 0;flex:none;opacity:.7}
 .cmform{display:flex;gap:8px;align-items:flex-end}
 .cmin{flex:1;min-height:38px;resize:none;margin:0}
+.cmform{align-items:center}
+.cmform .cmin{min-height:34px;padding:5px 12px;line-height:22px;box-sizing:border-box}
+.cmform button{height:34px;padding-top:0;padding-bottom:0;flex:none}
 .acts{display:flex;align-items:center;gap:8px;margin-top:12px}
 .acts>button:not(.ghost){padding:6px 14px;font-size:14px}
 .acts .sp{margin-left:auto;display:flex;gap:2px}
@@ -399,7 +402,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="46560e8a";
+const APP_VERSION="61851515";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
