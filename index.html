@@ -532,7 +532,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="b5fc7e01";
+const APP_VERSION="a12da4b0";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1961,13 +1961,13 @@ function openWall(){
 }
 function yearStats(y){
   var t=todayStr(),gs=gatherings.filter(function(g){return (g.date||"").slice(0,4)===String(y)&&(g.date||"")<=t;});
-  var st={n:gs.length,places:{},areas:{},tags:{},drinks:{},items:{},spend:0,spendN:0,top:null,photos:0,quotes:[],rated:{}};
+  var st={n:gs.length,places:{},areas:{},tags:{},drinks:{},items:{},itemsBy:{},spend:0,spendN:0,top:null,photos:0,quotes:[],rated:{}};
   gs.forEach(function(g){
     var pk=(g.place||"").trim();if(pk)st.places[pk]=(st.places[pk]||0)+1;
     if(g.area)st.areas[g.area]=(st.areas[g.area]||0)+1;
     (g.tags||[]).forEach(function(x){st.tags[x]=(st.tags[x]||0)+1;});
     Object.keys(g.drinks||{}).forEach(function(n){st.drinks[n]=(st.drinks[n]||0)+(g.drinks[n]||0);});
-    Object.keys(g.drinkNames||{}).forEach(function(n){(g.drinkNames[n]||[]).forEach(function(d){st.items[d]=(st.items[d]||0)+1;});});
+    Object.keys(g.drinkNames||{}).forEach(function(n){(g.drinkNames[n]||[]).forEach(function(d){st.items[d]=(st.items[d]||0)+1;var ib=st.itemsBy[n]||(st.itemsBy[n]={});ib[d]=(ib[d]||0)+1;});});
     var b=billByG[g.id];
     if(b){var r=calcBill(b);if(r.total>0){var pp=r.total/Math.max(1,(r.parts||[]).length);st.spend+=r.total;st.spendN++;if(!st.top||pp>st.top.pp)st.top={name:g.place||"",pp:pp};}}
     st.photos+=(photoByG[g.id]||[]).length;
@@ -2019,7 +2019,7 @@ function verdictData(y,st){
   var d={y:y,n:st.n,shops:Object.keys(st.places).length,cups:0};
   Object.keys(st.drinks).forEach(function(n){d.cups+=st.drinks[n];});
   d.heavy=top(st.drinks);if(d.heavy&&!d.heavy.v)d.heavy=null;
-  d.area=top(st.areas);d.item=top(st.items);
+  d.area=top(st.areas);d.item=d.heavy?top(st.itemsBy[d.heavy.k]||{}):null;
   var best=null;Object.keys(st.rated).forEach(function(k){var a=st.rated[k],v=a.reduce(function(p,q){return p+q;},0)/a.length;if(!best||v>best.v)best={k:k,v:v};});
   d.shop=best?{k:best.k}:(function(){var t=top(st.places);return t?{k:t.k}:null;})();
   var qs=st.quotes.slice().sort(function(a,b){return (b.rx||[]).length-(a.rx||[]).length;});
@@ -2084,12 +2084,15 @@ function drawVerdict(d,draw,cv){
   var hrB=y+6;hr(hrB);y=hrB+44;
   if(d.quote){
     label("供　詞",y+0);y+=46;
-    var qh=76+(d.quote.note?0:0),qy=y;
+    var who="— "+(d.quote.who||"佚名"),ww=wid(who,40,"900"),sub=d.quote.note||"",sl=[],cur="";
+    for(var ci=0;ci<sub.length;ci++){if(cur&&wid(cur+sub[ci],30,"400")>700){sl.push(cur);cur="";}cur+=sub[ci];}
+    if(cur)sl.push(cur);
+    var qh=sl.length?84+(sl.length-1)*38:50,qy=y;
     if(draw){ctx.fillStyle=RED;ctx.fillRect(86,qy,6,qh+14);}
-    var q=d.quote.text;ctx.font=f("900",40);while(wid("「"+q+"」",40,"900")>650&&q.length>4)q=q.slice(0,-1);if(q!==d.quote.text)q+="…";
-    txt("「"+q+"」",132,qy+26,40,"900",INK);
-    var sub="— "+(d.quote.who||"佚名")+(d.quote.note?"　"+d.quote.note:"")+(d.quote.rx?"　"+d.quote.rx:"");
-    txt(sub,112,qy+68,24,"400",MUT);
+    var q=d.quote.text;while(wid(q,40,"900")>700-ww-24&&q.length>4)q=q.slice(0,-1);if(q!==d.quote.text)q+="…";
+    var qw=txt(q,112,qy+26,40,"900",INK);
+    txt(who,112+qw+24,qy+26,40,"900",INK);
+    sl.forEach(function(L,i){txt(L,112,qy+72+i*38,30,"400",MUT);});
     y=qy+qh+14+34;hr(y);y+=40;
   }else{y=hrB+30;hr(hrB);y=hrB+40;}
   // verdict
