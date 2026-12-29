@@ -259,7 +259,7 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .rtl{display:flex;align-items:center;gap:8px;font-size:15px}.rtn{width:38px;font-weight:600}
 .rstars{display:flex}.rstar{font-size:24px;line-height:1;padding:3px 4px;color:rgba(255,255,255,.14)}.rstar.on{color:#f0c060}.rstar.mine{cursor:pointer}
 .bkdone{margin-left:16px;white-space:nowrap}.bkico{width:18px;height:18px;vertical-align:-3px;margin-right:5px}
-.sectabs{position:relative;display:flex;border-bottom:1px solid var(--line);margin:2px 0 12px}.sectabs.three .sec-ind{width:33.3334%}.sectabs.three{margin:0 0 14px}.sec-ind{position:absolute;left:0;bottom:-1px;height:2px;width:25%;background:var(--accent);transition:transform .3s cubic-bezier(.4,0,.2,1)}.sectab{flex:1;background:none;border:0;border-radius:0;padding:9px 0;font-size:14px;color:var(--muted);font-family:inherit;cursor:pointer}.sectab.on{color:var(--accent-d);font-weight:600}.sectab:hover{background:none}
+.sectabs.stk{position:sticky;top:var(--pinh,150px);z-index:40;background:var(--bg);margin:2px -16px 12px;padding:0 16px}.sectabs.stk .sec-ind{left:16px;width:calc((100% - 32px)/4)}.sectabs.stk .sectab{padding:11px 0}.sectabs{position:relative;display:flex;border-bottom:1px solid var(--line);margin:2px 0 12px}.sectabs.three .sec-ind{width:33.3334%}.sectabs.three{margin:0 0 14px}.sec-ind{position:absolute;left:0;bottom:-1px;height:2px;width:25%;background:var(--accent);transition:transform .3s cubic-bezier(.4,0,.2,1)}.sectab{flex:1;background:none;border:0;border-radius:0;padding:9px 0;font-size:14px;color:var(--muted);font-family:inherit;cursor:pointer}.sectab.on{color:var(--accent-d);font-weight:600}.sectab:hover{background:none}
 .wallh{font-size:14px;color:var(--muted);margin:14px 0 6px}
 .yrtiles{display:flex;gap:8px;margin:6px 0 4px}.yrt{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.yrt b{display:block;font-size:24px;color:var(--accent)}.yrt span{font-size:12px;color:var(--muted)}
 .yrh{font-size:14px;color:var(--muted);margin:18px 0 6px}
@@ -532,7 +532,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="341c3826";
+const APP_VERSION="b5fc7e01";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -765,7 +765,7 @@ function renderMeet(){
   });
   var SEGS=[["all","卷宗"],["map","犯案地圖"],["wall","證據牆"],["year","年度罪狀書"]],segBtns=[];
   meetBox.appendChild(el("div",{class:"sec-h",style:"margin-top:22px"},[el("h2",{text:"聚會紀錄"+(past.length?"（"+past.length+"）":"")})]));
-  var seg=el("div",{class:"sectabs"}),ind=el("span",{class:"sec-ind"}),paneBox=el("div",{class:"tabpane"});
+  var seg=el("div",{class:"sectabs stk"}),ind=el("span",{class:"sec-ind"}),paneBox=el("div",{class:"tabpane"});
   seg.appendChild(ind);
   function paintSeg(){var ix=0;SEGS.forEach(function(a,n){segBtns[n].classList.toggle("on",meetTab===a[0]);if(meetTab===a[0])ix=n;});ind.style.transform="translateX("+(ix*100)+"%)";}
   function renderPane(){
@@ -776,9 +776,11 @@ function renderMeet(){
     past.forEach(function(g){paneBox.appendChild(gEditing===g.id?gForm(g):gCard(g,"past"));});
   }
   SEGS.forEach(function(a){var b=el("button",{type:"button",class:"sectab",text:a[1]});b.addEventListener("click",function(){if(meetTab===a[0])return;meetTab=a[0];mapDone=null;paintSeg();renderPane();});segBtns.push(b);seg.appendChild(b);});
-  meetBox.appendChild(seg);meetBox.appendChild(paneBox);paintSeg();renderPane();
+  meetBox.appendChild(seg);meetBox.appendChild(paneBox);paintSeg();renderPane();setPinH();
 }
 
+function setPinH(){var p=document.getElementById("pin");if(p)document.documentElement.style.setProperty("--pinh",(p.getBoundingClientRect().height-1)+"px");}
+window.addEventListener("resize",setPinH);
 function safeMapUrl(u){
   u=(u||"").trim();if(!u)return "";
   if(!/^https?:\/\//i.test(u)){if(/^(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(u))u="https://"+u;else return "";}
