@@ -295,6 +295,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .brow input{margin-bottom:0}
 .brow .bn{flex:1;min-width:0}
+.obox{margin-bottom:6px}.obox .brow{margin-bottom:6px}.orow2{display:flex;gap:6px;align-items:flex-start}.ochips{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:2px}.ochip{display:inline-flex;align-items:center;gap:6px}.osum{font-size:13px;color:var(--muted);margin-left:4px}.obox .brow input.bp{margin:0;height:40px;box-sizing:border-box;padding-top:0;padding-bottom:0}.obox .bname{height:40px;align-items:center}.bplus{flex:none;width:42px;height:40px;box-sizing:border-box;align-self:center;min-height:0;border:1px solid var(--accent);border-radius:10px;background:transparent;color:var(--accent);font:inherit;font-size:20px;line-height:1;padding:0;cursor:pointer;margin-bottom:0}
 .brow .bp{width:84px;flex:none}
 .brow .bp.wide,input.bp.wide{flex:1;width:auto;min-width:0}
 input.bp.wide{width:100%;margin-bottom:8px}
@@ -531,7 +532,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="49161e54";
+const APP_VERSION="762ae696";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1436,9 +1437,21 @@ function billForm(g){
     partRow.appendChild(pl);}
   function ro(){ownBox.replaceChildren();all.forEach(function(n){
     if(d.parts.indexOf(n)<0)return;
-    var inp=el("input",{type:"text",class:"bp wide",placeholder:"沒有就留空",inputmode:"decimal"});inp.value=d.own[n]||"";
-    inp.addEventListener("input",function(){d.own[n]=inp.value;upd();});
-    ownBox.appendChild(el("div",{class:"brow"},[el("span",{class:"bname"},[dotEl(n),el("span",{text:n})]),inp]));
+    var parts=String(d.own[n]||"").split("+").map(function(x){return x.trim();}).filter(function(x){return x!=="";});
+    var inp=el("input",{type:"text",class:"bp wide",placeholder:"沒有就留空",inputmode:"decimal"});
+    var chips=el("div",{class:"ochips"});
+    function sync(){var all2=parts.slice();var cur=inp.value.trim();if(cur)all2.push(cur);d.own[n]=all2.join("+");upd();}
+    function drawChips(){chips.replaceChildren();if(!parts.length){chips.style.display="none";return;}chips.style.display="";
+      parts.forEach(function(v,k){var x=el("button",{type:"button",class:"dx",text:"✕","aria-label":"移除"});x.addEventListener("pointerdown",function(e){e.preventDefault();});x.addEventListener("click",function(){parts.splice(k,1);drawChips();sync();});chips.appendChild(el("span",{class:"rvtag dtag ochip"},[document.createTextNode(v),x]));});
+      if(parts.length>1||inp.value.trim())chips.appendChild(el("span",{class:"osum",text:"合計 "+pexp(parts.concat(inp.value.trim()?[inp.value.trim()]:[]).join("+"))}));}
+    var pb=el("button",{type:"button",class:"bplus",text:"＋","aria-label":"加入這筆"});
+    function add(){var v=inp.value.trim();if(!v)return;parts.push(v);inp.value="";drawChips();sync();inp.focus();}
+    pb.addEventListener("pointerdown",function(e){e.preventDefault();});
+    pb.addEventListener("click",add);
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();add();}});
+    inp.addEventListener("input",function(){drawChips();sync();});
+    drawChips();
+    ownBox.appendChild(el("div",{class:"obox"},[el("div",{class:"brow"},[el("span",{class:"bname"},[dotEl(n),el("span",{text:n})]),inp,pb]),el("div",{class:"orow2"},[el("span",{class:"bname"}),chips])]));
   });}
   box.appendChild(el("div",{class:"flab",text:"先付的人"}));box.appendChild(payRow);
   box.appendChild(el("div",{class:"flab",text:"有參加的人（沒到的人點掉，有人加入按＋）"}));box.appendChild(partRow);
@@ -1467,7 +1480,7 @@ function billForm(g){
   si.value=mode==="custom"?d.svc:"";si.style.display=mode==="custom"?"":"none";si.style.width="70px";
   si.addEventListener("input",function(){d.svc=pexp(si.value);upd();});
   box.appendChild(el("div",{class:"flab",text:"服務費"}));box.appendChild(svRow);
-  box.appendChild(el("div",{class:"flab",text:"各人自己的（飲料等，填菜單上的金額，不含服務費，可打 120+140）"}));box.appendChild(ownBox);
+  box.appendChild(el("div",{class:"flab",text:"各人自己的（飲料等，填菜單上的金額，不含服務費。一杯打一個數字，按右邊＋加入，會自動加總）"}));box.appendChild(ownBox);
   var sum=el("div",{class:"bsumbox"}),err=el("div",{class:"flab"});box.appendChild(sum);box.appendChild(err);
   function upd(){
     var r=calcBill(d),lines=[];
