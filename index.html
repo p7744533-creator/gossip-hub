@@ -532,7 +532,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="a12da4b0";
+const APP_VERSION="ccee206e";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1181,7 +1181,8 @@ var CITY={"台北市":"中正區,大同區,中山區,松山區,大安區,萬華�
 "屏東縣":"","宜蘭縣":"","花蓮縣":"","台東縣":"","澎湖縣":"","金門縣":"","連江縣":"","國外":""};
 var CITYS=Object.keys(CITY);
 function parseArea(a){a=a||"";for(var i=0;i<CITYS.length;i++){var c=CITYS[i];if(a.indexOf(c)===0)return{city:c,d:a.slice(c.length).trim()};}return{city:"台北市",d:a};}
-var TAGP=["調酒一級棒","菜好吃","調酒師很帥","氣氛好","CP值高","服務好","想再來","踩雷"];
+var TAGOLD={"調酒一級棒":"調酒超好喝","菜好吃":"餐點很優秀"};function tagNorm(a){var o=[];(a||[]).forEach(function(t){t=TAGOLD[t]||t;if(o.indexOf(t)<0)o.push(t);});return o;}
+var TAGP=["調酒超好喝","餐點很優秀","調酒師很帥","氣氛好","CP值高","服務好","想再來","踩雷"];
 function priceOf(g){var b=billByG[g.id];if(!b)return null;var r=calcBill(b),n=(r.parts||[]).length;if(!n||!(r.total>0))return null;var p=r.total/n;return{sym:p<=500?"$":p<=1000?"$$":"$$$",avg:Math.max(100,Math.round(p/100)*100)};}
 function shrinkImg(file,dim0,limit,q0){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=rej;fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
   var dim=dim0,u;
@@ -1259,7 +1260,7 @@ function revBlock0(g){
   var pr=priceOf(g);
   row("價位",pr?[el("span",{class:"pchip p"+pr.sym.length,text:pr.sym}),el("span",{class:"rvprice",text:pr.avg.toLocaleString("en-US")+" /人"})]:[el("span",{class:"rvmuted",text:"用分帳後會自動算"})]);
   /* 標籤 */
-  var tags=g.tags||[],tk=[];
+  var tags=tagNorm(g.tags),tk=[];
   if(tagOpen!==g.id)tags.forEach(function(t){tk.push(el("span",{class:"rvtag",text:t}));});
   var tb=el("button",{type:"button",class:"wadd",text:tagOpen===g.id?"完成":(tags.length?"編輯":"＋ 標籤")});
   tb.addEventListener("click",function(){tagOpen=tagOpen===g.id?null:g.id;renderMeet();});
@@ -1268,7 +1269,7 @@ function revBlock0(g){
     var pick=el("div",{class:"rvpick"});
     var all=TAGP.concat(tags.filter(function(t){return TAGP.indexOf(t)<0;}));
     all.forEach(function(t){var on=tags.indexOf(t)>=0,b=el("button",{type:"button",class:"chip"+(on?" on":""),text:t});
-      b.addEventListener("click",function(){updateDoc(ref,{tags:on?arrayRemove(t):arrayUnion(t)}).catch(function(){});});pick.appendChild(b);});
+      b.addEventListener("click",function(){updateDoc(ref,{tags:on?arrayRemove.apply(null,Object.keys(TAGOLD).filter(function(k){return TAGOLD[k]===t;}).concat([t])):arrayUnion(t)}).catch(function(){});});pick.appendChild(b);});
     var ci=el("input",{type:"text",class:"rvin",placeholder:"自己寫一個",maxlength:"12"}),cb=el("button",{type:"button",class:"outl small",text:"加入"});
     function addT(){var v=ci.value.trim();if(!v)return;ci.value="";updateDoc(ref,{tags:arrayUnion(v)}).catch(function(){});}
     cb.addEventListener("click",addT);ci.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addT();}});
@@ -1965,7 +1966,7 @@ function yearStats(y){
   gs.forEach(function(g){
     var pk=(g.place||"").trim();if(pk)st.places[pk]=(st.places[pk]||0)+1;
     if(g.area)st.areas[g.area]=(st.areas[g.area]||0)+1;
-    (g.tags||[]).forEach(function(x){st.tags[x]=(st.tags[x]||0)+1;});
+    tagNorm(g.tags).forEach(function(x){st.tags[x]=(st.tags[x]||0)+1;});
     Object.keys(g.drinks||{}).forEach(function(n){st.drinks[n]=(st.drinks[n]||0)+(g.drinks[n]||0);});
     Object.keys(g.drinkNames||{}).forEach(function(n){(g.drinkNames[n]||[]).forEach(function(d){st.items[d]=(st.items[d]||0)+1;var ib=st.itemsBy[n]||(st.itemsBy[n]={});ib[d]=(ib[d]||0)+1;});});
     var b=billByG[g.id];
@@ -2144,8 +2145,8 @@ function saveVerdict(d,btn){
   var old=btn.textContent,settled=false,stage2=false;
   btn.disabled=true;btn.textContent="蓋章中…";
   function reset(){btn.disabled=false;btn.textContent=old;}
-  function settle(){settled=true;if(stage2)reset();}
-  setTimeout(function(){stage2=true;btn.textContent="判決確定";if(settled)setTimeout(reset,1200);},3000);
+  function settle(){settled=true;if(stage2){btn.textContent="判決確定";setTimeout(reset,30000);}}
+  setTimeout(function(){stage2=true;btn.textContent="判決確定";if(settled)setTimeout(reset,30000);},3000);
   makeVerdict(d,function(blob){
     if(!blob){settle();return;}
     var name="罪狀書-"+d.y+".png",file=null;
