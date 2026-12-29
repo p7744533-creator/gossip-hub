@@ -165,6 +165,96 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 
 .pr-note{margin-top:8px;padding:8px 10px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .bill{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.rvr .wadd{background:transparent;border:1px dashed rgba(212,162,127,.6);color:var(--accent-d);border-radius:8px;padding:2px 10px;font-size:14px;font-weight:500;letter-spacing:.04em;width:auto;height:auto}
+.rvr{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
+.rvl{flex:none;width:36px;font-size:13px;color:var(--muted);line-height:28px}
+.rvprice,.rvmuted,.rvarea{line-height:28px}
+.mapov{position:fixed;inset:0;z-index:900;background:var(--bg);display:flex;flex-direction:column}
+.maphd{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+.maphd h2{font-size:18px;margin:0}
+.mapbox{flex:none;height:44vh;position:relative;z-index:0;background:#33404d}
+.mapbox .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
+.mapbox.fixing{outline:2px solid var(--accent);outline-offset:-2px;cursor:crosshair}
+.mapst{font-size:12px;color:var(--muted);padding:4px 16px;min-height:6px}
+.mapbody{flex:1;overflow:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
+.maph3{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.mpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.mpin span{transform:rotate(45deg);font-size:13px;font-weight:700;color:var(--accent-t)}
+.mrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.minfo{flex:1;min-width:0}.mname{font-size:15px;word-break:break-word}.msub{font-size:12px;color:var(--muted)}
+.mrow .wadd,.mrow .mfixb{flex:none;white-space:nowrap}
+.mfixb{background:none!important;border:0!important;color:var(--muted);font-size:12px;padding:2px 0;width:auto;height:auto}
+.mapfix{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--tint-line);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:6px}
+.arow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.aname{width:56px;flex:none}.abar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.06)}
+.abar i{display:block;height:100%;border-radius:4px;background:var(--accent)}.acnt{color:var(--muted);font-size:13px;width:40px;text-align:right}
+.acform{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.acr{display:flex;gap:6px;align-items:center;position:relative;width:100%}
+.acr .ghost,.acr .outl{flex:none;padding:6px 8px;font-size:14px;white-space:nowrap}
+.acity{flex:none;width:88px;padding:8px 4px;font-size:14px;color:var(--text)}
+.acr .rvin,.acr .acity{height:40px;box-sizing:border-box;line-height:22px}
+.acr .rvin{padding:8px 8px;font-size:15px}
+.acwrap{position:static;flex:1;min-width:0}
+.acwrap .rvin{width:100%;box-sizing:border-box}
+.acdd{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;max-height:210px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.acit{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none!important;border:0!important;border-radius:0!important;color:var(--text);font:inherit;font-size:15px;padding:9px 12px;height:auto}
+.acit+.acit{border-top:1px solid var(--line)!important}
+.acu{font-size:11px;color:var(--muted)}
+.acnew{color:var(--accent-d)}
+.rvarea{line-height:28px}
+.rvv{flex:1;min-width:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rvlink,.rvlink:hover{background:none!important;border:0!important;box-shadow:none;padding:2px 0;color:var(--text);font-size:15px;text-align:left}
+.pchip{display:inline-block;border-radius:10px;padding:2px 10px;font-size:14px;line-height:22px;font-weight:400}
+.pchip.p1{background:rgba(110,200,150,.18);color:#9be0b8}
+.pchip.p2{background:rgba(240,200,90,.17);color:#f0d27a}
+.pchip.p3{background:rgba(255,140,90,.18);color:#ffab85}
+.pdim{opacity:.28}
+.rvprice{font-weight:400;font-size:15px}
+.rvmuted{color:var(--muted);font-size:13px}
+.rvtag{border:1px solid var(--line);border-radius:10px;padding:2px 10px;font-size:14px;color:var(--text)}
+.rvedit{display:flex;gap:8px;align-items:center;width:100%}
+.rvedit .rvin{flex:1;min-width:0;margin:0}
+.rvin{margin:0}
+.rvpick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px 46px}
+.rvph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.dline{display:flex;align-items:flex-start;gap:8px}
+.dline>*{min-height:28px}
+.dinfo{align-content:center}
+.dline .dmore{align-self:flex-start}
+.dwho{display:inline-flex;align-items:center;gap:6px;width:62px;font-size:15px}
+.dstep,.dstep:hover{width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.dstep:disabled{opacity:.3}
+.dtxt{font-size:15px}
+.dinfo{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dmore{margin-left:auto;flex:none}
+.dtag{font-size:13px;padding:1px 9px}
+.dadd{margin:6px 0 2px 70px;width:auto}
+.dnum{min-width:22px;text-align:center;font-size:16px;font-weight:600}
+.dunit{font-size:13px;color:var(--muted);line-height:28px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 70px}
+.dchips .dtag{display:inline-flex;align-items:center;gap:6px}
+.dchips .rvtag{font-size:13px;padding:1px 9px;display:inline-flex;align-items:center;gap:6px}
+.dx{background:none!important;border:0!important;padding:0;color:var(--muted);font-size:11px;width:auto;height:auto}
+.dsum{font-size:13px;color:var(--muted)}
+.qitem{border-left:2px solid var(--line);padding:2px 0 2px 10px}
+.qtext{font-size:16px;font-weight:600;word-break:break-word}
+.qby{white-space:nowrap}
+.qmeta{display:flex;align-items:center;gap:12px;margin-top:3px;font-size:13px;color:var(--muted)}
+.qwho{display:inline-flex;align-items:center;gap:5px}
+.qlike,.qdel{background:none!important;border:0!important;box-shadow:none;padding:0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;width:auto;height:auto}
+.qlike.on{color:#ff8a8a}
+.qhead{display:flex;align-items:baseline;gap:10px}
+.qhead .qtext{flex:1;min-width:0}
+.qdel{flex:none}
+.qitem .rxrow{margin-top:6px}
+.qnote{font-size:13px;color:var(--muted);margin-top:2px;word-break:break-word}
+.qform{display:flex;flex-direction:column;gap:8px}
+.qsel{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.rvarea{font-size:15px}
+.phadd{aspect-ratio:1;width:100%;background:transparent;border:1px dashed rgba(212,162,127,.6);border-radius:10px;color:var(--accent-d);font:inherit;font-size:22px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.rvph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+.lbbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px calc(14px + env(safe-area-inset-bottom));color:#ddd;font-size:14px}
+.lbdel,.lbdel:hover{position:static!important;width:auto!important;height:auto!important;border-radius:10px!important;background:rgba(255,255,255,.14)!important;color:#fff;padding:6px 14px;font-size:14px}
 .bh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .bh b{font-size:15px}.bm{font-size:13px;color:var(--muted)}
 .bd{font-size:13px;color:var(--muted);margin:2px 0 10px 22px}
@@ -412,11 +502,11 @@ button.soft:hover{background:rgba(255,255,255,.05);color:var(--text)}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="389b6d90";
+const APP_VERSION="3a5826cd";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -440,7 +530,7 @@ const fapp=initializeApp(firebaseConfig),auth=getAuth(fapp),db=getFirestore(fapp
 let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",whoF="",q="",editing=null,openTh={},rxPick=null,cmEdit=null,sel={cat:"其他",custom:false};
 let whoEl,searchRow,composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 const gcol=collection(db,"gatherings");
-var bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
+var drinkOpen=null,qcol=collection(db,"quotes"),quoteByG={},quoteOpen=null,fbEditId=null,phcol=collection(db,"photos"),pfcol=collection(db,"photoFull"),photoByG={},areaEdit=null,tagOpen=null,upBusy={},bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
 var ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,nCloseComp=function(){},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
 let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
 
@@ -497,7 +587,17 @@ onAuthStateChanged(auth,function(user){
     notices=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x;}).sort(function(a,b){return (b.at||0)-(a.at||0);});nErr=false;
     renderBell();renderAnn();if(!(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("nin"))&&!nEditId)renderNotices();
   },function(){nErr=true;renderBell();renderNotices();});
-  unsub=function(){u1();u2();u3();u4();u5();u6();};
+  var u7=onSnapshot(phcol,function(snap){
+    photoByG={};snap.docs.forEach(function(d){var x=d.data();x.id=d.id;(photoByG[x.gid]=photoByG[x.gid]||[]).push(x);});
+    Object.keys(photoByG).forEach(function(k){photoByG[k].sort(function(a,b){return (a.at||0)-(b.at||0);});});
+    if(!gEditing&&billEdit===null)renderMeetSafe();
+  },function(){});
+  var u8=onSnapshot(qcol,function(snap){
+    quoteByG={};snap.docs.forEach(function(d){var x=d.data();x.id=d.id;(quoteByG[x.gid]=quoteByG[x.gid]||[]).push(x);});
+    Object.keys(quoteByG).forEach(function(k){quoteByG[k].sort(function(a,b){return (a.at||0)-(b.at||0);});});
+    renderMeetSafe();
+  },function(){});
+  unsub=function(){u1();u2();u3();u4();u5();u6();u7();u8();};
 });
 
 /* ===== 聚會功能 ===== */
@@ -618,7 +718,8 @@ function renderMeet(){
     if(i===1)meetBox.appendChild(el("div",{class:"subh",text:"之後的安排"}));
     meetBox.appendChild(gEditing===g.id?gForm(g):gCard(g,i===0?"next":"later"));
   });
-  meetBox.appendChild(el("div",{class:"sec-h",style:"margin-top:22px"},[el("h2",{text:"聚會紀錄"+(past.length?"（"+past.length+"）":"")})]));
+  var mapBtn=el("button",{type:"button",class:"outl small",text:"地圖"});mapBtn.addEventListener("click",openMap);
+  meetBox.appendChild(el("div",{class:"sec-h",style:"margin-top:22px"},[el("h2",{text:"聚會紀錄"+(past.length?"（"+past.length+"）":"")}),mapBtn]));
   if(!past.length)meetBox.appendChild(el("div",{class:"empty",text:"還沒有紀錄。聚會日期過了之後，會自動移到這裡。"}));
   past.forEach(function(g){meetBox.appendChild(gEditing===g.id?gForm(g):gCard(g,"past"));});
 }
@@ -901,12 +1002,13 @@ function gCard(g,mode){
   }
   if(g.note)c.appendChild(el("div",{class:"gnote"},[el("b",{text:"📝 備註"}),el("div",{text:g.note})]));
   var bb=billBlock(g);if(bb)c.appendChild(bb);
+  if((g.date||"")<=todayStr())c.appendChild(revBlock(g));
   var acts=el("div",{class:"acts"});
   if(mode!=="past"){var cp=el("button",{class:"ghost",text:"複製資訊"});cp.addEventListener("click",function(){copyText(infoText(g),cp);});acts.appendChild(cp);}
   if(!billByG[g.id]&&billEdit!==g.id){var bt=el("button",{class:"ghost",text:"分帳"});bt.addEventListener("click",function(){startBill(g);});acts.appendChild(bt);}
   var del=el("button",{class:"ghost",text:"刪除"});
   del.addEventListener("click",function(){
-    if(del.dataset.arm){var bd=billByG[g.id];if(bd)deleteDoc(doc(db,"bills",bd.id)).catch(function(){});deleteDoc(ref).catch(function(){});return;}
+    if(del.dataset.arm){var bd=billByG[g.id];if(bd)deleteDoc(doc(db,"bills",bd.id)).catch(function(){});(quoteByG[g.id]||[]).forEach(function(q){deleteDoc(doc(db,"quotes",q.id)).catch(function(){});});(photoByG[g.id]||[]).forEach(function(p){deleteDoc(doc(db,"photos",p.id)).catch(function(){});deleteDoc(doc(db,"photoFull",p.id)).catch(function(){});});deleteDoc(ref).catch(function(){});return;}
     del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");
     setTimeout(function(){if(!del.isConnected)return;delete del.dataset.arm;del.textContent="刪除";del.classList.remove("danger");},3000);});
   acts.appendChild(el("div",{class:"sp"},[del]));
@@ -931,6 +1033,14 @@ function fbCard(f){
   c.appendChild(el("div",{class:"fbtop"},[dotEl(f.who),el("b",{text:f.who||"?"}),el("span",{class:"tag",text:FBT[f.type]||FBT.wish}),el("span",{class:"fbdate",text:fmt(f.createdAt)})]));
   c.appendChild(el("div",{class:"fbtext",text:f.text||""}));
   var acts=el("div",{class:"acts"});
+  if(fbEditId===f.id){
+    var ta=el("textarea",{class:"annin",maxlength:"500",rows:"3",style:"width:100%;box-sizing:border-box;resize:vertical"});ta.value=f.text||"";
+    var sv=el("button",{class:"outl",text:"儲存"}),cn=el("button",{class:"ghost",text:"取消"});
+    sv.addEventListener("click",function(){var v=ta.value.trim();if(!v)return;fbEditId=null;updateDoc(ref,{text:v,edited:Date.now()}).catch(function(){});renderFb();});
+    cn.addEventListener("click",function(){fbEditId=null;renderFb();});
+    c.querySelector(".fbtext").replaceWith(ta);
+    c.appendChild(el("div",{class:"annbtns"},[sv,cn]));return c;
+  }
   if(me==="沛"){var go=el("button",{class:f.done?"soft":"outl",text:f.done?"還原":"已處理"});
     go.addEventListener("click",function(){
       if(f.done){updateDoc(ref,{done:false,doneAt:0,announce:""}).catch(function(){});notices.filter(function(n){return n.fid===f.id;}).forEach(function(n){deleteDoc(doc(db,"notices",n.id)).catch(function(){});});return;}
@@ -948,11 +1058,12 @@ function fbCard(f){
     c.appendChild(el("div",{class:"annbtns"},[b1,b2,b3]));
     return c;
   }
+  if(me==="沛"||f.who===me){var ed=el("button",{class:"ghost",text:"編輯"});ed.addEventListener("click",function(){fbEditId=f.id;renderFb();});}
   if(me==="沛"||f.who===me){var del=el("button",{class:"ghost",text:"刪除"}),armed=false;
     del.addEventListener("click",function(){
       if(!armed){armed=true;del.textContent="再按一次確定刪除";del.classList.add("danger");setTimeout(function(){armed=false;del.textContent="刪除";del.classList.remove("danger");},3000);}
       else deleteDoc(ref).catch(function(){});});
-    acts.appendChild(el("span",{class:"sp"},[del]));}
+    acts.appendChild(el("span",{class:"sp"},[ed,del]));}
   c.appendChild(acts);return c;
 }
 
@@ -981,6 +1092,183 @@ function copyBillText(t,btn,label){
   function ok(){btn.textContent="已複製";setTimeout(function(){btn.textContent=label;},1500);}
   function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}ta.remove();}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+}
+var CITY={"台北市":"中正區,大同區,中山區,松山區,大安區,萬華區,信義區,士林區,北投區,內湖區,南港區,文山區",
+"新北市":"板橋區,三重區,中和區,永和區,新莊區,新店區,土城區,蘆洲區,樹林區,汐止區,鶯歌區,三峽區,淡水區,瑞芳區,五股區,泰山區,林口區,深坑區,石碇區,坪林區,三芝區,石門區,八里區,平溪區,雙溪區,貢寮區,金山區,萬里區,烏來區",
+"基隆市":"仁愛區,信義區,中正區,中山區,安樂區,暖暖區,七堵區",
+"桃園市":"桃園區,中壢區,平鎮區,八德區,楊梅區,蘆竹區,大溪區,龍潭區,龜山區,大園區,觀音區,新屋區,復興區",
+"新竹市":"東區,北區,香山區","新竹縣":"","苗栗縣":"",
+"台中市":"中區,東區,南區,西區,北區,北屯區,西屯區,南屯區,太平區,大里區,霧峰區,烏日區,豐原區,后里區,石岡區,東勢區,和平區,新社區,潭子區,大雅區,神岡區,大肚區,沙鹿區,龍井區,梧棲區,清水區,大甲區,外埔區,大安區",
+"彰化縣":"","南投縣":"","雲林縣":"","嘉義市":"","嘉義縣":"",
+"台南市":"中西區,東區,南區,北區,安平區,安南區,永康區,歸仁區,新化區,左鎮區,玉井區,楠西區,南化區,仁德區,關廟區,龍崎區,官田區,麻豆區,佳里區,西港區,七股區,將軍區,學甲區,北門區,新營區,後壁區,白河區,東山區,六甲區,下營區,柳營區,鹽水區,善化區,大內區,山上區,新市區,安定區",
+"高雄市":"楠梓區,左營區,鼓山區,三民區,鹽埕區,前金區,新興區,苓雅區,前鎮區,旗津區,小港區,鳳山區,大寮區,鳥松區,林園區,仁武區,大樹區,大社區,岡山區,路竹區,橋頭區,梓官區,彌陀區,永安區,燕巢區,田寮區,阿蓮區,茄萣區,湖內區,旗山區,美濃區,內門區,杉林區,甲仙區,六龜區,茂林區,桃源區,那瑪夏區",
+"屏東縣":"","宜蘭縣":"","花蓮縣":"","台東縣":"","澎湖縣":"","金門縣":"","連江縣":"","國外":""};
+var CITYS=Object.keys(CITY);
+function parseArea(a){a=a||"";for(var i=0;i<CITYS.length;i++){var c=CITYS[i];if(a.indexOf(c)===0)return{city:c,d:a.slice(c.length).trim()};}return{city:"台北市",d:a};}
+var TAGP=["調酒一級棒","菜好吃","調酒師很帥","氣氛好","CP值高","服務好","想再來","踩雷"];
+function priceOf(g){var b=billByG[g.id];if(!b)return null;var r=calcBill(b),n=(r.parts||[]).length;if(!n||!(r.total>0))return null;var p=r.total/n;return{sym:p<=500?"$":p<=1000?"$$":"$$$",avg:Math.max(100,Math.round(p/100)*100)};}
+function shrinkImg(file,dim0,limit,q0){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=rej;fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+  var dim=dim0,u;
+  for(var t=0;t<8;t++){
+    var r=Math.min(1,dim/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*r)),h=Math.max(1,Math.round(im.height*r)),cv=document.createElement("canvas");
+    cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);var q=q0;u=cv.toDataURL("image/jpeg",q);
+    while(u.length>limit&&q>.4){q-=.1;u=cv.toDataURL("image/jpeg",q);}
+    if(u.length<=limit)break;dim=Math.round(dim*.8);
+  }
+  res(u);};im.src=fr.result;};fr.readAsDataURL(file);});}
+function openPhoto(p){
+  var img=el("img",{src:p.thumb,alt:"聚餐照片"}),ov=el("div",{class:"lb"},[img,el("button",{type:"button",text:"✕"})]);
+  img.style.filter="blur(2px)";
+  getDoc(doc(db,"photoFull",p.id)).then(function(d){if(d.exists()&&ov.isConnected){img.src=d.data().data;img.style.filter="";}}).catch(function(){img.style.filter="";});
+  ov.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lbdel"))return;ov.remove();});
+  var bar=el("div",{class:"lbbar"},[el("span",{text:(p.by||"")+"　"+fmt(p.at||0)})]);
+  if(p.by===me){var dl=el("button",{type:"button",class:"lbdel",text:"刪除"});
+    dl.addEventListener("click",function(e){e.stopPropagation();
+      if(dl.dataset.arm){deleteDoc(doc(db,"photos",p.id)).catch(function(){});deleteDoc(doc(db,"photoFull",p.id)).catch(function(){});ov.remove();return;}
+      dl.dataset.arm="1";dl.textContent="確定刪除？";setTimeout(function(){if(!dl.isConnected)return;delete dl.dataset.arm;dl.textContent="刪除";},3000);});
+    bar.appendChild(dl);}
+  ov.appendChild(bar);document.body.appendChild(ov);
+}
+function revBlock(g){
+  var box=el("div",{class:"bill rev"}),ref=doc(db,"gatherings",g.id);
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"回顧"})]));
+  function row(label,kids){var r=el("div",{class:"rvr"},[el("span",{class:"rvl",text:label}),el("div",{class:"rvv"},kids)]);box.appendChild(r);return r;}
+  /* 地區 */
+  if(areaEdit===g.id){
+    var pa=parseArea(g.area),citySel=el("select",{class:"qsel acity"},CITYS.map(function(c){return el("option",{value:c,text:c});}));citySel.value=pa.city;
+    var inp=el("input",{type:"text",class:"rvin",placeholder:"搜尋",maxlength:"20",autocomplete:"off"});inp.value=pa.d;
+    var dd=el("div",{class:"acdd hidden"}),wrap=el("div",{class:"acwrap"},[inp,dd]);
+    var sv=el("button",{type:"button",class:"outl small",text:"儲存"}),cn=el("button",{type:"button",class:"ghost",text:"取消"});
+    function joined(d){d=(d||"").trim();var c=citySel.value;if(c==="國外")return d?c+d:c;if(!d)return c==="台北市"?"":c;return c==="台北市"?d:c+d;}
+    function saveA(d){updateDoc(ref,{area:joined(d==null?inp.value:d)}).catch(function(){});areaEdit=null;renderMeet();}
+    function fillDD(){
+      var q=inp.value.trim().toLowerCase(),used={},opts=[],c=citySel.value;
+      gatherings.forEach(function(x){var p=parseArea(x.area);if(x.area&&p.city===c&&p.d&&!used[p.d]){used[p.d]=1;opts.push({t:p.d,u:1});}});
+      (CITY[c]?CITY[c].split(","):[]).forEach(function(t){if(!used[t])opts.push({t:t});});
+      var hit=opts.filter(function(o){return !q||o.t.toLowerCase().indexOf(q)>=0;});
+      dd.textContent="";
+      hit.slice(0,60).forEach(function(o){var it=el("button",{type:"button",class:"acit"},[document.createTextNode(o.t),o.u?el("span",{class:"acu",text:"用過"}):null]);
+        it.addEventListener("mousedown",function(e){e.preventDefault();});
+        it.addEventListener("click",function(){saveA(o.t);});dd.appendChild(it);});
+      var raw=inp.value.trim();
+      if(raw&&!opts.some(function(o){return o.t===raw;})){var cu=el("button",{type:"button",class:"acit acnew",text:"使用「"+raw+"」"});cu.addEventListener("mousedown",function(e){e.preventDefault();});cu.addEventListener("click",function(){saveA(raw);});dd.appendChild(cu);}
+      dd.classList.toggle("hidden",!dd.children.length);
+    }
+    citySel.addEventListener("change",function(){inp.value="";fillDD();inp.focus();});
+    inp.addEventListener("focus",fillDD);inp.addEventListener("input",fillDD);
+    inp.addEventListener("blur",function(){setTimeout(function(){dd.classList.add("hidden");},150);});
+    sv.addEventListener("click",function(){saveA();});cn.addEventListener("click",function(){areaEdit=null;renderMeet();});
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveA();}});
+    var rrA=row("地區",[el("div",{class:"acform"},[el("div",{class:"acr"},[citySel,wrap,cn,sv])])]);
+    setTimeout(function(){var ar=rrA.querySelector(".acr");if(ar&&ar.offsetHeight)rrA.querySelector(".rvl").style.lineHeight=ar.offsetHeight+"px";},0);
+  }else{
+    var ab=el("button",{type:"button",class:"wadd",text:g.area?"編輯":"＋ 地區"});
+    ab.addEventListener("click",function(){areaEdit=g.id;renderMeet();var i=document.querySelector(".rvin");if(i)i.focus();});
+    row("地區",g.area?[el("span",{class:"rvarea",text:g.area}),ab]:[ab]);
+  }
+  /* 價位 */
+  var pr=priceOf(g);
+  row("價位",pr?[el("span",{class:"pchip p"+pr.sym.length,text:pr.sym}),el("span",{class:"rvprice",text:pr.avg.toLocaleString("en-US")+" /人"})]:[el("span",{class:"rvmuted",text:"用分帳後會自動算"})]);
+  /* 標籤 */
+  var tags=g.tags||[],tk=[];
+  if(tagOpen!==g.id)tags.forEach(function(t){tk.push(el("span",{class:"rvtag",text:t}));});
+  var tb=el("button",{type:"button",class:"wadd",text:tagOpen===g.id?"完成":(tags.length?"編輯":"＋ 標籤")});
+  tb.addEventListener("click",function(){tagOpen=tagOpen===g.id?null:g.id;renderMeet();});
+  tk.push(tb);row("標籤",tk);
+  if(tagOpen===g.id){
+    var pick=el("div",{class:"rvpick"});
+    var all=TAGP.concat(tags.filter(function(t){return TAGP.indexOf(t)<0;}));
+    all.forEach(function(t){var on=tags.indexOf(t)>=0,b=el("button",{type:"button",class:"chip"+(on?" on":""),text:t});
+      b.addEventListener("click",function(){updateDoc(ref,{tags:on?arrayRemove(t):arrayUnion(t)}).catch(function(){});});pick.appendChild(b);});
+    var ci=el("input",{type:"text",class:"rvin",placeholder:"自己寫一個",maxlength:"12"}),cb=el("button",{type:"button",class:"outl small",text:"加入"});
+    function addT(){var v=ci.value.trim();if(!v)return;ci.value="";updateDoc(ref,{tags:arrayUnion(v)}).catch(function(){});}
+    cb.addEventListener("click",addT);ci.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addT();}});
+    box.appendChild(pick);box.appendChild(el("div",{class:"rvedit",style:"margin:4px 0 8px"},[ci,cb]));
+  }
+  /* 酒量 */
+  var dr=g.drinks||{},dn=g.drinkNames||{},names=Object.keys(PEOPLE),sum=0,dk=[];
+  names.forEach(function(n){
+    var c=dr[n]||0,list=dn[n]||[],key=g.id+":"+n,dedit=drinkOpen===key;sum+=c;
+    var eb=el("button",{type:"button",class:"wadd dmore",text:dedit?"完成":"編輯"});
+    eb.addEventListener("click",function(){drinkOpen=dedit?null:key;renderMeet();});
+    var line=el("div",{class:"dline"},[el("span",{class:"dwho"},[dotEl(n),document.createTextNode(n)])]);
+    if(dedit){
+      var minus=el("button",{type:"button",class:"dstep",text:"－"}),plus=el("button",{type:"button",class:"dstep",text:"＋"});
+      minus.disabled=c<=0;
+      minus.addEventListener("click",function(){var o={};o["drinks."+n]=Math.max(0,((g.drinks||{})[n]||0)-1);updateDoc(ref,o).catch(function(){});});
+      plus.addEventListener("click",function(){var o={};o["drinks."+n]=((g.drinks||{})[n]||0)+1;updateDoc(ref,o).catch(function(){});});
+      line.appendChild(minus);line.appendChild(el("span",{class:"dnum",text:String(c)}));line.appendChild(plus);line.appendChild(el("span",{class:"dunit",text:"杯"}));
+      line.appendChild(eb);
+    }else{
+      var info=el("span",{class:"dinfo"},[el("span",{class:"dtxt",text:c+" 杯"})]);
+      list.forEach(function(t){info.appendChild(el("span",{class:"rvtag dtag",text:t}));});
+      line.appendChild(info);line.appendChild(eb);
+    }
+    var blk=el("div",{class:"dblk"},[line]);
+    if(dedit){
+      if(list.length){var chips=el("div",{class:"dchips"});
+        list.forEach(function(t){var x=el("button",{type:"button",class:"dx",text:"✕"}),ch=el("span",{class:"rvtag dtag"},[document.createTextNode(t),x]);
+          x.addEventListener("click",function(){var o={};o["drinkNames."+n]=arrayRemove(t);updateDoc(ref,o).catch(function(){});});chips.appendChild(ch);});
+        blk.appendChild(chips);}
+      var di=el("input",{type:"text",class:"rvin",placeholder:"喝了什麼，例如：長島冰茶",maxlength:"20"}),db=el("button",{type:"button",class:"outl small",text:"加入"});
+      function addD(){var v=di.value.trim();if(!v)return;di.value="";var o={};o["drinkNames."+n]=arrayUnion(v);updateDoc(ref,o).catch(function(){});}
+      db.addEventListener("click",addD);di.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addD();}});
+      blk.appendChild(el("div",{class:"rvedit dadd"},[di,db]));
+    }
+    dk.push(blk);
+  });
+  dk.push(el("div",{class:"dsum",text:"合計 "+sum+" 杯"}));
+  var drow=el("div",{class:"rvr"},[el("span",{class:"rvl",text:"酒量"}),el("div",{class:"rvv",style:"flex-direction:column;align-items:stretch;gap:10px"},dk)]);
+  box.appendChild(drow);
+  /* 金句 */
+  var qs=quoteByG[g.id]||[],qk=[];
+  qs.forEach(function(q){
+    var kids=[el("div",{class:"qtext"},[document.createTextNode(q.text),q.who?el("span",{class:"qby",text:"　—　"+q.who}):null])];
+    if(q.note)kids.push(el("div",{class:"qnote",text:q.note}));
+    var rb=rxBlock("q:"+q.id,doc(db,"quotes",q.id),"rx",q.rx,true,renderMeet);kids.push(rb);
+    if(q.by===me||me==="沛"){var dq=el("button",{type:"button",class:"qdel",text:"刪除"});
+      dq.addEventListener("click",function(){if(dq.dataset.arm){deleteDoc(doc(db,"quotes",q.id)).catch(function(){});return;}dq.dataset.arm="1";dq.textContent="確定刪除？";setTimeout(function(){if(!dq.isConnected)return;delete dq.dataset.arm;dq.textContent="刪除";},3000);});
+      kids[0]=el("div",{class:"qhead"},[kids[0],dq]);}
+    qk.push(el("div",{class:"qitem"},kids));
+  });
+  var qrow=el("div",{class:"rvr"},[el("span",{class:"rvl",text:"金句"}),el("div",{class:"rvv",style:"flex-direction:column;align-items:stretch;gap:8px"},qk)]);
+  box.appendChild(qrow);
+  var qv=qrow.querySelector(".rvv");
+  if(quoteOpen===g.id){
+    var qt=el("input",{type:"text",class:"rvin",placeholder:"當日金句或事件，例如：我沒醉",maxlength:"60"});
+    var qw=el("select",{class:"qsel"},[el("option",{value:"",text:"誰說的？不指定"})].concat(Object.keys(PEOPLE).map(function(n){return el("option",{value:n,text:n});})));
+    var qn=el("input",{type:"text",class:"rvin",placeholder:"補一小段事件（可不填）",maxlength:"60"});
+    var qs1=el("button",{type:"button",class:"outl small",text:"記下來"}),qc=el("button",{type:"button",class:"ghost",text:"取消"});
+    qs1.addEventListener("click",function(){var v=qt.value.trim();if(!v)return;
+      addDoc(qcol,{gid:g.id,text:v,who:qw.value,note:qn.value.trim(),by:me,at:Date.now(),rx:[]}).catch(function(){});quoteOpen=null;renderMeet();});
+    qc.addEventListener("click",function(){quoteOpen=null;renderMeet();});
+    qv.appendChild(el("div",{class:"qform"},[qt,qw,qn,el("div",{class:"rvedit",style:"justify-content:flex-end"},[qc,qs1])]));
+  }else{
+    var qa=el("button",{type:"button",class:"wadd",text:"誰又搞笑了^^"});qa.style.alignSelf="flex-start";
+    qa.addEventListener("click",function(){quoteOpen=g.id;renderMeet();var i=document.querySelector(".qform input");if(i)i.focus();});
+    qv.appendChild(qa);
+  }
+  /* 照片 */
+  var ps=photoByG[g.id]||[],grid=el("div",{class:"rvph"});
+  ps.forEach(function(p){var im=el("img",{src:p.thumb,alt:"聚餐照片",loading:"lazy"});im.addEventListener("click",function(){openPhoto(p);});grid.appendChild(im);});
+  var fi=el("input",{type:"file",accept:"image/*",multiple:"multiple",style:"display:none"}),ub=el("button",{type:"button",class:ps.length?"phadd":"wadd",text:upBusy[g.id]?(ps.length?"…":upBusy[g.id]):(ps.length?"＋":"＋ 上傳照片")});
+  if(ps.length)grid.appendChild(ub);else ub.style.alignSelf="flex-start";
+  if(ps.length>=12){ub.remove();}
+  ub.addEventListener("click",function(){if(!upBusy[g.id])fi.click();});
+  fi.addEventListener("change",function(){
+    var files=Array.prototype.slice.call(fi.files||[]).slice(0,Math.max(0,12-ps.length));fi.value="";if(!files.length)return;
+    var i=0;function next(){
+      if(i>=files.length){delete upBusy[g.id];renderMeetSafe();return;}
+      upBusy[g.id]="上傳中 "+(i+1)+" / "+files.length+" …";ub.textContent=ps.length?(i+1)+"/"+files.length:upBusy[g.id];
+      Promise.all([shrinkImg(files[i],1280,50000,.75),shrinkImg(files[i],320,16000,.7)]).then(function(r){
+        var nid=doc(pfcol).id;
+        return setDoc(doc(db,"photoFull",nid),{data:r[0],gid:g.id}).then(function(){return setDoc(doc(db,"photos",nid),{gid:g.id,by:me,at:Date.now(),thumb:r[1]});});
+      }).then(function(){i++;next();}).catch(function(){delete upBusy[g.id];renderMeetSafe();});
+    }next();});
+  var pw=el("div",{class:"rvr rvrph"},[el("span",{class:"rvl",text:"照片"}),el("div",{class:"rvv",style:"flex-direction:column;align-items:stretch"},[ps.length?grid:ub,fi])]);
+  box.appendChild(pw);
+  if(ps.length)setTimeout(function(){var im=grid.querySelector("img");if(im&&im.offsetHeight)pw.querySelector(".rvl").style.lineHeight=im.offsetHeight+"px";},0);
+  return box;
 }
 function startBill(g){
   var b=billByG[g.id];
@@ -1451,6 +1739,118 @@ function renderList(){
   items.forEach(function(t){listBox.appendChild(card(t));});
 }
 
+
+/* ===== 地圖：喝過的地方 ===== */
+var LEAF_JS="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",LEAF_CSS="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",leafP=null;
+function loadLeaflet(){
+  if(window.L&&window.L.map)return Promise.resolve();
+  if(leafP)return leafP;
+  leafP=new Promise(function(res,rej){
+    var l=document.createElement("link");l.rel="stylesheet";l.href=LEAF_CSS;document.head.appendChild(l);
+    var sc=document.createElement("script");sc.src=LEAF_JS;sc.onload=function(){res();};sc.onerror=function(){leafP=null;rej(new Error("leaflet"));};document.head.appendChild(sc);
+  });
+  return leafP;
+}
+function mapGroups(){
+  var t=todayStr(),m={},ord=[];
+  gatherings.filter(function(g){return (g.date||"")<=t&&(g.place||"").trim();}).sort(ascD).forEach(function(g){
+    var k=(g.place||"").trim().toLowerCase();
+    if(!m[k]){m[k]={key:k,name:g.place.trim(),gs:[],area:"",geo:null,failed:false};ord.push(k);}
+    var x=m[k];x.gs.push(g);if(g.area)x.area=g.area;if(g.geo&&g.geo.lat!=null&&!x.geo)x.geo=g.geo;
+  });
+  return ord.map(function(k){var x=m[k];x.failed=!x.geo&&x.gs.every(function(g){return g.geoFail;});return x;});
+}
+function coordsFromUrl(u){
+  var m=/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(u||"")||/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(u||"");
+  return m?{lat:parseFloat(m[1]),lng:parseFloat(m[2])}:null;
+}
+function nomi(q,tw){
+  var url="https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=zh-TW"+(tw?"&countrycodes=tw":"")+"&q="+encodeURIComponent(q);
+  return fetch(url).then(function(r){return r.json();}).then(function(a){return a&&a[0]?{lat:parseFloat(a[0].lat),lng:parseFloat(a[0].lon)}:null;});
+}
+function geoFind(grp){
+  for(var i=0;i<grp.gs.length;i++){var c=coordsFromUrl(grp.gs[i].mapUrl);if(c)return Promise.resolve(c);}
+  var q=grp.name+(grp.area?" "+grp.area:"");
+  return nomi(q,true).then(function(c){return c||nomi(q,false);});
+}
+function saveGeo(grp,geo){
+  grp.geo=geo;grp.failed=false;
+  grp.gs.forEach(function(g){updateDoc(doc(db,"gatherings",g.id),{geo:geo,geoFail:false}).catch(function(){});});
+}
+function openMap(){
+  var groups=mapGroups(),map=null,layer=null,fixGrp=null,closed=false,fitted=false;
+  var status=el("div",{class:"mapst"}),mbox=el("div",{class:"mapbox"}),body=el("div",{class:"mapbody"}),
+      back=el("button",{type:"button",class:"outl small",text:"← 返回"});
+  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:"喝過的地方"}),back]),mbox,status,body]);
+  back.addEventListener("click",function(){closed=true;if(map)map.remove();ov.remove();document.body.style.overflow="";});
+  document.body.appendChild(ov);document.body.style.overflow="hidden";
+  function pinIcon(n){return L.divIcon({className:"",html:'<div class="mpin"><span>'+n+'</span></div>',iconSize:[30,30],iconAnchor:[15,30]});}
+  function draw(){
+    if(!map)return;
+    if(layer)layer.clearLayers();else layer=L.layerGroup().addTo(map);
+    var pts=[];
+    groups.forEach(function(x){
+      if(!x.geo)return;
+      var p=[x.geo.lat,x.geo.lng];pts.push(p);
+      L.marker(p,{icon:pinIcon(x.gs.length)}).addTo(layer).on("click",function(){map.setView(p,Math.max(map.getZoom(),15));});
+    });
+    if(!fitted&&pts.length){fitted=true;if(pts.length===1)map.setView(pts[0],15);else map.fitBounds(pts,{padding:[30,30],maxZoom:15});}
+    list();
+  }
+  function list(){
+    body.textContent="";
+    if(!groups.length){body.appendChild(el("div",{class:"empty",text:"還沒有去過的車次。聚會日期到了之後，店家會出現在這裡。"}));return;}
+    if(fixGrp)body.appendChild(el("div",{class:"mapfix"},[el("span",{text:"在地圖上點一下，設定「"+fixGrp.name+"」的位置"}),(function(){var c=el("button",{type:"button",class:"ghost small",text:"取消"});c.addEventListener("click",function(){fixGrp=null;if(map)map.off("click",onFix);list();});return c;})()]));
+    var ar={};gatherings.filter(function(g){return (g.date||"")<=todayStr()&&g.area;}).forEach(function(g){ar[g.area]=(ar[g.area]||0)+1;});
+    var ak=Object.keys(ar).sort(function(a,b){return ar[b]-ar[a];});
+    body.appendChild(el("div",{class:"maph3",text:"最常去的地區"}));
+    if(!ak.length)body.appendChild(el("div",{class:"rvmuted",text:"在車次的「回顧」填地區，這裡就會統計。"}));
+    ak.forEach(function(a){var w=Math.max(8,Math.round(ar[a]/ar[ak[0]]*100));
+      body.appendChild(el("div",{class:"arow"},[el("span",{class:"aname",text:a}),el("div",{class:"abar"},[el("i",{style:"width:"+w+"%"})]),el("span",{class:"acnt",text:ar[a]+" 次"})]));});
+    body.appendChild(el("div",{class:"maph3",text:"去過的店（"+groups.length+"）"}));
+    groups.slice().sort(function(a,b){return b.gs.length-a.gs.length;}).forEach(function(x){
+      var last=x.gs[x.gs.length-1].date||"";
+      var row=el("div",{class:"mrow"});
+      var info=el("div",{class:"minfo"},[el("div",{class:"mname",text:x.name}),el("div",{class:"msub",text:(x.area?x.area+" · ":"")+"去過 "+x.gs.length+" 次　最近 "+last.replace(/-/g,"/")})]);
+      var act=null;
+      if(!x.geo){act=x.failed?el("button",{type:"button",class:"wadd",text:"設定位置"}):el("span",{class:"mfixb",text:"找位置中…"});}
+      else{act=el("button",{type:"button",class:"mfixb",text:"位置不對？"});}
+      if(x.geo||x.failed)act.addEventListener("click",function(e){e.stopPropagation();startFix(x);});
+      row.appendChild(info);row.appendChild(act);
+      row.addEventListener("click",function(){if(x.geo&&map)map.setView([x.geo.lat,x.geo.lng],16);});
+      body.appendChild(row);
+    });
+  }
+  function onFix(e){
+    if(!fixGrp)return;var g=fixGrp;fixGrp=null;map.off("click",onFix);mbox.classList.remove("fixing");
+    saveGeo(g,{lat:e.latlng.lat,lng:e.latlng.lng});draw();
+  }
+  function startFix(x){fixGrp=x;mbox.classList.add("fixing");map.off("click",onFix);map.on("click",onFix);list();}
+  function geocodeAll(){
+    var todo=groups.filter(function(x){return !x.geo&&!x.failed;}),i=0;
+    function next(){
+      if(closed)return;
+      if(i>=todo.length){status.textContent="";return;}
+      var x=todo[i++];status.textContent="正在找座標 "+i+" / "+todo.length+" …";
+      geoFind(x).then(function(c){
+        if(closed)return;
+        if(c)saveGeo(x,c);else{x.failed=true;x.gs.forEach(function(g){updateDoc(doc(db,"gatherings",g.id),{geoFail:true}).catch(function(){});});}
+        draw();setTimeout(next,1100);
+      }).catch(function(){x.failed=true;draw();setTimeout(next,1100);});
+    }
+    next();
+  }
+  list();
+  status.textContent="地圖載入中…";
+  loadLeaflet().then(function(){
+    if(closed)return;
+    map=L.map(mbox,{zoomControl:true,attributionControl:true}).setView([25.04,121.55],12);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+    status.textContent="";draw();geocodeAll();
+    setTimeout(function(){if(map)map.invalidateSize();},200);
+  }).catch(function(){status.textContent="地圖載入失敗（可能網路不穩），下面的統計還是可以看。";});
+}
+
 /* ===== 話題：表情 + 留言 ===== */
 var RXDEF=["👍","😂","😱","❤️","🔥","👀"];
 function rxParse(arr){var g=[],idx={};(arr||[]).forEach(function(x){var i=x.indexOf("|");if(i<1)return;var e=x.slice(0,i),n=x.slice(i+1);if(idx[e]===undefined){idx[e]=g.length;g.push({e:e,ns:[]});}g[idx[e]].ns.push(n);});return g;}
@@ -1468,7 +1868,7 @@ function showWho(anchor,txt,keep){
   if(navigator.vibrate)try{navigator.vibrate(10);}catch(e){}
 }
 document.addEventListener("pointerdown",function(e){if(whoTip&&!(e.target.closest&&e.target.closest(".rxc")))hideWho();},true);
-function rxBlock(pkey,ref,field,arr,small){
+function rxBlock(pkey,ref,field,arr,small,re){re=re||renderList;
   var box=el("div",{class:"rxrow"+(small?" rxsm":"")}),groups=rxParse(arr);
   groups.forEach(function(r){
     var mine=r.ns.indexOf(me)>=0,b=el("button",{type:"button",class:"rxc"+(mine?" mine":""),title:r.ns.join("、")},[el("span",{text:r.e}),el("span",{class:"rxn",text:String(r.ns.length)})]);
@@ -1483,7 +1883,7 @@ function rxBlock(pkey,ref,field,arr,small){
     box.appendChild(b);
   });
   var add=el("button",{type:"button",class:"rxc rxadd","aria-label":"加表情"});add.appendChild(smileSvg());
-  add.addEventListener("click",function(){rxPick=(rxPick===pkey)?null:pkey;renderList();});
+  add.addEventListener("click",function(){rxPick=(rxPick===pkey)?null:pkey;re();});
   box.appendChild(add);
   if(rxPick===pkey){
     var pk=el("div",{class:"rxpick"}),list=el("div",{class:"rxlist"}),mineSet={};
@@ -1493,7 +1893,7 @@ function rxBlock(pkey,ref,field,arr,small){
     var plus=el("input",{type:"text",class:"rxin rxplus",placeholder:"＋","aria-label":"其他表情",autocomplete:"off",autocorrect:"off",spellcheck:"false"});
     plus.addEventListener("input",function(){
       var e=firstEmoji(plus.value);
-      if(e){plus.blur();rxPick=null;rxToggle(ref,field,e,!!mineSet[e]);renderList();}else if(plus.value&&!/\u200d|\ufe0f/.test(plus.value)&&!plus.dataset.comp)plus.value="";
+      if(e){plus.blur();rxPick=null;rxToggle(ref,field,e,!!mineSet[e]);re();}else if(plus.value&&!/\u200d|\ufe0f/.test(plus.value)&&!plus.dataset.comp)plus.value="";
     });
     plus.addEventListener("compositionstart",function(){plus.dataset.comp="1";});
     plus.addEventListener("compositionend",function(){delete plus.dataset.comp;plus.dispatchEvent(new Event("input"));});
