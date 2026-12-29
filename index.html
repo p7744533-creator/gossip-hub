@@ -67,6 +67,8 @@ textarea{resize:vertical;min-height:56px}
 .fbin{transform-origin:var(--ox,100%) var(--oy,0);animation:fbIn .6s cubic-bezier(.22,.8,.24,1) both}
 @keyframes fbIn{from{opacity:0;transform:scale(.82) translateY(-14px)}50%{opacity:1}to{opacity:1;transform:none}}
 .vin{animation:fadeUp .28s ease both}
+@keyframes fbhlA{0%,65%{box-shadow:0 0 0 2px var(--accent),0 0 18px rgba(212,162,127,.45);background:rgba(212,162,127,.16)}100%{box-shadow:0 0 0 0 transparent}}
+.fbitem.fbhl{border-color:var(--accent);animation:fbhlA 3s ease-out forwards}
 @keyframes vIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #list.fade{animation:fadeUp .28s ease}
@@ -508,7 +510,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="55961382";
+const APP_VERSION="bc25135c";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -533,7 +535,7 @@ let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",whoF="",q="",ed
 let whoEl,searchRow,composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 const gcol=collection(db,"gatherings");
 var drinkOpen=null,qcol=collection(db,"quotes"),quoteByG={},quoteOpen=null,fbEditId=null,phcol=collection(db,"photos"),pfcol=collection(db,"photoFull"),photoByG={},areaEdit=null,tagOpen=null,upBusy={},bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
-var ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,nCloseComp=function(){},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
+var fbFocus=null,ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,nCloseComp=function(){},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
 let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
 
 function el(tag,props,kids){var e=document.createElement(tag);if(props)for(var k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}
@@ -1029,9 +1031,10 @@ function renderFb(){
   if(!list.length){fbListBox.appendChild(el("div",{class:"empty",text:"還沒有人許願，你來當第一個。"}));return;}
   if(todo.length){fbListBox.appendChild(el("h3",{class:"fbh",text:"待處理（"+todo.length+"）"}));todo.forEach(function(f){fbListBox.appendChild(fbCard(f));});}
   if(done.length){fbListBox.appendChild(el("h3",{class:"fbh",text:"已處理（"+done.length+"）"}));done.forEach(function(f){fbListBox.appendChild(fbCard(f));});}
+  if(fbFocus){var fid=fbFocus;fbFocus=null;setTimeout(function(){var t=fbListBox.querySelector('[data-fid="'+fid+'"]');if(!t)return;t.scrollIntoView({block:"center",behavior:"smooth"});t.classList.add("fbhl");setTimeout(function(){t.classList.remove("fbhl");},3200);},350);}
 }
 function fbCard(f){
-  var c=el("div",{class:"item fbitem"+(f.done?" fbdone":"")}),ref=doc(db,"feedback",f.id);
+  var c=el("div",{class:"item fbitem"+(f.done?" fbdone":"")}),ref=doc(db,"feedback",f.id);c.dataset.fid=f.id;
   c.appendChild(el("div",{class:"fbtop"},[dotEl(f.who),el("b",{text:f.who||"?"}),el("span",{class:"tag",text:FBT[f.type]||FBT.wish}),el("span",{class:"fbdate",text:fmt(f.createdAt)})]));
   c.appendChild(el("div",{class:"fbtext",text:f.text||""}));
   var acts=el("div",{class:"acts"});
@@ -1480,6 +1483,8 @@ function noticeCard(n){
   c.appendChild(el("div",{class:"nhd"},[el("span",{class:"tag",text:NK[n.kind]||NK.other}),el("span",{class:"date",text:fmt(n.at)}),n.from?el("span",{class:"date",text:n.from+" 許的願"}):null]));
   c.appendChild(el("div",{class:"ntt",text:nTitle(n)}));
   var bd=n.html?richPlain(n.html):nBody(n);
+  var wf=n.fid?fbs.filter(function(x){return x.id===n.fid;})[0]:null;
+  if(!bd&&wf&&wf.text)bd=wf.text;
   if(bd){
     var lines=bd.split("\n"),multi=lines.length>1,row=el("div",{class:"nbr"+(nOpen[n.id]?" open":"")}),tb=el("div",{class:"ntb"+(nOpen[n.id]?" open":"")+(n.html?" rich":"")});
     function fillB(o){if(!o)tb.textContent=lines[0]+(multi?"…":"");else if(n.html)tb.replaceChildren(richNode(n.html));else tb.textContent=bd;}
@@ -1491,6 +1496,9 @@ function noticeCard(n){
     if(!multi)requestAnimationFrame(function(){if(!nOpen[n.id]&&tb.scrollWidth<=tb.clientWidth+1)xb.style.display="none";});
   }
   if(n.url)c.appendChild(el("div",{class:"nlk"},[linkBtn(n.url)]));
+  if(wf){var gb=el("button",{type:"button",class:"nlink",text:"到許願池看這則 ›"});
+    gb.addEventListener("click",function(e){e.stopPropagation();fbFocus=wf.id;setView("feedback");renderFb();});
+    c.appendChild(el("div",{class:"nlk"},[gb]));}
   if(me==="沛"){var del=el("button",{type:"button",class:"cmdel",text:"刪除"});
     del.addEventListener("click",function(e){e.stopPropagation();if(!del.dataset.arm){del.dataset.arm="1";del.textContent="確定刪除？";setTimeout(function(){if(del.isConnected){delete del.dataset.arm;del.textContent="刪除";}},3000);return;}deleteDoc(ref).catch(function(){});});
     var edb=el("button",{type:"button",class:"cmdel",text:"編輯"});
