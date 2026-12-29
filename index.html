@@ -183,12 +183,12 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .mapst{font-size:12px;color:var(--muted);padding:4px 16px;min-height:6px}
 .mapbody{flex:1;overflow:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
 .maph3{font-size:13px;color:var(--muted);margin:14px 0 6px}
-.mpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
-.mpin span{transform:rotate(45deg);font-size:13px;font-weight:700;color:var(--accent-t)}
+.mpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e5484d;border:2.5px solid #fff;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.mpin span{transform:rotate(45deg);font-size:13px;font-weight:800;color:#fff}
 .mrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .minfo{flex:1;min-width:0}.mname{font-size:15px;word-break:break-word}.msub{font-size:12px;color:var(--muted)}
 .mrow .wadd,.mrow .mfixb{flex:none;white-space:nowrap}
-.mapfix.mapfixbox{display:block}.mfrow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}.addrin{flex:1;min-width:0;height:40px;box-sizing:border-box;padding:0 12px;font-size:16px;margin:0}.addrmsg{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}.mact{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}.mfixb{background:none!important;border:0!important;color:var(--muted);font-size:12px;padding:2px 0;width:auto;height:auto}
+.mapfix.mapfixbox{display:block}.mapfix.fixok{border-color:#4f9a73;background:rgba(79,154,115,.14)}.fixoktx{font-weight:700;color:#8fd0b0}.mfrow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}.addrin{flex:1;min-width:0;height:40px;box-sizing:border-box;padding:0 12px;font-size:16px;margin:0}.addrmsg{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}.mact{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:none}.mact .mfixb{text-align:left}.mfixb{background:none!important;border:0!important;color:var(--muted);font-size:12px;padding:2px 0;width:auto;height:auto}
 .mapfix{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--tint-line);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:6px}
 .arow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
 .aname{width:56px;flex:none}.abar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.06)}
@@ -532,7 +532,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="21072d94";
+const APP_VERSION="ea702c1e";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -748,7 +748,7 @@ function renderNext(){
 }
 
 var BKICO="data:image/png;base64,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";
-var meetTab="all",paneHost=null,paneCleanup=null,yrSel="";
+var meetTab="all",mapDone=null,paneHost=null,paneCleanup=null,yrSel="";
 function renderMeet(){
   if(paneCleanup){try{paneCleanup();}catch(e){}paneCleanup=null;}
   if(!meetBox)return;meetBox.replaceChildren();pendingMeet=false;
@@ -775,7 +775,7 @@ function renderMeet(){
     if(!past.length)paneBox.appendChild(el("div",{class:"empty",text:"還沒有紀錄。聚會日期過了之後，會自動移到這裡。"}));
     past.forEach(function(g){paneBox.appendChild(gEditing===g.id?gForm(g):gCard(g,"past"));});
   }
-  SEGS.forEach(function(a){var b=el("button",{type:"button",class:"sectab",text:a[1]});b.addEventListener("click",function(){if(meetTab===a[0])return;meetTab=a[0];paintSeg();renderPane();});segBtns.push(b);seg.appendChild(b);});
+  SEGS.forEach(function(a){var b=el("button",{type:"button",class:"sectab",text:a[1]});b.addEventListener("click",function(){if(meetTab===a[0])return;meetTab=a[0];mapDone=null;paintSeg();renderPane();});segBtns.push(b);seg.appendChild(b);});
   meetBox.appendChild(seg);meetBox.appendChild(paneBox);paintSeg();renderPane();
 }
 
@@ -2202,6 +2202,8 @@ function openMap(){
   function list(){
     body.textContent="";
     if(!groups.length){body.appendChild(el("div",{class:"empty",text:"還沒有去過的車次。聚會日期到了之後，店家會出現在這裡。"}));return;}
+    var gd=null;if(mapDone){gd=groups.filter(function(q){return q.name===mapDone;})[0]||null;if(!gd)mapDone=null;}
+    if(gd)body.appendChild((function(){var g1=gd,ok=el("button",{type:"button",class:"outl small",text:"確認"}),re=el("button",{type:"button",class:"ghost small",text:"重新搜尋"});ok.addEventListener("click",function(){mapDone=null;list();});re.addEventListener("click",function(){mapDone=null;startFix(g1);});return el("div",{class:"mapfix mapfixbox fixok"},[el("div",{class:"mfrow"},[el("span",{class:"fixoktx",text:"✓ 已找到「"+g1.name+"」的位置，針已插在地圖上"})]),el("div",{class:"addrmsg",text:"看一下地圖上的紅色大頭針對不對。對的話按「確認」，不對可以重新搜尋。"}),el("div",{class:"mfrow",style:"justify-content:flex-end;margin:8px 0 0"},[re,ok])]);})());
     if(fixGrp)body.appendChild(el("div",{class:"mapfix mapfixbox"},[
       el("div",{class:"mfrow"},[el("span",{text:"設定「"+fixGrp.name+"」的位置"}),(function(){var c=el("button",{type:"button",class:"ghost small",text:"取消"});c.addEventListener("click",function(){fixGrp=null;if(map)map.off("click",onFix);mbox.classList.remove("fixing");list();});return c;})()]),
       (function(){
@@ -2210,7 +2212,7 @@ function openMap(){
         function go(){var v=ai.value.trim();if(!v)return;ab.disabled=true;ab.textContent="搜尋中…";am.textContent="";
           addrFind(v).then(function(c){
             if(fixGrp!==g0)return;
-            if(c){fixGrp=null;if(map){map.off("click",onFix);}mbox.classList.remove("fixing");saveGeo(g0,c);draw();list();if(map)map.setView([c.lat,c.lng],16);}
+            if(c){fixGrp=null;if(map){map.off("click",onFix);}mbox.classList.remove("fixing");saveGeo(g0,c);mapDone=g0.name;draw();list();if(map){map.setView([c.lat,c.lng],16);try{mbox.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}}}
             else{ab.disabled=false;ab.textContent="搜尋";am.textContent="找不到這個地址，少打一點（例如只留到路名和門牌）再試一次。";}
           }).catch(function(){ab.disabled=false;ab.textContent="搜尋";am.textContent="現在搜尋不到，晚點再試。";});}
         ab.addEventListener("click",go);ai.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});
@@ -2230,7 +2232,7 @@ function openMap(){
       var info=el("div",{class:"minfo"},[el("div",{class:"mname",text:x.name}),el("div",{class:"msub",text:(x.area?x.area+" · ":"")+"去過 "+x.gs.length+" 次　最近 "+last.replace(/-/g,"/")+(function(){var a=x.gs.map(ratingAvg).filter(Boolean);return a.length?"　★"+(a.reduce(function(p,q){return p+q;},0)/a.length).toFixed(1):"";})()})]);
       var act=null;
       if(!x.geo){act=x.failed?el("button",{type:"button",class:"wadd",text:"設定位置"}):el("span",{class:"mfixb",text:"找位置中…"});}
-      else{act=el("div",{class:"mact"},[el("button",{type:"button",class:"mfixb",text:"位置不對？"}),(function(){var cb=el("button",{type:"button",class:"mfixb",text:"清除位置"});cb.addEventListener("click",function(e){e.stopPropagation();x.geo=null;x.failed=true;x.gs.forEach(function(g){g.geo=null;g.geoFail=true;updateDoc(doc(db,"gatherings",g.id),{geo:null,geoFail:true}).catch(function(){});});draw();list();});return cb;})()]);}
+      else{act=el("div",{class:"mact"},[el("button",{type:"button",class:"mfixb",text:"重新定位"}),(function(){var cb=el("button",{type:"button",class:"mfixb",text:"重置地點"});cb.addEventListener("click",function(e){e.stopPropagation();x.geo=null;x.failed=true;x.gs.forEach(function(g){g.geo=null;g.geoFail=true;updateDoc(doc(db,"gatherings",g.id),{geo:null,geoFail:true}).catch(function(){});});draw();list();});return cb;})()]);}
       if(x.geo||x.failed)act.addEventListener("click",function(e){e.stopPropagation();startFix(x);});
       row.appendChild(info);row.appendChild(act);
       row.addEventListener("click",function(){if(x.geo&&map)map.setView([x.geo.lat,x.geo.lng],16);});
@@ -2239,9 +2241,9 @@ function openMap(){
   }
   function onFix(e){
     if(!fixGrp)return;var g=fixGrp;fixGrp=null;map.off("click",onFix);mbox.classList.remove("fixing");
-    saveGeo(g,{lat:e.latlng.lat,lng:e.latlng.lng});draw();
+    saveGeo(g,{lat:e.latlng.lat,lng:e.latlng.lng});mapDone=g.name;draw();list();
   }
-  function startFix(x){fixGrp=x;mbox.classList.add("fixing");map.off("click",onFix);map.on("click",onFix);list();}
+  function startFix(x){mapDone=null;fixGrp=x;mbox.classList.add("fixing");map.off("click",onFix);map.on("click",onFix);list();}
   function geocodeAll(){
     var todo=groups.filter(function(x){return !x.geo&&!x.failed;}),i=0;
     function next(){
