@@ -510,7 +510,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="bc25135c";
+const APP_VERSION="51f6d540";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1021,7 +1021,7 @@ function gCard(g,mode){
 }
 
 /* ===== 許願池（App 意見回饋） ===== */
-var FBT={bug:"🐞 遇到問題",wish:"✨ 想要的功能"};
+var FBT={wish:"✨ 想要的功能",bug:"🐞 遇到問題"};
 function renderFb(){
   if(fbBadge){var n=me==="沛"?fbs.filter(function(f){return !f.done;}).length:0;fbBadge.textContent=n;fbBadge.classList.toggle("hidden",!n);}
   if(!fbListBox)return;fbListBox.replaceChildren();
@@ -1652,7 +1652,7 @@ function buildFb(){
   fbListBox=el("div");
   return el("div",{class:"hidden"},[
     el("div",{class:"fbhead"},[el("h2",{text:"🪄 許願池"}),el("button",{class:"link",text:"← 返回",onclick:function(){setView(lastView);}})]),
-    el("div",{class:"fbhint",text:"遇到問題、想要新功能，寫在這裡送出，沛會看到。"}),
+    el("div",{class:"fbhint",text:"想要新功能、遇到問題，寫在這裡送出，沛會看到。"}),
     el("div",{class:"box"},[chips,txt,el("div",{class:"cfoot"},[fbMsg,go])]),
     fbListBox]);
 }
