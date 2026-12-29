@@ -403,6 +403,11 @@ input.bp.wide{width:100%;margin-bottom:8px}
 .bkbox{margin:0 0 4px}
 .sel{width:100%;box-sizing:border-box;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;min-height:42px;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}
 .bkwho{font-weight:700}
+.phbtn{padding:2px 10px;font-size:13px}
+.phform{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:8px}
+.phl{display:flex;align-items:center;gap:8px;font-size:15px}.phl .phnm{width:48px}
+.phin{width:80px;padding:7px 10px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text)}
+.phn{font-size:13px;color:var(--muted)}
 #pin{position:sticky;top:0;z-index:50;background:var(--bg);margin:-20px -16px 0;padding:20px 16px 4px}
 .wrap.center #pin{position:static;margin:0;padding:0;background:none}
 .wrap:not(.center) #pin{padding-top:16px;padding-bottom:6px;margin-bottom:6px}
@@ -454,7 +459,7 @@ input.bp.wide{width:100%;margin-bottom:8px}
 .wish{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .wish h4{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600}
 .wrow{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
-.wrow .nm{flex:none;width:50px;font-weight:600}
+.wrow .nm{flex:none;width:38px;font-weight:600;white-space:nowrap}
 .wrow{align-items:flex-start}
 .wrow .nm{padding-top:3px}
 .wrow>.dot,.wrow>span:first-child{margin-top:8px}
@@ -513,7 +518,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="b60a876f";
+const APP_VERSION="c82e3217";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -538,7 +543,7 @@ let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",whoF="",q="",ed
 let whoEl,searchRow,composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 const gcol=collection(db,"gatherings");
 var drinkOpen=null,qcol=collection(db,"quotes"),quoteByG={},quoteOpen=null,fbEditId=null,phcol=collection(db,"photos"),pfcol=collection(db,"photoFull"),photoByG={},areaEdit=null,tagOpen=null,upBusy={},bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
-var fbFocus=null,ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,nCloseComp=function(){},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
+var phones={},phoneEdit=false,BKMAP={"陳小姐":"Liz","董小姐":"Kagi","楊小姐":"沛"},fbFocus=null,ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,nCloseComp=function(){},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
 let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
 
 function el(tag,props,kids){var e=document.createElement(tag);if(props)for(var k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}
@@ -563,7 +568,7 @@ getRedirectResult(auth).catch(function(e){if(e&&e.code&&IGNORE.indexOf(e.code)<0
 
 onAuthStateChanged(auth,function(user){
   if(unsub){unsub();unsub=null;}
-  me=null;loaded=false;topics=[];editing=null;gatherings=[];gLoaded=false;gErr=false;gEditing=null;view="topics";pendingMeet=false;fbs=[];fbErr=false;lastView="topics";notices=[];nErr=false;places=[];pLoaded=false;pErr=false;pEdit=null;fbAnnId=null;annShown=[];billByG={};billEdit=null;billDraft=null;
+  phones={};phoneEdit=false;me=null;loaded=false;topics=[];editing=null;gatherings=[];gLoaded=false;gErr=false;gEditing=null;view="topics";pendingMeet=false;fbs=[];fbErr=false;lastView="topics";notices=[];nErr=false;places=[];pLoaded=false;pErr=false;pEdit=null;fbAnnId=null;annShown=[];billByG={};billEdit=null;billDraft=null;
   ttl.textContent=LOGIN_TITLE;sub.hidden=true;wrap.classList.add("center");
   if(!user){
     var b=el("button",{class:"pri",text:"Google 登入",onclick:function(){doLogin(b);}});
@@ -604,7 +609,11 @@ onAuthStateChanged(auth,function(user){
     Object.keys(quoteByG).forEach(function(k){quoteByG[k].sort(function(a,b){return (a.at||0)-(b.at||0);});});
     renderMeetSafe();
   },function(){});
-  unsub=function(){u1();u2();u3();u4();u5();u6();u7();u8();};
+  var u9=onSnapshot(collection(db,"settings"),function(snap){
+    phones={};snap.docs.forEach(function(d){if(d.id==="phones")phones=d.data()||{};});
+    if(!gEditing&&billEdit===null)renderMeetSafe();
+  },function(){});
+  unsub=function(){u1();u2();u3();u4();u5();u6();u7();u8();u9();};
 });
 
 /* ===== 聚會功能 ===== */
@@ -899,7 +908,7 @@ function infoText(g){
   if(g.mapUrl)L.push("🗺 "+g.mapUrl);
   if(g.menuUrl)L.push("📖 菜單："+g.menuUrl);
   if(g.menuImgs&&g.menuImgs.length)L.push("🖼 菜單圖片 "+g.menuImgs.length+" 張（到 App 的聚會頁看）");
-  var bi=[g.booker,g.partySize?g.partySize+" 位":"",g.bookNote].filter(Boolean).join("，");L.push(g.booked?"✅ 已訂位"+(bi?"（"+bi+"）":""):"⚠️ 還沒訂位");
+  var bi=[g.booker,(g.booker&&phones[BKMAP[g.booker]])?"末三碼 "+phones[BKMAP[g.booker]]:"",g.partySize?g.partySize+" 位":"",g.bookNote].filter(Boolean).join("，");L.push(g.booked?"✅ 已訂位"+(bi?"（"+bi+"）":""):"⚠️ 還沒訂位");
   var w=[];Object.keys(PEOPLE).forEach(function(n){var its=wishItems(g.wishes&&g.wishes[n]);if(its.length)w.push(n+" "+its.join("、"));});
   if(w.length)L.push("🍽 最後的晚餐："+w.join("；"));
   if(g.note)L.push("📝 "+g.note);
@@ -938,8 +947,25 @@ function gCard(g,mode){
   if(mu2)ml.appendChild(el("a",{class:"menulink",href:mu2,target:"_blank",rel:"noopener noreferrer",text:"📖 看菜單"}));
   mi.forEach(function(u){var im=el("img",{src:u,alt:"菜單圖片",class:"mimg"});im.addEventListener("click",function(){lightbox(u);});ml.appendChild(im);});
   if(mu2||mi.length){mr.appendChild(ml);info.appendChild(mr);}
-  if(mode!=="past")info.appendChild(el("div",{class:"g-book"},[el("span",{class:"tag "+(g.booked?"ok":"warn"),text:g.booked?"✓ 已訂位":"還沒訂位"}),(g.booker||g.partySize)?el("span",{class:"bkwho",text:[g.booker,g.partySize?g.partySize+" 位":""].filter(Boolean).join(" ")}):null,g.bookNote?el("span",{text:g.bookNote}):null]));
+  var phForm=null;
+  if(mode!=="past"){
+    var ph3=g.booker&&phones[BKMAP[g.booker]]?phones[BKMAP[g.booker]]:"";
+    var phBtn=null;
+    if(me==="沛"&&g.booked){phBtn=el("button",{type:"button",class:"ghost small phbtn",text:ph3?"改":"設定末三碼"});phBtn.addEventListener("click",function(){phoneEdit=!phoneEdit;renderMeet();});}
+    info.appendChild(el("div",{class:"g-book"},[el("span",{class:"tag "+(g.booked?"ok":"warn"),text:g.booked?"✓ 已訂位":"還沒訂位"}),(g.booker||g.partySize)?el("span",{class:"bkwho",text:[g.booker,g.partySize?g.partySize+" 位":""].filter(Boolean).join(" ")}):null,ph3?el("span",{class:"bkwho",text:"末三碼 "+ph3}):null,g.bookNote?el("span",{text:g.bookNote}):null,phBtn]));
+    if(phoneEdit&&me==="沛"&&g.booked){
+      var pin={},pf=el("div",{class:"phform"});
+      ["Liz","Kagi","沛"].forEach(function(n){var i=el("input",{type:"text",inputmode:"numeric",maxlength:"3",placeholder:"3 碼",class:"phin"});i.value=phones[n]||"";pin[n]=i;pf.appendChild(el("label",{class:"phl"},[dotEl(n),el("span",{class:"phnm",text:n}),i]));});
+      var pmsg=el("div",{class:"flab"}),psv=el("button",{type:"button",class:"outl small",text:"儲存"}),pcn=el("button",{type:"button",class:"ghost small",text:"取消"});
+      psv.addEventListener("click",function(){var o={};var bad=false;Object.keys(pin).forEach(function(n){var v=pin[n].value.trim();if(v&&!/^\d{3}$/.test(v))bad=true;o[n]=v;});if(bad){pmsg.textContent="要填 3 位數字";return;}
+        setDoc(doc(db,"settings","phones"),o).catch(function(){});phoneEdit=false;renderMeet();});
+      pcn.addEventListener("click",function(){phoneEdit=false;renderMeet();});
+      pf.appendChild(el("div",{class:"phn",text:"訂位人手機末三碼，只有三個人登入後看得到"}));pf.appendChild(pmsg);pf.appendChild(el("div",{class:"annbtns"},[psv,pcn]));
+      phForm=pf;
+    }
+  }
   info.appendChild(edit);c.appendChild(info);
+  if(phForm)c.appendChild(phForm);
   if(mode!=="past"){
     var wish=el("div",{class:"wish"},[el("h4",{},[el("span",{text:"🍽 最後的晚餐"}),el("span",{class:"whint",text:"　點品項可修改，按 ✕ 可刪除"})])]);
     Object.keys(PEOPLE).forEach(function(n){
@@ -1012,7 +1038,7 @@ function gCard(g,mode){
   if((g.date||"")<=todayStr())c.appendChild(revBlock(g));
   var acts=el("div",{class:"acts"});
   if(mode!=="past"){var cp=el("button",{class:"ghost",text:"複製資訊"});cp.addEventListener("click",function(){copyText(infoText(g),cp);});acts.appendChild(cp);}
-  if(!billByG[g.id]&&billEdit!==g.id){var bt=el("button",{class:"ghost",text:"車資"});bt.addEventListener("click",function(){startBill(g);});acts.appendChild(bt);}
+  if(!billByG[g.id]&&billEdit!==g.id){var bt=el("button",{class:"ghost",text:"繳費月台"});bt.addEventListener("click",function(){startBill(g);});acts.appendChild(bt);}
   var del=el("button",{class:"ghost",text:"刪除"});
   del.addEventListener("click",function(){
     if(del.dataset.arm){var bd=billByG[g.id];if(bd)deleteDoc(doc(db,"bills",bd.id)).catch(function(){});(quoteByG[g.id]||[]).forEach(function(q){deleteDoc(doc(db,"quotes",q.id)).catch(function(){});});(photoByG[g.id]||[]).forEach(function(p){deleteDoc(doc(db,"photos",p.id)).catch(function(){});deleteDoc(doc(db,"photoFull",p.id)).catch(function(){});});deleteDoc(ref).catch(function(){});return;}
@@ -1302,7 +1328,7 @@ function billBlock(g){
 function billSummary(g,b){return foldIt(billSummary0(g,b),"b:"+g.id);}
 function billSummary0(g,b){
   var r=calcBill(b),box=el("div",{class:"bill"}),names=Object.keys(r.owe),allDone=names.length>0&&names.every(function(n){return b.settled&&b.settled[n];});
-  box.appendChild(el("div",{class:"bh"},[el("b",{text:"車資"}),el("span",{class:"bm",text:b.payer+" 先付　結帳 "+money(r.total)+((b.svc>0)?"（含服務費 "+b.svc+"%）":"")}),allDone?el("span",{class:"tag ok",text:"已結清"}):null]));
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"繳費月台"}),el("span",{class:"bm",text:b.payer+" 先付　結帳 "+money(r.total)+((b.svc>0)?"（含服務費 "+b.svc+"%）":"")}),allDone?el("span",{class:"tag ok",text:"已結清"}):null]));
   if(!names.length)box.appendChild(el("div",{class:"bd",text:"沒有需要還的款項"}));
   names.forEach(function(n){
     var done=!!(b.settled&&b.settled[n]);
@@ -1314,7 +1340,7 @@ function billSummary0(g,b){
     box.appendChild(el("div",{class:"bd",text:det.join(" + ")}));
   });
   if(b.imgs&&b.imgs.length){var th=el("div",{class:"thumbs"});b.imgs.forEach(function(u){var im=el("img",{src:u,alt:"明細",class:"mimg"});im.addEventListener("click",function(){lightbox(u);});th.appendChild(im);});box.appendChild(th);}
-  var ed=el("button",{type:"button",class:"ghost",text:"編輯車資"});ed.addEventListener("click",function(){startBill(g);});
+  var ed=el("button",{type:"button",class:"ghost",text:"編輯"});ed.addEventListener("click",function(){startBill(g);});
   var lines=["【"+(g.place||"聚餐")+" 分帳】"+b.payer+" 先付 "+money(r.total)];
   names.forEach(function(n){lines.push(n+" 請給 "+b.payer+" "+money(r.owe[n]));});
   var cp=el("button",{type:"button",class:"ghost",text:"複製請款文字"});cp.addEventListener("click",function(){copyBillText(lines.join("\n"),cp,"複製請款文字");});
@@ -1329,7 +1355,7 @@ function billForm(g){
     el("div",{text:"先付的人收款，轉帳後按「已轉」"})]);
   var hb=el("button",{type:"button",class:"bhbtn",text:"說明"});
   hb.addEventListener("click",function(){var h=help.classList.toggle("hidden");hb.textContent=h?"說明":"收起說明";});
-  box.appendChild(el("div",{class:"bh"},[el("b",{text:"車資"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"}),el("span",{class:"sp"},[hb])]));
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"繳費月台"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"}),el("span",{class:"sp"},[hb])]));
   box.appendChild(help);
   var all=Object.keys(PEOPLE).concat(d.parts.filter(function(n){return !PEOPLE[n];})),payRow=el("div",{class:"bchips"}),partRow=el("div",{class:"bchips"}),ownBox=el("div",{});
   function rp(){payRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.payer===n?" on":""),text:n});c.addEventListener("click",function(){d.payer=n;rp();upd();});payRow.appendChild(c);});}
@@ -1385,7 +1411,7 @@ function billForm(g){
     sum.replaceChildren.apply(sum,lines);
   }
   rp();rq();ro();rs();rt();upd();
-  var save=el("button",{type:"button",class:"pri",text:"儲存車資"}),cancel=el("button",{type:"button",class:"ghost",text:"取消"});
+  var save=el("button",{type:"button",class:"pri",text:"儲存"}),cancel=el("button",{type:"button",class:"ghost",text:"取消"});
   cancel.addEventListener("click",function(){billEdit=null;billDraft=null;renderMeet();});
   save.addEventListener("click",function(){
     var r=calcBill(d);
@@ -1400,7 +1426,7 @@ function billForm(g){
     renderMeet();
   });
   var foot=[save,cancel];
-  if(exist){var del=el("button",{type:"button",class:"ghost",text:"刪除車資"});del.addEventListener("click",function(){
+  if(exist){var del=el("button",{type:"button",class:"ghost",text:"刪除"});del.addEventListener("click",function(){
     if(!del.dataset.arm){del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");setTimeout(function(){if(del.isConnected){delete del.dataset.arm;del.textContent="刪除分帳";del.classList.remove("danger");}},3000);return;}
     billEdit=null;billDraft=null;deleteDoc(doc(db,"bills",exist.id)).catch(function(){});renderMeet();});foot.push(el("span",{class:"sp"},[del]));}
   box.appendChild(el("div",{class:"cfoot"},foot));
