@@ -85,7 +85,7 @@ input[type=search]{-webkit-appearance:none;appearance:none;border-radius:12px;pa
 .meta b{color:var(--text);font-weight:600}
 .meta .date{margin-left:auto}
 .tag{background:var(--tint);color:var(--accent-d);border-radius:6px;padding:0 8px;font-size:12px;font-weight:600}
-.tag.ok{background:#2f4a42;color:#8fd0b0}
+.tag.ok{background:#2f4a42;color:#8fd0b0}.tag.bkpill{display:inline-flex;align-items:center;gap:5px;padding-left:6px}.tag.bkpill .bkico{margin:0;vertical-align:0}
 .txt{white-space:pre-wrap;word-break:break-word}
 .note{white-space:pre-wrap;word-break:break-word;color:var(--muted);font-size:14px;margin-top:6px}
 .rxrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
@@ -531,7 +531,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="35981fec";
+const APP_VERSION="3467f29a";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -991,7 +991,7 @@ function gCard(g,mode){
     var phBtn=null;
     var phTog=function(){phoneEdit=!phoneEdit;renderMeet();};
     if(me==="沛"&&g.booked&&!ph3){phBtn=el("button",{type:"button",class:"ghost small phbtn",text:"設定末三碼"});phBtn.addEventListener("click",phTog);}
-    info.appendChild(el("div",{class:"g-book"},[el("span",{class:"tag "+(g.booked?"ok":"warn"),text:g.booked?"✓ 已訂位":"還沒訂位"}),(g.booker||g.partySize)?el("span",{class:"bkwho",text:[g.booker,g.partySize?g.partySize+" 位":""].filter(Boolean).join(" ")}):null,ph3?(function(){var sp=el("span",{class:"bkwho"+(me==="沛"?" phtap":""),text:"末三碼 "+ph3});if(me==="沛")sp.addEventListener("click",phTog);return sp;})():null,g.bookNote?el("span",{text:g.bookNote}):null,phBtn]));
+    info.appendChild(el("div",{class:"g-book"},[(g.booked?el("span",{class:"tag ok bkpill"},[el("img",{class:"bkico",src:BKICO,alt:"",width:18,height:18}),document.createTextNode("已訂位")]):el("span",{class:"tag warn",text:"還沒訂位"})),(g.booker||g.partySize)?el("span",{class:"bkwho",text:[g.booker,g.partySize?g.partySize+" 位":""].filter(Boolean).join(" ")}):null,ph3?(function(){var sp=el("span",{class:"bkwho"+(me==="沛"?" phtap":""),text:"末三碼 "+ph3});if(me==="沛")sp.addEventListener("click",phTog);return sp;})():null,g.bookNote?el("span",{text:g.bookNote}):null,phBtn]));
     if(phoneEdit&&me==="沛"&&g.booked){
       var pin={},pf=el("div",{class:"phform"});
       ["Liz","Kagi","沛"].forEach(function(n){var i=el("input",{type:"text",inputmode:"numeric",maxlength:"3",placeholder:"3 碼",class:"phin"});i.value=phones[n]||"";pin[n]=i;pf.appendChild(el("label",{class:"phl"},[dotEl(n),el("span",{class:"phnm",text:n}),i]));});
