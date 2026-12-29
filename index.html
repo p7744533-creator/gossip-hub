@@ -226,11 +226,11 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .dline>*{min-height:28px}
 .dinfo{align-content:center}
 .dline .dmore{align-self:flex-start}
-.dwho{display:inline-flex;align-items:center;gap:6px;width:62px;font-size:15px}
+.dwho{display:inline-flex;align-items:center;gap:6px;width:47px;font-size:15px}
 .dstep,.dstep:hover{width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .dstep:disabled{opacity:.3}
-.dtxt{font-size:15px}
-.dinfo{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dtxt{font-size:15px;flex:none;min-width:34px;min-height:28px;display:flex;align-items:center}
+.dinfo{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:flex-start;gap:6px}.dtags{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:2px}
 .dmore{margin-left:auto;flex:none}
 .dtag{font-size:13px;padding:1px 9px}
 .dadd{margin:6px 0 2px 70px;width:auto}
@@ -531,7 +531,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="3467f29a";
+const APP_VERSION="49161e54";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -555,7 +555,7 @@ const fapp=initializeApp(firebaseConfig),auth=getAuth(fapp),db=getFirestore(fapp
 let me=null,topics=[],loaded=false,unsub=null,tab="todo",catF="",whoF="",q="",editing=null,openTh={},rxPick=null,cmEdit=null,sel={cat:"生活近況",custom:false};
 let whoEl,searchRow,composer,catBox,ccEl,tabsBox,searchEl,filtBox,listBox;
 const gcol=collection(db,"gatherings");
-var drinkOpen=null,qcol=collection(db,"quotes"),quoteByG={},quoteOpen=null,fbEditId=null,phcol=collection(db,"photos"),pfcol=collection(db,"photoFull"),photoByG={},areaEdit=null,tagOpen=null,upBusy={},bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
+var drinkOpen=null,qcol=collection(db,"quotes"),quoteByG={},quoteOpen=null,quoteEdit=null,fbEditId=null,phcol=collection(db,"photos"),pfcol=collection(db,"photoFull"),photoByG={},areaEdit=null,tagOpen=null,upBusy={},bcol=collection(db,"bills"),billByG={},billEdit=null,billDraft=null,fbAnnId=null,annShown=[],annBox,gPrefill=null,pcol=collection(db,"places"),places=[],pLoaded=false,pErr=false,viewP,pListBox,pCount,pEdit=null,pMsg;
 var phones={},phoneEdit=false,BKMAP={"陳小姐":"Liz","董小姐":"Kagi","楊小姐":"沛"},fbFocus=null,ncol=collection(db,"notices"),notices=[],nErr=false,viewN,nListBox,nCompBox,bellBtn,nKind="feature",nLit={},nEditId=null,nCloseComp=function(){},fbcol=collection(db,"feedback"),fbs=[],fbErr=false,fbType="wish",fbListBox,fbBadge,viewF,fbMsg,lastView="topics";
 let gatherings=[],gLoaded=false,gErr=false,view="topics",gEditing=null,pendingMeet=false,mainInd,mainBtns=[],viewT,viewM,nextBox,meetBox;
 
@@ -1302,7 +1302,7 @@ function revBlock0(g){
       line.appendChild(eb);
     }else{
       var info=el("span",{class:"dinfo"},[el("span",{class:"dtxt",text:c+" 杯"})]);
-      list.forEach(function(t){info.appendChild(el("span",{class:"rvtag dtag",text:t}));});
+      if(list.length){var tg=el("span",{class:"dtags"});list.forEach(function(t){tg.appendChild(el("span",{class:"rvtag dtag",text:t}));});info.appendChild(tg);}
       line.appendChild(info);line.appendChild(eb);
     }
     var blk=el("div",{class:"dblk"},[line]);
@@ -1324,12 +1324,24 @@ function revBlock0(g){
   /* 金句 */
   var qs=quoteByG[g.id]||[],qk=[];
   qs.forEach(function(q){
+    if(quoteEdit===q.id){
+      var et=el("input",{type:"text",class:"rvin",maxlength:"60",value:q.text||""});
+      var ew=el("select",{class:"qsel"},[el("option",{value:"",text:"誰說的？不指定"})].concat(Object.keys(PEOPLE).map(function(n){return el("option",{value:n,text:n});})));ew.value=q.who||"";
+      var en=el("input",{type:"text",class:"rvin",placeholder:"補一小段事件（可不填）",maxlength:"60",value:q.note||""});
+      var es=el("button",{type:"button",class:"outl small",text:"儲存"}),ec=el("button",{type:"button",class:"ghost",text:"取消"});
+      es.addEventListener("click",function(){var v=et.value.trim();if(!v)return;updateDoc(doc(db,"quotes",q.id),{text:v,who:ew.value,note:en.value.trim()}).catch(function(){});quoteEdit=null;renderMeet();});
+      ec.addEventListener("click",function(){quoteEdit=null;renderMeet();});
+      qk.push(el("div",{class:"qitem"},[el("div",{class:"qform"},[ew,et,en,el("div",{class:"rvedit",style:"justify-content:flex-end"},[ec,es])])]));
+      return;
+    }
     var kids=[el("div",{class:"qtext"},[document.createTextNode(q.text),q.who?el("span",{class:"qby",text:"　—　"+q.who}):null])];
     if(q.note)kids.push(el("div",{class:"qnote",text:q.note}));
     var rb=rxBlock("q:"+q.id,doc(db,"quotes",q.id),"rx",q.rx,true,renderMeet);kids.push(rb);
     if(q.by===me||me==="沛"){var dq=el("button",{type:"button",class:"qdel",text:"刪除"});
       dq.addEventListener("click",function(){if(dq.dataset.arm){deleteDoc(doc(db,"quotes",q.id)).catch(function(){});return;}dq.dataset.arm="1";dq.textContent="確定刪除？";setTimeout(function(){if(!dq.isConnected)return;delete dq.dataset.arm;dq.textContent="刪除";},3000);});
-      kids[0]=el("div",{class:"qhead"},[kids[0],dq]);}
+      var eq=el("button",{type:"button",class:"qdel",text:"編輯"});
+      eq.addEventListener("click",function(){quoteEdit=q.id;quoteOpen=null;renderMeet();});
+      kids[0]=el("div",{class:"qhead"},[kids[0],eq,dq]);}
     qk.push(el("div",{class:"qitem"},kids));
   });
   var qrow=el("div",{class:"rvr"},[el("span",{class:"rvl",text:"金句"}),el("div",{class:"rvv",style:"flex-direction:column;align-items:stretch;gap:8px"},qk)]);
@@ -1345,7 +1357,7 @@ function revBlock0(g){
     qc.addEventListener("click",function(){quoteOpen=null;renderMeet();});
     qv.appendChild(el("div",{class:"qform"},[qt,qw,qn,el("div",{class:"rvedit",style:"justify-content:flex-end"},[qc,qs1])]));
   }else{
-    var qa=el("button",{type:"button",class:"wadd",text:"誰又搞笑了^^"});qa.style.alignSelf="flex-start";
+    var qa=el("button",{type:"button",class:"wadd",text:"＋ 誰又搞笑了^^"});qa.style.alignSelf="flex-start";
     qa.addEventListener("click",function(){quoteOpen=g.id;renderMeet();var i=document.querySelector(".qform input");if(i)i.focus();});
     qv.appendChild(qa);
   }
