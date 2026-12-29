@@ -130,7 +130,7 @@ input[type=search]{-webkit-appearance:none;appearance:none;border-radius:12px;pa
 .acts .sp{margin-left:auto;display:flex;gap:2px}
 .empty,.msg{text-align:center;color:var(--muted);padding:28px 8px}
 input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;-webkit-appearance:none;appearance:none;min-height:42px}
-.seg.two .seg-ind{width:calc((100% - 9px)/2)}
+.seg.two .seg-ind{width:calc((100% - 9px)/2)}.seg.four .seg-ind{width:calc((100% - 15px)/4)}.seg.four button{font-size:14px;padding:8px 2px}
 .nextcard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:16px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);border-left:3px solid var(--accent)}
 .nextcard:hover{background:#3b4958}
 .nextcard{position:relative;overflow:hidden}
@@ -253,8 +253,16 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .qitem .rxrow{margin-top:6px}
 .qnote{font-size:13px;color:var(--muted);margin-top:2px;word-break:break-word}
 .qform{display:flex;flex-direction:column;gap:8px}
-.qsel{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stampbtn{font:inherit;font-size:15px;font-weight:900;letter-spacing:3px;color:#e0675a;background:transparent;border:2px solid #d4574a;border-radius:8px;padding:6px 14px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px #d4574a;cursor:pointer;margin-right:4px}.stampbtn:disabled{opacity:.5}.mappane .mapbody{overflow:visible;padding:6px 0 24px}.tabpane{margin-top:2px}.yrbar{margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.qsel{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .rvarea{font-size:15px}
+.rtl{display:flex;align-items:center;gap:8px;font-size:15px}.rtn{width:38px;font-weight:600}
+.rstars{display:flex}.rstar{font-size:24px;line-height:1;padding:3px 4px;color:rgba(255,255,255,.14)}.rstar.on{color:#f0c060}.rstar.mine{cursor:pointer}
+.sectabs{position:relative;display:flex;border-bottom:1px solid var(--line);margin:2px 0 12px}.sec-ind{position:absolute;left:0;bottom:-1px;height:2px;width:25%;background:var(--accent);transition:transform .3s cubic-bezier(.4,0,.2,1)}.sectab{flex:1;background:none;border:0;border-radius:0;padding:9px 0;font-size:14px;color:var(--muted);font-family:inherit;cursor:pointer}.sectab.on{color:var(--accent-d);font-weight:600}.sectab:hover{background:none}
+.wallh{font-size:14px;color:var(--muted);margin:14px 0 6px}
+.yrtiles{display:flex;gap:8px;margin:6px 0 4px}.yrt{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.yrt b{display:block;font-size:24px;color:var(--accent)}.yrt span{font-size:12px;color:var(--muted)}
+.yrh{font-size:14px;color:var(--muted);margin:18px 0 6px}
+.yrq{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.yrq small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.arow .aname.w{width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .phadd{aspect-ratio:1;width:100%;background:transparent;border:1px dashed rgba(212,162,127,.6);border-radius:10px;color:var(--accent-d);font:inherit;font-size:22px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 .rvph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
 .lbbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px calc(14px + env(safe-area-inset-bottom));color:#ddd;font-size:14px}
@@ -432,6 +440,7 @@ input.bp.wide{width:100%;margin-bottom:8px}
 .pillbtn .caret{font-size:10px;opacity:.8;margin-left:-2px}
 .umenu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 .umenu button{display:block;width:100%;text-align:center;white-space:nowrap;background:transparent;border:0;border-radius:8px;padding:8px 6px;font-size:13px;color:#ff8a80}
+.umenu button.neutral{color:var(--text)}
 .umenu button:hover{background:rgba(255,255,255,.06)}
 .upd{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:1000;padding:5px 12px;border:1px solid var(--accent);border-radius:10px;background:rgba(43,54,65,.94);color:var(--accent);font:inherit;font-size:13px;font-weight:500;letter-spacing:.06em;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
 .gform .lbl{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}
@@ -519,7 +528,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="0fd9da59";
+const APP_VERSION="34553d1c";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -722,7 +731,9 @@ function renderNext(){
   if(g&&box.classList.contains("hot"))startFwVideo(box);
 }
 
+var meetTab="all",paneHost=null,paneCleanup=null,yrSel="";
 function renderMeet(){
+  if(paneCleanup){try{paneCleanup();}catch(e){}paneCleanup=null;}
   if(!meetBox)return;meetBox.replaceChildren();pendingMeet=false;
   if(gErr){meetBox.appendChild(el("div",{class:"box msg",style:"white-space:pre-line",text:"讀不到聚會資料。\n請先到 Firebase 更新 Firestore 規則（加入 gatherings），再重新整理。"}));return;}
   if(!gLoaded){meetBox.appendChild(el("div",{class:"empty",text:"載入中…"}));return;}
@@ -735,10 +746,20 @@ function renderMeet(){
     if(i===1)meetBox.appendChild(el("div",{class:"subh",text:"之後的安排"}));
     meetBox.appendChild(gEditing===g.id?gForm(g):gCard(g,i===0?"next":"later"));
   });
-  var mapBtn=el("button",{type:"button",class:"outl small",text:"地圖"});mapBtn.addEventListener("click",openMap);
-  meetBox.appendChild(el("div",{class:"sec-h",style:"margin-top:22px"},[el("h2",{text:"聚會紀錄"+(past.length?"（"+past.length+"）":"")}),mapBtn]));
-  if(!past.length)meetBox.appendChild(el("div",{class:"empty",text:"還沒有紀錄。聚會日期過了之後，會自動移到這裡。"}));
-  past.forEach(function(g){meetBox.appendChild(gEditing===g.id?gForm(g):gCard(g,"past"));});
+  var SEGS=[["all","卷宗"],["map","犯案地圖"],["wall","證據牆"],["year","年度罪狀書"]],segBtns=[];
+  meetBox.appendChild(el("div",{class:"sec-h",style:"margin-top:22px"},[el("h2",{text:"聚會紀錄"+(past.length?"（"+past.length+"）":"")})]));
+  var seg=el("div",{class:"sectabs"}),ind=el("span",{class:"sec-ind"}),paneBox=el("div",{class:"tabpane"});
+  seg.appendChild(ind);
+  function paintSeg(){var ix=0;SEGS.forEach(function(a,n){segBtns[n].classList.toggle("on",meetTab===a[0]);if(meetTab===a[0])ix=n;});ind.style.transform="translateX("+(ix*100)+"%)";}
+  function renderPane(){
+    if(paneCleanup){try{paneCleanup();}catch(e){}paneCleanup=null;}
+    paneBox.replaceChildren();
+    if(meetTab!=="all"){paneHost=paneBox;try{({map:openMap,wall:openWall,year:openYear})[meetTab]();}catch(e){}paneHost=null;return;}
+    if(!past.length)paneBox.appendChild(el("div",{class:"empty",text:"還沒有紀錄。聚會日期過了之後，會自動移到這裡。"}));
+    past.forEach(function(g){paneBox.appendChild(gEditing===g.id?gForm(g):gCard(g,"past"));});
+  }
+  SEGS.forEach(function(a){var b=el("button",{type:"button",class:"sectab",text:a[1]});b.addEventListener("click",function(){if(meetTab===a[0])return;meetTab=a[0];paintSeg();renderPane();});segBtns.push(b);seg.appendChild(b);});
+  meetBox.appendChild(seg);meetBox.appendChild(paneBox);paintSeg();renderPane();
 }
 
 function safeMapUrl(u){
@@ -1176,6 +1197,7 @@ function foldIt(box,key){
   bt.addEventListener("click",function(){if(foldOpen[key])delete foldOpen[key];else foldOpen[key]=1;try{localStorage.setItem("foldOpen",JSON.stringify(foldOpen));}catch(e){}paint();});
   hd.appendChild(bt);box.classList.add("foldable");paint();return box;
 }
+function ratingAvg(g){var v=[];var r=g.ratings||{};Object.keys(r).forEach(function(n){if(r[n]>0)v.push(r[n]);});return v.length?v.reduce(function(a,b){return a+b;},0)/v.length:0;}
 function revBlock(g){return foldIt(revBlock0(g),"r:"+g.id);}
 function revBlock0(g){
   var box=el("div",{class:"bill rev"}),ref=doc(db,"gatherings",g.id);
@@ -1233,6 +1255,21 @@ function revBlock0(g){
     cb.addEventListener("click",addT);ci.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addT();}});
     box.appendChild(pick);box.appendChild(el("div",{class:"rvedit",style:"margin:4px 0 8px"},[ci,cb]));
   }
+  /* 評分 */
+  (function(){
+    var rt=g.ratings||{},vals=[],kids=[];
+    Object.keys(PEOPLE).forEach(function(n){
+      var v=rt[n]||0;if(v)vals.push(v);
+      var stars=el("span",{class:"rstars"});
+      for(var i=1;i<=5;i++)(function(i){
+        var st=el("span",{class:"rstar"+(i<=v?" on":"")+(n===me?" mine":""),text:"★"});
+        if(n===me)st.addEventListener("click",function(){var o={};o["ratings."+n]=(v===i?0:i);updateDoc(ref,o).catch(function(){});});
+        stars.appendChild(st);})(i);
+      kids.push(el("div",{class:"rtl"},[dotEl(n),el("span",{class:"rtn",text:n}),stars]));
+    });
+    kids.push(el("div",{class:"dsum",text:vals.length?"平均 "+(vals.reduce(function(a,b){return a+b;},0)/vals.length).toFixed(1)+" 顆星":"每個人只能幫自己打分數"}));
+    box.appendChild(el("div",{class:"rvr"},[el("span",{class:"rvl",text:"評分"}),el("div",{class:"rvv",style:"flex-direction:column;align-items:stretch;gap:2px"},kids)]));
+  })();
   /* 酒量 */
   var dr=g.drinks||{},dn=g.drinkNames||{},names=Object.keys(PEOPLE),sum=0,dk=[];
   names.forEach(function(n){
@@ -1705,6 +1742,7 @@ function build(){
   fbBadge=el("span",{class:"fbn hidden"});
   var fbBtn=el("button",{class:"link",onclick:function(){setView(view==="feedback"?lastView:"feedback");}},[el("span",{text:"🪄 許願池"}),fbBadge]);
   var umenu=el("div",{class:"umenu hidden"},[el("button",{type:"button",text:"下車（登出）",onclick:function(){umenu.classList.add("hidden");signOut(auth);}})]);
+  if(me==="沛"){var bkb=el("button",{type:"button",class:"neutral",text:"匯出備份"});bkb.addEventListener("click",function(){exportBackup(bkb);});umenu.insertBefore(bkb,umenu.firstChild);}
   var pillBtn=el("button",{type:"button",class:"pill pillbtn","aria-haspopup":"true"},[dotEl(me),el("span",{text:"乘客："+me}),el("span",{class:"caret",text:"▾"})]);
   pillBtn.addEventListener("click",function(e){e.stopPropagation();umenu.classList.toggle("hidden");});
   if(!window.__umClose){window.__umClose=true;document.addEventListener("click",function(){var m=document.querySelector(".umenu");if(m)m.classList.add("hidden");});}
@@ -1831,6 +1869,241 @@ function saveGeo(grp,geo){
   grp.geo=geo;grp.failed=false;
   grp.gs.forEach(function(g){updateDoc(doc(db,"gatherings",g.id),{geo:geo,geoFail:false}).catch(function(){});});
 }
+function openSimple(title){
+  if(paneHost)return paneHost;
+  var back=el("button",{type:"button",class:"outl small",text:"← 返回"}),body=el("div",{class:"mapbody"});
+  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:title}),back]),body]);
+  back.addEventListener("click",function(){ov.remove();document.body.style.overflow="";});
+  document.body.appendChild(ov);document.body.style.overflow="hidden";return body;
+}
+function openWall(){
+  var body=openSimple("證據牆"),t=todayStr();
+  var gs=gatherings.filter(function(g){return (photoByG[g.id]||[]).length;}).sort(function(a,b){return (b.date||"").localeCompare(a.date||"");});
+  if(!gs.length){body.appendChild(el("div",{class:"empty",text:"還沒有照片。聚會後到「罪證」上傳。"}));return;}
+  var total=0;gs.forEach(function(g){total+=photoByG[g.id].length;});
+  body.appendChild(el("div",{class:"dsum",text:"共 "+total+" 張，"+gs.length+" 場"}));
+  gs.forEach(function(g){
+    body.appendChild(el("div",{class:"wallh",text:(g.date||"").replace(/-/g,"/")+"　"+(g.place||"")}));
+    var grid=el("div",{class:"rvph"});
+    photoByG[g.id].forEach(function(p){var im=el("img",{src:p.thumb,alt:"聚餐照片",loading:"lazy"});im.addEventListener("click",function(){openPhoto(p);});grid.appendChild(im);});
+    body.appendChild(grid);
+  });
+}
+function yearStats(y){
+  var t=todayStr(),gs=gatherings.filter(function(g){return (g.date||"").slice(0,4)===String(y)&&(g.date||"")<=t;});
+  var st={n:gs.length,places:{},areas:{},tags:{},drinks:{},items:{},spend:0,spendN:0,top:null,photos:0,quotes:[],rated:{}};
+  gs.forEach(function(g){
+    var pk=(g.place||"").trim();if(pk)st.places[pk]=(st.places[pk]||0)+1;
+    if(g.area)st.areas[g.area]=(st.areas[g.area]||0)+1;
+    (g.tags||[]).forEach(function(x){st.tags[x]=(st.tags[x]||0)+1;});
+    Object.keys(g.drinks||{}).forEach(function(n){st.drinks[n]=(st.drinks[n]||0)+(g.drinks[n]||0);});
+    Object.keys(g.drinkNames||{}).forEach(function(n){(g.drinkNames[n]||[]).forEach(function(d){st.items[d]=(st.items[d]||0)+1;});});
+    var b=billByG[g.id];
+    if(b){var r=calcBill(b);if(r.total>0){var pp=r.total/Math.max(1,(r.parts||[]).length);st.spend+=r.total;st.spendN++;if(!st.top||pp>st.top.pp)st.top={name:g.place||"",pp:pp};}}
+    st.photos+=(photoByG[g.id]||[]).length;
+    (quoteByG[g.id]||[]).forEach(function(q){st.quotes.push(q);});
+    var av=ratingAvg(g);if(av&&pk)(st.rated[pk]=st.rated[pk]||[]).push(av);
+  });
+  return st;
+}
+function openYear(){
+  var body=openSimple("年度罪狀書"),t=todayStr(),yrs={};
+  gatherings.forEach(function(g){if((g.date||"")<=t&&g.date)yrs[g.date.slice(0,4)]=1;});
+  var ys=Object.keys(yrs).sort().reverse();
+  if(!ys.length){body.appendChild(el("div",{class:"empty",text:"還沒有搭過的車次。"}));return;}
+  var sel=el("select",{class:"qsel"});ys.forEach(function(y){sel.appendChild(el("option",{value:y,text:y+" 年"}));});
+  if(yrSel&&ys.indexOf(yrSel)>=0)sel.value=yrSel;
+  var out=el("div",{}),svBtn=el("button",{type:"button",class:"stampbtn",text:"公布罪狀"});
+  body.appendChild(el("div",{class:"yrbar"},[sel,svBtn]));body.appendChild(out);
+  svBtn.addEventListener("click",function(){var st=yearStats(sel.value);if(!st.n)return;saveVerdict(verdictData(sel.value,st),svBtn);});
+  function rank(obj,lim,unit,wide){
+    var ks=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a];}).slice(0,lim),mx=ks.length?obj[ks[0]]:1,box=el("div",{});
+    ks.forEach(function(k){box.appendChild(el("div",{class:"arow"},[el("span",{class:"aname"+(wide?" w":""),text:k}),el("div",{class:"abar"},[el("i",{style:"width:"+Math.round(obj[k]/mx*100)+"%"})]),el("span",{class:"acnt",text:obj[k]+unit})]));});
+    return box;
+  }
+  function draw(){
+    out.replaceChildren();var y=sel.value,st=yearStats(y);
+    if(!st.n){out.appendChild(el("div",{class:"empty",text:"這一年還沒有紀錄。"}));return;}
+    var sumCups=0;Object.keys(st.drinks).forEach(function(n){sumCups+=st.drinks[n];});
+    out.appendChild(el("div",{class:"yrtiles"},[
+      el("div",{class:"yrt"},[el("b",{text:String(st.n)}),el("span",{text:"搭了幾班車"})]),
+      el("div",{class:"yrt"},[el("b",{text:String(Object.keys(st.places).length)}),el("span",{text:"去過幾家店"})]),
+      el("div",{class:"yrt"},[el("b",{text:String(sumCups)}),el("span",{text:"喝了幾杯"})])]));
+    if(sumCups){out.appendChild(el("div",{class:"yrh",text:"誰喝最多"}));out.appendChild(rank(st.drinks,3," 杯"));}
+    if(Object.keys(st.items).length){out.appendChild(el("div",{class:"yrh",text:"最常喝的品項"}));out.appendChild(rank(st.items,5," 次",true));}
+    if(Object.keys(st.areas).length){out.appendChild(el("div",{class:"yrh",text:"犯罪熱區"}));out.appendChild(rank(st.areas,3," 次"));}
+    var rs=Object.keys(st.rated).map(function(k){var a=st.rated[k];return {k:k,v:a.reduce(function(p,q){return p+q;},0)/a.length};}).sort(function(a,b){return b.v-a.v;}).slice(0,3);
+    if(rs.length){out.appendChild(el("div",{class:"yrh",text:"作案首選"}));rs.forEach(function(r){out.appendChild(el("div",{class:"yrq",text:r.k+"　★"+r.v.toFixed(1)}));});}
+    if(Object.keys(st.tags).length){out.appendChild(el("div",{class:"yrh",text:"最常出現的標籤"}));out.appendChild(rank(st.tags,3," 次",true));}
+    var qs=st.quotes.slice().sort(function(a,b){return (b.rx||[]).length-(a.rx||[]).length;}).slice(0,3);
+    if(qs.length){out.appendChild(el("div",{class:"yrh",text:"金句榜"}));qs.forEach(function(q){out.appendChild(el("div",{class:"yrq"},[document.createTextNode(q.text+(q.who&&q.who!=="不指定"?" — "+q.who:"")),el("small",{text:(q.rx||[]).length?"收到 "+(q.rx||[]).length+" 個表情":"還沒人按表情"})]));});}
+    if(st.spendN){out.appendChild(el("div",{class:"yrh",text:"花費"}));
+      out.appendChild(el("div",{class:"yrq"},[document.createTextNode("今年一共 "+money(st.spend)),el("small",{text:"平均每班 "+money(Math.round(st.spend/st.spendN))+(st.top?"　最貴一攤：「"+st.top.name+"」每人約 "+money(Math.round(st.top.pp)):"")})]));}
+    if(st.photos){out.appendChild(el("div",{class:"yrh",text:"照片"}));out.appendChild(el("div",{class:"yrq",text:"留下了 "+st.photos+" 張證據"}));}
+  }
+  sel.addEventListener("change",function(){yrSel=sel.value;draw();});draw();
+}
+
+function verdictData(y,st){
+  var top=function(o){var ks=Object.keys(o).sort(function(a,b){return o[b]-o[a];});return ks.length?{k:ks[0],v:o[ks[0]]}:null;};
+  var d={y:y,n:st.n,shops:Object.keys(st.places).length,cups:0};
+  Object.keys(st.drinks).forEach(function(n){d.cups+=st.drinks[n];});
+  d.heavy=top(st.drinks);if(d.heavy&&!d.heavy.v)d.heavy=null;
+  d.area=top(st.areas);d.item=top(st.items);
+  var best=null;Object.keys(st.rated).forEach(function(k){var a=st.rated[k],v=a.reduce(function(p,q){return p+q;},0)/a.length;if(!best||v>best.v)best={k:k,v:v};});
+  d.shop=best?{k:best.k}:(function(){var t=top(st.places);return t?{k:t.k}:null;})();
+  var qs=st.quotes.slice().sort(function(a,b){return (b.rx||[]).length-(a.rx||[]).length;});
+  if(qs.length){var q=qs[0],c={};(q.rx||[]).forEach(function(r){var e=String(r).split("|")[0];c[e]=(c[e]||0)+1;});
+    var es=Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,2);
+    d.quote={text:q.text,who:(q.who&&q.who!=="不指定")?q.who:"",note:q.note||"",rx:es.map(function(e){return e+" "+c[e];}).join("　")};}
+  return d;
+}
+function drawVerdict(d,draw,cv){
+  var W=900,INK="#3b2f24",MUT="#7a6652",RED="#a8342a",FONT='"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
+  var ctx=cv?cv.getContext("2d"):null;
+  function f(w,sz){return w+" "+sz+"px "+FONT;}
+  function sp(t,x,y,sz,w,col,gap,al){ // spaced text, y=center
+    if(!draw)return;ctx.font=f(w,sz);ctx.fillStyle=col;ctx.textBaseline="middle";ctx.textAlign="left";
+    var ws=[].map.call(t,function(c){return ctx.measureText(c).width;}),tot=ws.reduce(function(a,b){return a+b;},0)+gap*(t.length-1),sx=al==="c"?x-tot/2:x;
+    for(var i=0;i<t.length;i++){ctx.fillText(t[i],sx,y);sx+=ws[i]+gap;}
+  }
+  function label(t,y){
+    if(!draw)return;ctx.font=f("700",34);ctx.fillStyle=INK;ctx.textBaseline="middle";ctx.textAlign="left";
+    var n=t.length,cw=34,span=150-cw;
+    for(var i=0;i<n;i++){var x=n===1?86:86+i*span/(n-1);ctx.fillText(t[i],x,y);}
+  }
+  function txt(t,x,y,sz,w,col){if(!draw)return 0;ctx.font=f(w,sz);ctx.fillStyle=col;ctx.textBaseline="middle";ctx.textAlign="left";ctx.fillText(t,x,y);return ctx.measureText(t).width;}
+  function wid(t,sz,w){ctx.font=f(w,sz);return ctx.measureText(t).width;}
+  function hr(y){if(!draw)return;ctx.fillStyle=INK;ctx.fillRect(86,y,728,2);}
+  var VX=300,y=0;
+  var rows=[];
+  rows.push({h:1,l:"被　告",lines:[["Liz、Kagi、沛"]]});
+  var cause="共搭 "+d.n+" 班車、去過 "+d.shops+" 家店，";
+  rows.push({l:"案　由",lines:[[cause],["累計飲酒 "+d.cups+" 杯"]]});
+  var rows2=[];
+  if(d.heavy)rows2.push({l:"重刑犯",big:d.heavy.k,small:d.heavy.v+" 杯"});
+  if(d.area)rows2.push({l:"熱　區",big:d.area.k,small:d.area.v+" 次"});
+  if(d.item)rows2.push({l:"贓　物",big:d.item.k,small:d.item.v+" 次"});
+  if(d.shop)rows2.push({l:"作案首選",big:d.shop.k,small:""});
+  // measure pass needs ctx; create scratch
+  if(!draw){cv=document.createElement("canvas");cv.width=W;cv.height=10;ctx=cv.getContext("2d");}
+  var H=0;
+  var top=34+40; // inner content start
+  y=top+30;
+  // header
+  var yHdr=y+0;
+  y+=18+16; // 地獄列車法院 center at +..
+  var cyT=y; y+=22;
+  var cyH=y+50;y=cyH+56;
+  var cyN=y+10;y=cyN+34;
+  var y0=y;hr(y0);y+=40;
+  function secRows(arr,two){
+    arr.forEach(function(r){
+      if(r.lines){
+        r.lines.forEach(function(ln,i){var cy=y+26;if(i===0)label(r.l,cy);txt(ln[0],VX,cy,34,"400",INK);y+=(i===r.lines.length-1)?64:50;});
+      }else{
+        var cy=y+26;label(r.l,cy);var w=txt(r.big,VX,cy,40,"900",INK);
+        if(r.small)txt(r.small,VX+w+30,cy,34,"400",INK);y+=64;
+      }
+    });
+  }
+  secRows(rows);
+  var hr2=y-4+10;y=hr2+36-10+12;
+  var hrA=y-30;hr(hrA);
+  if(rows2.length){y=hrA+40;secRows(rows2);}else{y=hrA+10;}
+  var hrB=y+6;hr(hrB);y=hrB+44;
+  if(d.quote){
+    label("供　詞",y+0);y+=46;
+    var qh=76+(d.quote.note?0:0),qy=y;
+    if(draw){ctx.fillStyle=RED;ctx.fillRect(86,qy,6,qh+14);}
+    var q=d.quote.text;ctx.font=f("900",40);while(wid("「"+q+"」",40,"900")>650&&q.length>4)q=q.slice(0,-1);if(q!==d.quote.text)q+="…";
+    txt("「"+q+"」",132,qy+26,40,"900",INK);
+    var sub="— "+(d.quote.who||"佚名")+(d.quote.note?"　"+d.quote.note:"")+(d.quote.rx?"　"+d.quote.rx:"");
+    txt(sub,112,qy+68,24,"400",MUT);
+    y=qy+qh+14+34;hr(y);y+=40;
+  }else{y=hrB+30;hr(hrB);y=hrB+40;}
+  // verdict
+  txt("主　　文",86,y+8,26,"400",MUT);y+=50;
+  var vy=y;
+  sp("終生監禁",86,vy+40,60,"900",RED,6);
+  sp("不能假釋",86,vy+122,60,"900",RED,6);
+  var sx=645,sy=vy+84;
+  if(draw){
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(-14*Math.PI/180);ctx.globalAlpha=.88;
+    ctx.fillStyle="rgba(244,236,217,.55)";ctx.beginPath();ctx.arc(0,0,100,0,7);ctx.fill();
+    ctx.strokeStyle="#b3382d";ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,96,0,7);ctx.stroke();
+    ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,84,0,7);ctx.stroke();
+    ctx.fillStyle="#b3382d";ctx.font=f("900",84);ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("有罪",0,4);
+    ctx.restore();
+  }
+  y=vy+190;
+  txt("地獄列車法院　敬上",86,y+6,26,"400",MUT);
+  y+=50;
+  H=y+34+16;
+  if(!draw)return H;
+  return H;
+}
+function makeVerdict(d,cb){
+  var H=drawVerdict(d,false),cv=document.createElement("canvas");cv.width=900;cv.height=H;
+  var ctx=cv.getContext("2d");
+  function go(){
+    ctx.clearRect(0,0,900,H);
+    ctx.save();ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(0,0,900,H,18);else ctx.rect(0,0,900,H);
+    ctx.clip();ctx.fillStyle="#f4ecd9";ctx.fillRect(0,0,900,H);
+    ctx.strokeStyle="#3b2f24";ctx.lineWidth=3;ctx.strokeRect(35.5,35.5,829,H-71);
+    ctx.lineWidth=1;ctx.strokeRect(40.5,40.5,819,H-81);
+    ctx.restore();
+    // header
+    var FONT='"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
+    function sp(t,cx,y,sz,w,col,gap){ctx.font=w+" "+sz+"px "+FONT;ctx.fillStyle=col;ctx.textBaseline="middle";ctx.textAlign="left";
+      var ws=[].map.call(t,function(c){return ctx.measureText(c).width;}),tot=ws.reduce(function(a,b){return a+b;},0)+gap*(t.length-1),sx=cx-tot/2;
+      for(var i=0;i<t.length;i++){ctx.fillText(t[i],sx,y);sx+=ws[i]+gap;}}
+    sp("地獄列車法院",450,103,30,"400","#7a6652",10);
+    sp("罪狀書",450,190,96,"900","#3b2f24",22);
+    sp("民國 "+(Number(d.y)-1911)+" 年度　酒字第 "+d.y+" 號",450,266,25,"400","#7a6652",3);
+    drawVerdict(d,true,cv);
+    cv.toBlob(cb,"image/png");
+  }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();
+}
+function saveVerdict(d,btn){
+  var old=btn.textContent,settled=false,stage2=false;
+  btn.disabled=true;btn.textContent="蓋章中…";
+  function reset(){btn.disabled=false;btn.textContent=old;}
+  function settle(){settled=true;if(stage2)reset();}
+  setTimeout(function(){stage2=true;btn.textContent="判決確定";if(settled)setTimeout(reset,1200);},3000);
+  makeVerdict(d,function(blob){
+    if(!blob){settle();return;}
+    var name="罪狀書-"+d.y+".png",file=null;
+    try{file=new File([blob],name,{type:"image/png"});}catch(e){}
+    function dl(){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href);},1000);settle();}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).then(settle,function(e){if(e&&e.name==="NotAllowedError")dl();else settle();});
+    }else dl();
+  });
+}
+function exportBackup(btn){
+  var old=btn.textContent;btn.disabled=true;btn.textContent="備份中…";
+  var out={app:"地獄列車",exportedAt:new Date().toISOString(),topics:topics,gatherings:gatherings,bills:Object.keys(billByG).map(function(k){return billByG[k];}),quotes:[],places:places,feedback:fbs,notices:notices,photos:[]};
+  Object.keys(quoteByG).forEach(function(k){out.quotes=out.quotes.concat(quoteByG[k]);});
+  var ps=[];Object.keys(photoByG).forEach(function(k){ps=ps.concat(photoByG[k]);});
+  var i=0,done=0;
+  function fin(){
+    var blob=new Blob([JSON.stringify(out)],{type:"application/json"}),a=document.createElement("a");
+    var d=new Date(),p=function(v){return String(v).padStart(2,"0");};
+    a.href=URL.createObjectURL(blob);a.download="地獄列車備份-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".json";
+    document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href);},1000);
+    btn.disabled=false;btn.textContent=old;
+  }
+  function next(){
+    if(i>=ps.length){fin();return;}
+    var p=ps[i++],o=Object.assign({},p);
+    getDoc(doc(db,"photoFull",p.id)).then(function(d){if(d.exists())o.full=d.data().data;}).catch(function(){}).then(function(){out.photos.push(o);done++;btn.textContent="備份中 "+done+"/"+ps.length;next();});
+  }
+  next();
+}
 function openMap(){
   var groups=mapGroups(),map=null,layer=null,fixGrp=null,closed=false,fitted=false;
   var status=el("div",{class:"mapst"}),mbox=el("div",{class:"mapbox"}),body=el("div",{class:"mapbody"}),
@@ -1840,9 +2113,11 @@ function openMap(){
     if(!map)return;
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
   }
-  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:"列車停靠點"}),back]),mbox,status,body]);
+  if(paneHost){paneHost.appendChild(el("div",{class:"mappane"},[mbox,status,body]));paneCleanup=function(){closed=true;if(map)map.remove();};}
+  else{
+  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:"犯案地圖"}),back]),mbox,status,body]);
   back.addEventListener("click",function(){closed=true;if(map)map.remove();ov.remove();document.body.style.overflow="";});
-  document.body.appendChild(ov);document.body.style.overflow="hidden";
+  document.body.appendChild(ov);document.body.style.overflow="hidden";}
   function pinIcon(n){return L.divIcon({className:"",html:'<div class="mpin"><span>'+n+'</span></div>',iconSize:[30,30],iconAnchor:[15,30]});}
   function draw(){
     if(!map)return;
@@ -1870,7 +2145,7 @@ function openMap(){
     groups.slice().sort(function(a,b){return b.gs.length-a.gs.length;}).forEach(function(x){
       var last=x.gs[x.gs.length-1].date||"";
       var row=el("div",{class:"mrow"});
-      var info=el("div",{class:"minfo"},[el("div",{class:"mname",text:x.name}),el("div",{class:"msub",text:(x.area?x.area+" · ":"")+"去過 "+x.gs.length+" 次　最近 "+last.replace(/-/g,"/")})]);
+      var info=el("div",{class:"minfo"},[el("div",{class:"mname",text:x.name}),el("div",{class:"msub",text:(x.area?x.area+" · ":"")+"去過 "+x.gs.length+" 次　最近 "+last.replace(/-/g,"/")+(function(){var a=x.gs.map(ratingAvg).filter(Boolean);return a.length?"　★"+(a.reduce(function(p,q){return p+q;},0)/a.length).toFixed(1):"";})()})]);
       var act=null;
       if(!x.geo){act=x.failed?el("button",{type:"button",class:"wadd",text:"設定位置"}):el("span",{class:"mfixb",text:"找位置中…"});}
       else{act=el("button",{type:"button",class:"mfixb",text:"位置不對？"});}
