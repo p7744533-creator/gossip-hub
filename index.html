@@ -402,7 +402,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="61851515";
+const APP_VERSION="246f3820";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1353,7 +1353,7 @@ function initTabs(){
   tabBtns=[];tabInd=el("span",{class:"seg-ind"});tabsBox.appendChild(tabInd);
   TABS.forEach(function(a){
     var b=el("button",{text:a[1]});
-    b.addEventListener("click",function(){if(tab===a[0])return;tab=a[0];renderTabs();renderList();fadeList();});
+    b.addEventListener("click",function(){if(tab===a[0])return;tab=a[0];renderTabs();renderFilter();renderList();fadeList();});
     tabBtns.push(b);tabsBox.appendChild(b);
   });
 }
@@ -1365,8 +1365,10 @@ function renderTabs(){
 function fadeList(){listBox.classList.remove("fade");void listBox.offsetWidth;listBox.classList.add("fade");}
 function renderFilter(){
   filtBox.replaceChildren();
-  filtBox.appendChild(el("button",{class:"chip"+(catF===""?" on":""),text:"全部分類",onclick:function(){catF="";renderFilter();renderList();}}));
-  allCats().forEach(function(c){filtBox.appendChild(el("button",{class:"chip"+(catF===c?" on":""),text:c,onclick:function(){catF=c;renderFilter();renderList();}}));});
+  var pool=topics.filter(function(t){return tab==="todo"?!t.done:tab==="done"?!!t.done:true;}),cnt={};
+  pool.forEach(function(t){cnt[t.cat]=(cnt[t.cat]||0)+1;});
+  filtBox.appendChild(el("button",{class:"chip"+(catF===""?" on":""),text:"全部 "+pool.length,onclick:function(){catF="";renderFilter();renderList();}}));
+  allCats().forEach(function(c){filtBox.appendChild(el("button",{class:"chip"+(catF===c?" on":""),text:c+" "+(cnt[c]||0),onclick:function(){catF=c;renderFilter();renderList();}}));});
 }
 
 function renderList(){
@@ -1382,7 +1384,6 @@ function renderList(){
     var fresh=tab==="todo"&&!catF&&!q;
     listBox.appendChild(el("div",{class:"empty",style:"white-space:pre-line",text:fresh?"🚉 車廂空蕩蕩\n快丟個話題上車吧！":"這裡還沒有話題"}));return;
   }
-  listBox.appendChild(el("div",{class:"count",text:"共 "+items.length+" 條"}));
   items.forEach(function(t){listBox.appendChild(card(t));});
 }
 
