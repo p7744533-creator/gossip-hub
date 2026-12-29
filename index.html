@@ -271,6 +271,9 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .bhelp div{padding-left:1em;text-indent:-1em}
 .bhelp div::before{content:"・"}
 .bh .sp{margin-left:auto}
+.bill.foldable>.bh{align-items:center;row-gap:2px}
+.bill.foldable>.bh .bm{order:3;flex-basis:100%}
+.bh .fold{margin-left:auto;order:2;padding:3px 10px;font-size:13px;white-space:nowrap}
 .bfoot{margin-top:6px;display:flex;justify-content:flex-end;gap:14px}
 .bname{display:flex;align-items:center;gap:6px;width:64px;flex:none;font-size:14px}
 .brow .bp.wide{flex:1;width:auto}
@@ -510,7 +513,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="51f6d540";
+const APP_VERSION="b60a876f";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1009,7 +1012,7 @@ function gCard(g,mode){
   if((g.date||"")<=todayStr())c.appendChild(revBlock(g));
   var acts=el("div",{class:"acts"});
   if(mode!=="past"){var cp=el("button",{class:"ghost",text:"複製資訊"});cp.addEventListener("click",function(){copyText(infoText(g),cp);});acts.appendChild(cp);}
-  if(!billByG[g.id]&&billEdit!==g.id){var bt=el("button",{class:"ghost",text:"分帳"});bt.addEventListener("click",function(){startBill(g);});acts.appendChild(bt);}
+  if(!billByG[g.id]&&billEdit!==g.id){var bt=el("button",{class:"ghost",text:"車資"});bt.addEventListener("click",function(){startBill(g);});acts.appendChild(bt);}
   var del=el("button",{class:"ghost",text:"刪除"});
   del.addEventListener("click",function(){
     if(del.dataset.arm){var bd=billByG[g.id];if(bd)deleteDoc(doc(db,"bills",bd.id)).catch(function(){});(quoteByG[g.id]||[]).forEach(function(q){deleteDoc(doc(db,"quotes",q.id)).catch(function(){});});(photoByG[g.id]||[]).forEach(function(p){deleteDoc(doc(db,"photos",p.id)).catch(function(){});deleteDoc(doc(db,"photoFull",p.id)).catch(function(){});});deleteDoc(ref).catch(function(){});return;}
@@ -1134,9 +1137,21 @@ function openPhoto(p){
     bar.appendChild(dl);}
   ov.appendChild(bar);document.body.appendChild(ov);
 }
-function revBlock(g){
+var foldOpen={};try{foldOpen=JSON.parse(localStorage.getItem("foldOpen")||"{}")||{};}catch(e){}
+function foldIt(box,key){
+  var hd=box.querySelector(".bh");if(!hd)return box;
+  var body=el("div",{class:"fbody"});
+  Array.prototype.slice.call(box.childNodes).forEach(function(n){if(n!==hd)body.appendChild(n);});
+  box.appendChild(body);
+  var bt=el("button",{type:"button",class:"ghost fold"});
+  function paint(){var sh=!foldOpen[key];body.classList.toggle("hidden",sh);bt.textContent=sh?"展開 ▼":"收起 ▲";}
+  bt.addEventListener("click",function(){if(foldOpen[key])delete foldOpen[key];else foldOpen[key]=1;try{localStorage.setItem("foldOpen",JSON.stringify(foldOpen));}catch(e){}paint();});
+  hd.appendChild(bt);box.classList.add("foldable");paint();return box;
+}
+function revBlock(g){return foldIt(revBlock0(g),"r:"+g.id);}
+function revBlock0(g){
   var box=el("div",{class:"bill rev"}),ref=doc(db,"gatherings",g.id);
-  box.appendChild(el("div",{class:"bh"},[el("b",{text:"回顧"})]));
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"罪證"})]));
   function row(label,kids){var r=el("div",{class:"rvr"},[el("span",{class:"rvl",text:label}),el("div",{class:"rvv"},kids)]);box.appendChild(r);return r;}
   /* 地區 */
   if(areaEdit===g.id){
@@ -1284,9 +1299,10 @@ function billBlock(g){
   if(billEdit===g.id)return billForm(g);
   var b=billByG[g.id];return b?billSummary(g,b):null;
 }
-function billSummary(g,b){
+function billSummary(g,b){return foldIt(billSummary0(g,b),"b:"+g.id);}
+function billSummary0(g,b){
   var r=calcBill(b),box=el("div",{class:"bill"}),names=Object.keys(r.owe),allDone=names.length>0&&names.every(function(n){return b.settled&&b.settled[n];});
-  box.appendChild(el("div",{class:"bh"},[el("b",{text:"分帳"}),el("span",{class:"bm",text:b.payer+" 先付　結帳 "+money(r.total)+((b.svc>0)?"（含服務費 "+b.svc+"%）":"")}),allDone?el("span",{class:"tag ok",text:"已結清"}):null]));
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"車資"}),el("span",{class:"bm",text:b.payer+" 先付　結帳 "+money(r.total)+((b.svc>0)?"（含服務費 "+b.svc+"%）":"")}),allDone?el("span",{class:"tag ok",text:"已結清"}):null]));
   if(!names.length)box.appendChild(el("div",{class:"bd",text:"沒有需要還的款項"}));
   names.forEach(function(n){
     var done=!!(b.settled&&b.settled[n]);
@@ -1298,7 +1314,7 @@ function billSummary(g,b){
     box.appendChild(el("div",{class:"bd",text:det.join(" + ")}));
   });
   if(b.imgs&&b.imgs.length){var th=el("div",{class:"thumbs"});b.imgs.forEach(function(u){var im=el("img",{src:u,alt:"明細",class:"mimg"});im.addEventListener("click",function(){lightbox(u);});th.appendChild(im);});box.appendChild(th);}
-  var ed=el("button",{type:"button",class:"ghost",text:"編輯分帳"});ed.addEventListener("click",function(){startBill(g);});
+  var ed=el("button",{type:"button",class:"ghost",text:"編輯車資"});ed.addEventListener("click",function(){startBill(g);});
   var lines=["【"+(g.place||"聚餐")+" 分帳】"+b.payer+" 先付 "+money(r.total)];
   names.forEach(function(n){lines.push(n+" 請給 "+b.payer+" "+money(r.owe[n]));});
   var cp=el("button",{type:"button",class:"ghost",text:"複製請款文字"});cp.addEventListener("click",function(){copyBillText(lines.join("\n"),cp,"複製請款文字");});
@@ -1313,7 +1329,7 @@ function billForm(g){
     el("div",{text:"先付的人收款，轉帳後按「已轉」"})]);
   var hb=el("button",{type:"button",class:"bhbtn",text:"說明"});
   hb.addEventListener("click",function(){var h=help.classList.toggle("hidden");hb.textContent=h?"說明":"收起說明";});
-  box.appendChild(el("div",{class:"bh"},[el("b",{text:"分帳"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"}),el("span",{class:"sp"},[hb])]));
+  box.appendChild(el("div",{class:"bh"},[el("b",{text:"車資"}),el("span",{class:"bm",text:"餐食三人均分，飲料各算各的"}),el("span",{class:"sp"},[hb])]));
   box.appendChild(help);
   var all=Object.keys(PEOPLE).concat(d.parts.filter(function(n){return !PEOPLE[n];})),payRow=el("div",{class:"bchips"}),partRow=el("div",{class:"bchips"}),ownBox=el("div",{});
   function rp(){payRow.replaceChildren();all.forEach(function(n){var c=el("button",{type:"button",class:"bchip"+(d.payer===n?" on":""),text:n});c.addEventListener("click",function(){d.payer=n;rp();upd();});payRow.appendChild(c);});}
@@ -1369,7 +1385,7 @@ function billForm(g){
     sum.replaceChildren.apply(sum,lines);
   }
   rp();rq();ro();rs();rt();upd();
-  var save=el("button",{type:"button",class:"pri",text:"儲存分帳"}),cancel=el("button",{type:"button",class:"ghost",text:"取消"});
+  var save=el("button",{type:"button",class:"pri",text:"儲存車資"}),cancel=el("button",{type:"button",class:"ghost",text:"取消"});
   cancel.addEventListener("click",function(){billEdit=null;billDraft=null;renderMeet();});
   save.addEventListener("click",function(){
     var r=calcBill(d);
@@ -1384,7 +1400,7 @@ function billForm(g){
     renderMeet();
   });
   var foot=[save,cancel];
-  if(exist){var del=el("button",{type:"button",class:"ghost",text:"刪除分帳"});del.addEventListener("click",function(){
+  if(exist){var del=el("button",{type:"button",class:"ghost",text:"刪除車資"});del.addEventListener("click",function(){
     if(!del.dataset.arm){del.dataset.arm="1";del.textContent="確定刪除？";del.classList.add("danger");setTimeout(function(){if(del.isConnected){delete del.dataset.arm;del.textContent="刪除分帳";del.classList.remove("danger");}},3000);return;}
     billEdit=null;billDraft=null;deleteDoc(doc(db,"bills",exist.id)).catch(function(){});renderMeet();});foot.push(el("span",{class:"sp"},[del]));}
   box.appendChild(el("div",{class:"cfoot"},foot));
@@ -1819,7 +1835,7 @@ function openMap(){
     var ar={};gatherings.filter(function(g){return (g.date||"")<=todayStr()&&g.area;}).forEach(function(g){ar[g.area]=(ar[g.area]||0)+1;});
     var ak=Object.keys(ar).sort(function(a,b){return ar[b]-ar[a];});
     body.appendChild(el("div",{class:"maph3",text:"最常去的地區"}));
-    if(!ak.length)body.appendChild(el("div",{class:"rvmuted",text:"在車次的「回顧」填地區，這裡就會統計。"}));
+    if(!ak.length)body.appendChild(el("div",{class:"rvmuted",text:"在車次的「罪證」填地區，這裡就會統計。"}));
     ak.forEach(function(a){var w=Math.max(8,Math.round(ar[a]/ar[ak[0]]*100));
       body.appendChild(el("div",{class:"arow"},[el("span",{class:"aname",text:a}),el("div",{class:"abar"},[el("i",{style:"width:"+w+"%"})]),el("span",{class:"acnt",text:ar[a]+" 次"})]));});
     body.appendChild(el("div",{class:"maph3",text:"去過的店（"+groups.length+"）"}));
