@@ -508,7 +508,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="991de383";
+const APP_VERSION="55961382";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1742,7 +1742,7 @@ function renderList(){
 }
 
 
-/* ===== 地圖：喝過的地方 ===== */
+/* ===== 地圖：列車停靠點 ===== */
 var LEAF_JS="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",LEAF_CSS="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",leafP=null;
 function loadLeaflet(){
   if(window.L&&window.L.map)return Promise.resolve();
@@ -1788,7 +1788,7 @@ function openMap(){
     if(!map)return;
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
   }
-  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:"喝過的地方"}),back]),mbox,status,body]);
+  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:"列車停靠點"}),back]),mbox,status,body]);
   back.addEventListener("click",function(){closed=true;if(map)map.remove();ov.remove();document.body.style.overflow="";});
   document.body.appendChild(ov);document.body.style.overflow="hidden";
   function pinIcon(n){return L.divIcon({className:"",html:'<div class="mpin"><span>'+n+'</span></div>',iconSize:[30,30],iconAnchor:[15,30]});}
