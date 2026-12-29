@@ -188,7 +188,7 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .mrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .minfo{flex:1;min-width:0}.mname{font-size:15px;word-break:break-word}.msub{font-size:12px;color:var(--muted)}
 .mrow .wadd,.mrow .mfixb{flex:none;white-space:nowrap}
-.mfixb{background:none!important;border:0!important;color:var(--muted);font-size:12px;padding:2px 0;width:auto;height:auto}
+.mapfix.mapfixbox{display:block}.mfrow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}.addrin{flex:1;min-width:0;height:40px;box-sizing:border-box;padding:0 12px;font-size:16px;margin:0}.addrmsg{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}.mact{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}.mfixb{background:none!important;border:0!important;color:var(--muted);font-size:12px;padding:2px 0;width:auto;height:auto}
 .mapfix{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--tint-line);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:6px}
 .arow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
 .aname{width:56px;flex:none}.abar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.06)}
@@ -532,7 +532,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="762ae696";
+const APP_VERSION="21072d94";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1891,11 +1891,18 @@ function mapGroups(){
     if(!m[k]){m[k]={key:k,name:g.place.trim(),gs:[],area:"",geo:null,failed:false};ord.push(k);}
     var x=m[k];x.gs.push(g);if(g.area)x.area=g.area;if(g.geo&&g.geo.lat!=null&&!x.geo)x.geo=g.geo;
   });
-  return ord.map(function(k){var x=m[k];x.failed=!x.geo&&x.gs.every(function(g){return g.geoFail;});return x;});
+  return ord.map(function(k){var x=m[k];x.failed=!x.geo&&x.gs.every(function(g){return g.geoFail;})&&!x.gs.some(function(g){return coordsFromUrl(g.mapUrl)||placeFromUrl(g.mapUrl);});return x;});
 }
 function coordsFromUrl(u){
-  var m=/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(u||"")||/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(u||"");
+  u=u||"";var d=u;try{d=decodeURIComponent(u);}catch(e){}
+  var m=/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(d)||/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(d)||/[?&](?:q|ll|query|destination|center|daddr)=\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/.exec(d);
   return m?{lat:parseFloat(m[1]),lng:parseFloat(m[2])}:null;
+}
+function placeFromUrl(u){
+  u=u||"";var d=u;try{d=decodeURIComponent(u);}catch(e){}
+  var m=/\/maps\/place\/([^\/@?]+)/.exec(d)||/[?&](?:q|query)=([^&]+)/.exec(d);
+  if(!m)return "";var t=m[1].replace(/\+/g," ").trim();
+  return /^-?\d+\.\d+\s*,\s*-?\d+\.\d+$/.test(t)?"":t;
 }
 function nomi(q,tw){
   var url="https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=zh-TW"+(tw?"&countrycodes=tw":"")+"&q="+encodeURIComponent(q);
@@ -1903,8 +1910,28 @@ function nomi(q,tw){
 }
 function geoFind(grp){
   for(var i=0;i<grp.gs.length;i++){var c=coordsFromUrl(grp.gs[i].mapUrl);if(c)return Promise.resolve(c);}
-  var q=grp.name+(grp.area?" "+grp.area:"");
+  var pn="";for(var j=0;j<grp.gs.length&&!pn;j++)pn=placeFromUrl(grp.gs[j].mapUrl);
+  var q=pn||(grp.name+(grp.area?" "+grp.area:""));
   return nomi(q,true).then(function(c){return c||nomi(q,false);});
+}
+function addrVariants(a){
+  var q=String(a||"").replace(/[\s,，]+/g,"").replace(/^(\d{3}|\d{5,6})(?=\D)/,"").replace(/^台灣|^臺灣|^Taiwan/i,"");
+  q=q.replace(/([區鄉鎮市])[^區鄉鎮市路街大道巷弄段\d]{1,4}[里村](?=[^里村])/,"$1");
+  q=q.replace(/(\d+)樓.*$|(\d+)F.*$/i,"").replace(/[0-9一二三四五六七八九十]+樓.*$/,"");
+  var out=[q];
+  var m=/^(.*?)(\d+)之(\d+)號?$/.exec(q);
+  if(m){out.push(m[1]+m[2]+"-"+m[3]+"號");out.push(m[1]+m[2]+"號");}
+  var noNum=q.replace(/\d+(之\d+)?號.*$/,"");
+  if(noNum&&noNum!==q)out.push(noNum);
+  var road=noNum.replace(/\d+巷.*$/,"").replace(/\d+弄.*$/,"");
+  if(road&&road!==noNum)out.push(road);
+  var seen={};return out.filter(function(x){if(!x||seen[x])return false;seen[x]=1;return true;});
+}
+function addrFind(a){
+  var qs=addrVariants(a),i=0;
+  function next(){if(i>=qs.length)return Promise.resolve(null);var q=qs[i++];
+    return nomi(q,true).then(function(c){if(c)return c;return new Promise(function(r){setTimeout(r,1100);}).then(next);});}
+  return next();
 }
 function saveGeo(grp,geo){
   grp.geo=geo;grp.failed=false;
@@ -2175,7 +2202,21 @@ function openMap(){
   function list(){
     body.textContent="";
     if(!groups.length){body.appendChild(el("div",{class:"empty",text:"還沒有去過的車次。聚會日期到了之後，店家會出現在這裡。"}));return;}
-    if(fixGrp)body.appendChild(el("div",{class:"mapfix"},[el("span",{text:"在地圖上點一下，設定「"+fixGrp.name+"」的位置"}),(function(){var c=el("button",{type:"button",class:"ghost small",text:"取消"});c.addEventListener("click",function(){fixGrp=null;if(map)map.off("click",onFix);list();});return c;})()]));
+    if(fixGrp)body.appendChild(el("div",{class:"mapfix mapfixbox"},[
+      el("div",{class:"mfrow"},[el("span",{text:"設定「"+fixGrp.name+"」的位置"}),(function(){var c=el("button",{type:"button",class:"ghost small",text:"取消"});c.addEventListener("click",function(){fixGrp=null;if(map)map.off("click",onFix);mbox.classList.remove("fixing");list();});return c;})()]),
+      (function(){
+        var ai=el("input",{type:"text",class:"addrin",placeholder:"貼上地址，例如 台北市中山區…",maxlength:"120"}),ab=el("button",{type:"button",class:"outl small",text:"搜尋"}),am=el("div",{class:"addrmsg"});
+        var g0=fixGrp;
+        function go(){var v=ai.value.trim();if(!v)return;ab.disabled=true;ab.textContent="搜尋中…";am.textContent="";
+          addrFind(v).then(function(c){
+            if(fixGrp!==g0)return;
+            if(c){fixGrp=null;if(map){map.off("click",onFix);}mbox.classList.remove("fixing");saveGeo(g0,c);draw();list();if(map)map.setView([c.lat,c.lng],16);}
+            else{ab.disabled=false;ab.textContent="搜尋";am.textContent="找不到這個地址，少打一點（例如只留到路名和門牌）再試一次。";}
+          }).catch(function(){ab.disabled=false;ab.textContent="搜尋";am.textContent="現在搜尋不到，晚點再試。";});}
+        ab.addEventListener("click",go);ai.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});
+        return el("div",{},[el("div",{class:"mfrow"},[ai,ab]),am,el("div",{class:"addrmsg",text:"或者直接在地圖上點一下，也可以設定。"})]);
+      })()
+    ]));
     var ar={};gatherings.filter(function(g){return (g.date||"")<=todayStr()&&g.area;}).forEach(function(g){ar[g.area]=(ar[g.area]||0)+1;});
     var ak=Object.keys(ar).sort(function(a,b){return ar[b]-ar[a];});
     body.appendChild(el("div",{class:"maph3",text:"最常去的地區"}));
@@ -2189,7 +2230,7 @@ function openMap(){
       var info=el("div",{class:"minfo"},[el("div",{class:"mname",text:x.name}),el("div",{class:"msub",text:(x.area?x.area+" · ":"")+"去過 "+x.gs.length+" 次　最近 "+last.replace(/-/g,"/")+(function(){var a=x.gs.map(ratingAvg).filter(Boolean);return a.length?"　★"+(a.reduce(function(p,q){return p+q;},0)/a.length).toFixed(1):"";})()})]);
       var act=null;
       if(!x.geo){act=x.failed?el("button",{type:"button",class:"wadd",text:"設定位置"}):el("span",{class:"mfixb",text:"找位置中…"});}
-      else{act=el("button",{type:"button",class:"mfixb",text:"位置不對？"});}
+      else{act=el("div",{class:"mact"},[el("button",{type:"button",class:"mfixb",text:"位置不對？"}),(function(){var cb=el("button",{type:"button",class:"mfixb",text:"清除位置"});cb.addEventListener("click",function(e){e.stopPropagation();x.geo=null;x.failed=true;x.gs.forEach(function(g){g.geo=null;g.geoFail=true;updateDoc(doc(db,"gatherings",g.id),{geo:null,geoFail:true}).catch(function(){});});draw();list();});return cb;})()]);}
       if(x.geo||x.failed)act.addEventListener("click",function(e){e.stopPropagation();startFix(x);});
       row.appendChild(info);row.appendChild(act);
       row.addEventListener("click",function(){if(x.geo&&map)map.setView([x.geo.lat,x.geo.lng],16);});
