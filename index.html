@@ -174,6 +174,8 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .maphd h2{font-size:18px;margin:0}
 .mapbox{flex:none;height:44vh;position:relative;z-index:0;background:#33404d}
 .maphd .mhr{display:flex;gap:8px}
+.mapbox.mdark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.5)}
+.mapbox.mlight .leaflet-tile-pane{filter:grayscale(.85) brightness(1.08) contrast(.88)}
 .mapbox.fixing{outline:2px solid var(--accent);outline-offset:-2px;cursor:crosshair}
 .mapst{font-size:12px;color:var(--muted);padding:4px 16px;min-height:6px}
 .mapbody{flex:1;overflow:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
@@ -506,7 +508,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="fd1e46bb";
+const APP_VERSION="991de383";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1780,18 +1782,13 @@ function saveGeo(grp,geo){
 function openMap(){
   var groups=mapGroups(),map=null,layer=null,fixGrp=null,closed=false,fitted=false;
   var status=el("div",{class:"mapst"}),mbox=el("div",{class:"mapbox"}),body=el("div",{class:"mapbody"}),
-      back=el("button",{type:"button",class:"outl small",text:"← 返回"}),
-      MST=[{n:"深色",u:"https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"},{n:"淺色",u:"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"},{n:"彩色",u:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"},{n:"標準",u:"https://tile.openstreetmap.org/{z}/{x}/{y}.png"}],
-      mst=0,tileL=null;
-  try{mst=Math.min(MST.length-1,Math.max(0,parseInt(localStorage.getItem("mapStyle")||"0",10)||0));}catch(e){}
-  var stBtn=el("button",{type:"button",class:"outl small",text:"樣式：" + MST[mst].n});
+      back=el("button",{type:"button",class:"outl small",text:"← 返回"});
+  var stBtn=null;
   function setTile(){
-    if(!map)return;if(tileL)map.removeLayer(tileL);
-    tileL=L.tileLayer(MST[mst].u,{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}).addTo(map);
-    stBtn.textContent="樣式：" + MST[mst].n;
+    if(!map)return;
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
   }
-  stBtn.addEventListener("click",function(){mst=(mst+1)%MST.length;try{localStorage.setItem("mapStyle",String(mst));}catch(e){}setTile();});
-  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:"喝過的地方"}),el("div",{class:"mhr"},[stBtn,back])]),mbox,status,body]);
+  var ov=el("div",{class:"mapov"},[el("div",{class:"maphd"},[el("h2",{text:"喝過的地方"}),back]),mbox,status,body]);
   back.addEventListener("click",function(){closed=true;if(map)map.remove();ov.remove();document.body.style.overflow="";});
   document.body.appendChild(ov);document.body.style.overflow="hidden";
   function pinIcon(n){return L.divIcon({className:"",html:'<div class="mpin"><span>'+n+'</span></div>',iconSize:[30,30],iconAnchor:[15,30]});}
