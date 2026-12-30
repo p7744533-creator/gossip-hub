@@ -220,6 +220,14 @@ input[type=date],input[type=time]{width:100%;font:inherit;color:var(--text);back
 .rvprice{font-weight:400;font-size:15px}
 .rvmuted{color:var(--muted);font-size:13px}
 .rvtag{border:1px solid var(--line);border-radius:10px;padding:2px 10px;font-size:14px;color:var(--text)}
+.tagedit .rvin,.dadd .rvin,.tagedit button,.dadd .chip,.dfoot button{height:42px!important;box-sizing:border-box;margin:0;border-radius:10px!important;font-size:14px!important;line-height:1}
+.tagedit .wadd,.dfoot .dmore,.tagedit .outl,.dfoot .outl{background:transparent!important;border:1px solid var(--accent)!important;color:var(--accent)!important;font-weight:500!important;padding:0 18px!important;flex:none;white-space:nowrap;width:auto}
+.tagedit .outl:not(.empty),.dfoot .outl:not(.empty){background:transparent!important;font-weight:500!important}
+.tagedit .rvedit button,.tagedit button,.dfoot button{width:78px!important;padding:0!important;text-align:center}
+.tagedit .ghost,.dfoot .ghost{border:1px solid var(--line)!important;color:var(--muted)!important;background:transparent!important}
+.tagedit .outl.empty,.dfoot .outl.empty{border-color:var(--line)!important;color:var(--muted)!important}
+.dadd .chip{flex:none;width:78px!important;padding:0!important;text-align:center;white-space:nowrap}.dfoot .ghost{padding:0 12px!important}
+.rvedit .wadd{background:transparent;border:1px dashed rgba(212,162,127,.6);color:var(--accent-d);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:500;flex:none;white-space:nowrap;width:auto;height:auto}
 .rvedit{display:flex;gap:8px;align-items:center;width:100%}
 .rvedit .rvin{flex:1;min-width:0;margin:0}
 .rvin{margin:0}
@@ -536,7 +544,7 @@ import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
 
 /* ====== 只要改這兩個地方 ====== */
 // 1) Firebase 專案設定
-const APP_VERSION="cdb6d420";
+const APP_VERSION="51ba5ea0";
 const firebaseConfig = {
   apiKey: "AIzaSyBB-GsOItcY-bjJ0nM2wFBj5yoHC1zZPAM",
   authDomain: "gossip-collection.firebaseapp.com",
@@ -1268,16 +1276,19 @@ function revBlock0(g){
   if(tagOpen!==g.id)tags.forEach(function(t){tk.push(el("span",{class:"rvtag",text:t}));});
   var tb=el("button",{type:"button",class:"wadd",text:tagOpen===g.id?"完成":(tags.length?"編輯":"＋ 標籤")});
   tb.addEventListener("click",function(){tagOpen=tagOpen===g.id?null:g.id;renderMeet();});
-  tk.push(tb);row("標籤",tk);
+  if(tagOpen!==g.id){tk.push(tb);row("標籤",tk);}
   if(tagOpen===g.id){
     var pick=el("div",{class:"rvpick"});
     var all=TAGP.concat(tags.filter(function(t){return TAGP.indexOf(t)<0;}));
     all.forEach(function(t){var on=tags.indexOf(t)>=0,b=el("button",{type:"button",class:"chip"+(on?" on":""),text:t});
       b.addEventListener("click",function(){updateDoc(ref,{tags:on?arrayRemove.apply(null,Object.keys(TAGOLD).filter(function(k){return TAGOLD[k]===t;}).concat([t])):arrayUnion(t)}).catch(function(){});});pick.appendChild(b);});
     var ci=el("input",{type:"text",class:"rvin",placeholder:"自己寫一個",maxlength:"12"}),cb=el("button",{type:"button",class:"outl small",text:"加入"});
-    function addT(){var v=ci.value.trim();if(!v)return;ci.value="";updateDoc(ref,{tags:arrayUnion(v)}).catch(function(){});}
+    var tc=el("button",{type:"button",class:"ghost small tcancel",text:"取消"});
+    function syncT(){var has=!!ci.value.trim();cb.classList.toggle("empty",!has);cb.style.display=has?"":"none";tb.style.display=has?"none":"";tc.style.display=has?"":"none";}
+    tc.addEventListener("click",function(){ci.value="";syncT();});syncT();ci.addEventListener("input",syncT);
+    function addT(){var v=ci.value.trim();if(!v)return;ci.value="";syncT();updateDoc(ref,{tags:arrayUnion(v)}).catch(function(){});}
     cb.addEventListener("click",addT);ci.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addT();}});
-    box.appendChild(pick);box.appendChild(el("div",{class:"rvedit",style:"margin:4px 0 8px"},[ci,cb]));
+    row("標籤",[pick]);box.appendChild(el("div",{class:"rvedit tagedit",style:"margin:4px 0 8px"},[ci,cb,tc,tb]));
   }
   /* 評分 */
   (function(){
@@ -1324,14 +1335,15 @@ function revBlock0(g){
       var dyb=el("button",{type:"button",class:"chip dryb"+(dryNext?" on":""),text:"無酒精"});
       dyb.addEventListener("click",function(){dryNext=!dryNext;dyb.classList.toggle("on",dryNext);});
       var editing=dEdit&&dEdit.key===key?dEdit.old:null;if(editing!==null)di.value=editing;
-      function addD(){var v=di.value.trim();if(!v)return;di.value="";var o={},old=editing,dn2=dryNext;dryNext=false;dEdit=null;
+      function syncD(){var has=!!di.value.trim();db.classList.toggle("empty",!has);db.style.display=(has||editing!==null)?"":"none";eb.style.display=has?"none":"";if(cc)cc.style.display=(has||editing!==null)?"":"none";}di.addEventListener("input",syncD);
+      function addD(){var v=di.value.trim();if(!v)return;di.value="";syncD();var o={},old=editing,dn2=dryNext;dryNext=false;dEdit=null;
         function addNew(){var o2={};o2["drinkNames."+n]=arrayUnion(v);if(dn2)o2["dryItems."+n]=arrayUnion(v);return updateDoc(ref,o2);}
         if(old!==null){var o1={};o1["drinkNames."+n]=arrayRemove(old);o1["dryItems."+n]=arrayRemove(old);updateDoc(ref,o1).then(addNew).catch(function(){});}
         else addNew().catch(function(){});}
       db.addEventListener("click",addD);di.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addD();}});
       blk.appendChild(el("div",{class:"rvedit dadd"},[di,dyb]));
-      var cc=null;if(editing!==null){cc=el("button",{type:"button",class:"ghost small",text:"取消"});cc.addEventListener("click",function(){dEdit=null;dryNext=false;renderMeet();});}
-      blk.appendChild(el("div",{class:"dfoot"},cc?[cc,db,eb]:[db,eb]));
+      var cc=el("button",{type:"button",class:"ghost small",text:"取消"});cc.addEventListener("click",function(){if(editing!==null){dEdit=null;dryNext=false;renderMeet();}else{di.value="";syncD();}});
+      blk.appendChild(el("div",{class:"dfoot"},[db,cc,eb]));syncD();
     }
     dk.push(blk);
   });
